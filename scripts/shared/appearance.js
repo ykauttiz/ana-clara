@@ -20,7 +20,7 @@
     render();
   });
   window.addEventListener("storage", event => {
-    if (event.key === key) { evening = core.read(key, "paper") === "night"; render(); }
+    if (event.key === key || event.key === null) { evening = core.read(key, "paper") === "night"; render(); }
   });
   render();
   core.write(key, evening ? "night" : "paper");

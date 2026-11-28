@@ -197,6 +197,7 @@ function playGame(id, area, progress, complete) {
           }),
       );
       [...pad.children].forEach((b, i) => {
+        b.setAttribute("aria-label", "Quadrante " + (i+1) + ", peça " + (tiles[i]+1));
         b.style.cssText +=
           ";aspect-ratio:1;background-image:url(" +
           artImages[0] +
@@ -417,7 +418,8 @@ function playGame(id, area, progress, complete) {
     }
     if (focusIndex >= 0) {
       const nextButtons = area.querySelectorAll("button");
-      nextButtons[Math.min(focusIndex,nextButtons.length-1)]?.focus({preventScroll:true});
+      const preferred = nextButtons[Math.min(focusIndex,nextButtons.length-1)];
+      (preferred && !preferred.disabled ? preferred : Array.from(nextButtons).find(button => !button.disabled))?.focus({preventScroll:true});
     }
   }
   area.onkeydown = null;

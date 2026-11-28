@@ -9,6 +9,20 @@
   const reduced = () => manual || media.matches;
   let scrollFrame = 0;
   let effects = [];
+  const running = new Set();
+  function animate(element, frames, options) {
+    if (reduced() || document.hidden || !element?.animate) return;
+    const animation = element.animate(frames, options);
+    running.add(animation);
+    const release = () => running.delete(animation);
+    animation.addEventListener('finish', release, {once:true});
+    animation.addEventListener('cancel', release, {once:true});
+    return animation;
+  }
+  function stopAnimations() {
+    for (const animation of running) animation.cancel();
+    running.clear();
+  }
   function sync() {
     root.classList.toggle("motion-off", reduced());
     if (button) {
@@ -18,6 +32,7 @@
       button.title = media.matches ? "Preferência de movimento do sistema" : "";
     }
     if (reduced()) {
+      stopAnimations();
       effects.forEach(node => node.remove());
       effects = [];
       document.querySelectorAll(".art").forEach(el => {
@@ -26,7 +41,7 @@
     }
     document.dispatchEvent(new Event("observatory:motion"));
   }
-  window.ObservatoryMotion = Object.freeze({reduced});
+  window.ObservatoryMotion = Object.freeze({reduced, animate});
   button?.addEventListener("click", () => {
     if (media.matches) return;
     manual = !manual;
@@ -74,6 +89,7 @@
   }
   document.addEventListener("click", event => {
     if (!event.detail || !event.target.closest?.("button:not(:disabled), .chapter, .tile")) return;
+    if (event.target.closest?.("#motion")) return;
     sparkle(event.clientX,event.clientY);
   });
   document.addEventListener("observatory:achievement", () => {
@@ -87,7 +103,7 @@
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     for(const entry of entries) if(entry.isIntersecting){
       observer.unobserve(entry.target);
-      if (!reduced() && !document.hidden) entry.target.animate?.([{opacity:.45,translate:"0 12px"},{opacity:1,translate:"0 0"}],{duration:500,delay:Math.min(160,Number(entry.target.dataset.motionOrder||0)*35),easing:"cubic-bezier(.22,1,.36,1)"});
+      if (!reduced() && !document.hidden) animate(entry.target,[{opacity:.45,translate:"0 12px"},{opacity:1,translate:"0 0"}],{duration:500,delay:Math.min(160,Number(entry.target.dataset.motionOrder||0)*35),easing:"cubic-bezier(.22,1,.36,1)"});
     }
   },{threshold:.08}) : null;
   function scan(){
@@ -112,6 +128,9 @@
     });
     scene.addEventListener("pointerleave",()=>{art.style.removeProperty("--rx");art.style.removeProperty("--ry")});
   }
-  document.addEventListener("visibilitychange",()=>root.classList.toggle("tab-hidden",document.hidden));
+  document.addEventListener("visibilitychange",()=>{
+    root.classList.toggle("tab-hidden",document.hidden);
+    if (document.hidden) { stopAnimations(); effects.forEach(el=>el.remove()); effects=[]; }
+  });
   sync();scan();requestProgress();
 })();
