@@ -26,3 +26,9 @@ Abra somente arquivos HTML de origem confiável. O leitor usa um iframe isolado,
 - https://web.dev/learn/accessibility/motion — movimento reduzido.
 - https://developer.mozilla.org/en-US/docs/Web/API/HTMLIFrameElement/srcdoc — isolamento de documentos importados.
 - https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites — requisitos de acesso privado.
+
+## Capa cinematográfica
+
+A capa oferece entrada escalonada, partículas, profundidade com ponteiro em desktop, revelação por IntersectionObserver e View Transition API quando disponível. Os efeitos respeitam a preferência do sistema e o controle manual. Não há bibliotecas externas. A edição pessoal permanece fora do repositório público.
+
+Referências: https://tympanus.net/codrops/tag/scroll/ · https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using · https://web.dev/articles/animations-guide
