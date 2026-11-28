@@ -1,0 +1,29 @@
+# Arquitetura e manutenção
+
+[README](../README.md) · [Engenharia](engineering.md) · [Guia](guide.md)
+
+## Responsabilidades
+
+- `styles/base.css`: única fonte de tokens visuais, temas, controles, tipografia e componentes compartilhados.
+- `styles/{home,arcade,atlas}.css`: apenas layouts e interações de cada ambiente.
+- `scripts/shared/`: armazenamento, regras puras, preferências de aparência.
+- `scripts/home/`: capa, leitor e desafio de luzes.
+- `scripts/arcade/`: navegação, 15 jogos convencionais e travessia.
+- `scripts/atlas/`: constelação e renderização Canvas.
+
+As páginas HTML permanecem na raiz para preservar URLs e GitHub Pages. Scripts clássicos são carregados em ordem explícita, sem bundler; o núcleo vem antes de seus consumidores. Uma futura migração a ES modules exigiria revisar a abertura via file://.
+
+## Como modificar
+
+1. Identifique o ambiente e altere a folha ou script correspondente.
+2. Se a mudança é comum a todos, altere somente o componente em base.css ou o núcleo compartilhado.
+3. Rode `npm run check` e `npm test` com Node.js 20+.
+4. Teste o navegador e verifique o resultado do CI antes da integração.
+
+## Referências
+
+- [Organização do CSS — MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Organizing)
+- [Módulos JavaScript — MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
+- [CI para Node.js — GitHub](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
+
+Nenhuma edição particular deve entrar no repositório público.

@@ -2,8 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const core = require("../core.js");
-const source = fs.readFileSync(path.join(__dirname, "../games.js"), "utf8");
+const core = require("../scripts/shared/core.js");
+const source = fs.readFileSync(path.join(__dirname, "../scripts/arcade/games.js"), "utf8");
 
 // Deterministic DOM double: tests game logic, not browser rendering.
 function setup() {

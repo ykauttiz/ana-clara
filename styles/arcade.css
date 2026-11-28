@@ -1,0 +1,43 @@
+/* Arcade: library, stories, game boards and voyage. */
+.arcade-cover { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,360px); align-items:center; gap:24px; margin:20px 0 26px; }
+.arcade-cover img { width:100%; border-radius:var(--radius); }
+.arc-progress { display:grid; gap:12px; padding:clamp(14px,3vw,24px); margin:24px 0; }
+.arc-progress label { display:grid; gap:6px; }
+.arc-progress input { width:100%; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0 36px; }
+.tile { display:flex; align-items:center; gap:12px; min-width:0; min-height:104px; padding:18px; text-decoration:none; transition:transform .2s,background .2s; }
+.tile:hover { transform:translateY(-2px); background:var(--tint); }
+.tile[data-done="true"] { border-color:var(--accent); }
+.game-number { flex:0 0 32px; color:var(--accent); font:400 21px Georgia,serif; }
+.game-words { min-width:0; flex:1; }
+.game-words strong { display:block; color:var(--ink); font:400 20px/1.15 Georgia,serif; overflow-wrap:anywhere; }
+.game-words small { display:block; color:var(--muted); font-size:10px; letter-spacing:.08em; margin-top:6px; text-transform:uppercase; }
+.game-arrow { flex:0 0 auto; color:var(--accent); }
+.back { display:inline-block; padding:8px 0; }
+.story-sheet,.game-sheet { max-width:760px; margin-inline:auto; }
+.story-sheet img { width:min(100%,440px); margin:24px auto 0; border-radius:10px; }
+.game-sheet .board { display:grid; grid-template-columns:repeat(var(--cols,3),minmax(0,1fr)); width:100%; max-width:450px; gap:8px; margin:15px 0; }
+.board button { min-width:0; min-height:54px; padding:5px; font-size:22px; background:var(--tint); }
+.board button.picked,.board button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.board button:focus-visible { position:relative; z-index:2; }
+.game-sheet .row button { max-width:100%; overflow-wrap:anywhere; }
+.feedback,.voyage-status { min-height:26px; color:var(--accent); }
+.map-tiles { padding:8px; border-radius:10px; background:var(--border); }
+.map-tiles span { aspect-ratio:1; display:grid; place-items:center; border-radius:4px; background:var(--tint); color:var(--ink); font:bold 24px Georgia,serif; }
+.map-tiles .obstacle { color:#fff8f5; background:#745967; }
+.map-tiles .traveler { background:var(--accent); color:var(--on-accent); }
+.forest .ground { background:#dce3cc; color:#354338; }
+.forest .obstacle { background:#596646; }
+.sailing { position:relative; overflow:hidden; aspect-ratio:2.4; background:linear-gradient(#a87a90,#55445d 30%,#44394d); border:1px solid var(--border); border-radius:var(--radius); }
+.sailboat,.lantern { position:absolute; transition:top .2s ease-out; }
+.sailboat { left:8%; width:13%; height:30%; filter:drop-shadow(0 3px 2px #241f33); animation:bob 1.8s ease-in-out infinite alternate; }
+.sailboat svg { width:100%; height:100%; }
+.lantern { font:clamp(24px,5vw,44px)/1 Georgia,serif; color:#fff2af; text-shadow:0 0 12px #fff3b8; }
+.waterlines { position:absolute; inset:0 -40px; background:repeating-linear-gradient(0deg,transparent 0 30%,#dcc7bd66 31%,transparent 32%),repeating-linear-gradient(169deg,transparent 0 32px,#c3c6c11a 33px,transparent 34px); animation:tide 3s linear infinite; }
+.sailing.still * { animation:none!important; transition:none!important; }
+.arrived .sailing { box-shadow:0 0 25px #edc37f; }
+.reset-voyage { margin-top:12px; }
+@keyframes tide { to { transform:translateX(-24px); } }
+@keyframes bob { to { transform:translateY(3px) rotate(3deg); } }
+@media(max-width:760px) { .arcade-cover { grid-template-columns:1fr; } .arcade-cover img { max-width:380px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:470px) { .grid { grid-template-columns:1fr; } .board button { min-height:44px; } }

@@ -1,0 +1,22 @@
+/* Atlas: celestial scene and discovery controls. */
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:center; gap:clamp(20px,5vw,60px); padding:15px 0 36px; }
+.hero p { max-width:55ch; }
+.controls label { font-size:13px; color:var(--muted); }
+.sky { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1; border:1px solid var(--border); border-radius:var(--radius); background:radial-gradient(ellipse at 50% 85%,#765366,#3f3045 45%,#221f33 78%); }
+.sky canvas { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+.orbit { position:absolute; width:68%; height:68%; left:16%; top:16%; border:1px solid #ffe0b52b; border-radius:50%; transform:rotateX(55deg) rotateZ(15deg); pointer-events:none; }
+.orbit.two { width:87%; height:87%; left:6.5%; top:6.5%; transform:rotateX(56deg) rotateZ(-32deg); }
+.moon { position:absolute; width:25%; aspect-ratio:1; left:37.5%; top:36%; border-radius:50%; background:radial-gradient(circle at 30% 25%,#ffebc6,#e9b7a8 49%,#9b738a 78%); box-shadow:0 0 65px #f8c5ad55; animation:float 7s ease-in-out infinite alternate; pointer-events:none; }
+.sky .star { position:absolute; z-index:2; left:var(--x); top:var(--y); width:44px; height:44px; padding:0; display:grid; place-items:center; transform:translate(-50%,-50%); border-radius:50%; background:#30243a; color:#f8d8c5; border-color:#e7b6c3; font-size:23px; transition:background .2s,box-shadow .2s; }
+.sky .star[aria-pressed="true"] { background:#f6d1ad; color:#40202d; box-shadow:0 0 24px #ffe5b07a; }
+.sky .star:active { transform:translate(-50%,-50%); }
+.caption { position:absolute; bottom:12px; left:0; width:100%; text-align:center; font:10px system-ui,sans-serif; letter-spacing:.14em; color:#f4d9c9; }
+.atlas-illustration { display:grid; grid-template-columns:minmax(0,280px) 1fr; gap:16px; align-items:center; padding:12px; margin:16px 0 24px; }
+.atlas-illustration img { width:100%; border-radius:8px; }
+.atlas-illustration figcaption { font-size:13px; color:var(--muted); }
+.atlas-page .chapter-art { height:140px; }
+.atlas-page .chapter a { margin-top:12px; }
+.paused .moon,.offscreen .moon { animation-play-state:paused; }
+.paused .star { transition:none; }
+@keyframes float { to { transform:translateY(-9px); } }
+@media(max-width:760px) { .hero,.atlas-illustration { grid-template-columns:1fr; } .sky { width:100%; max-width:480px; margin:auto; } .atlas-illustration img { max-width:360px; } }
