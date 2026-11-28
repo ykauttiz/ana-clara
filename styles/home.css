@@ -1,60 +1,35 @@
-/* Home: book cover, chapter library, reader and light challenge. */
-.cover { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:clamp(24px,6vw,84px); }
-.cover h1 { font-size:clamp(50px,7.5vw,108px); }
-.cover h1 br { display:none; }
-.actions { margin-top:24px; }
-.actions a { text-decoration:none; padding:10px 0; border-bottom:1px solid var(--border); }
-.open input { position:absolute; width:1px; height:1px; opacity:0; }
-.home-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:12px; }
-.home-tools a,.home-tools button { font-size:12px; }
-.scene { position:relative; width:100%; min-width:0; max-width:440px; justify-self:center; }
-.art { width:100%; aspect-ratio:420/525; object-fit:contain; border-radius:var(--radius); box-shadow:8px 10px 0 var(--tint); transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .6s var(--ease); }
-.scene-caption { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:10px; letter-spacing:.13em; text-transform:uppercase; padding:15px 4px; }
-.library { margin-top:clamp(36px,8vw,96px); border-top:1px solid var(--border); padding-top:30px; }
-.library .chapters { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.chapter[href$="#historia"] .chapter-art { object-fit:contain; background:#efd8d8; }
-.game { max-width:620px; margin:20px auto; }
-#field { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
-#field button { min-width:0; min-height:54px; padding:4px; font:28px Georgia,serif; background:var(--tint); }
-#field button.lit { background:var(--accent); color:var(--on-accent); }
-.reader iframe { width:100%; height:82vh; border:1px solid var(--border); border-radius:10px; background:#fff8f5; }
-.reader button { margin-bottom:10px; }
-@keyframes reveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
-.cover .eyebrow,.cover h1,.cover .lead,.cover .actions,.scene { animation:reveal .7s var(--ease) both; }
-.cover h1 { animation-delay:.1s; }
-.cover .lead { animation-delay:.2s; }
-.cover .actions { animation-delay:.3s; }
-.scene { animation-delay:.12s; }
-html.tab-hidden .scene { animation:none; }
-@media(max-width:750px) {
-  .cover,.library .chapters { grid-template-columns:1fr; }
-  .scene { max-width:320px; margin:0 auto; }
-  .chapter-art { height:190px; }
-  .cover h1 { font-size:clamp(48px,13vw,76px); }
-}
-@media(max-width:380px) { .actions { display:grid; } .actions a { text-align:center; } }
-@media(prefers-reduced-motion:reduce) { .art { transform:none; } }
-
-.reader iframe { display:block; }
-.cover>div { min-width:0; }
-
-/* A printed book, framed like a small exhibition. */
-.cover { padding:clamp(12px,3vw,36px) 0 18px; }
-.cover h1 { font-size:clamp(54px,8vw,112px); }
-.paper-frame { position:relative; isolation:isolate; padding:15px; border:1px solid var(--border); background:var(--surface); border-radius:16px; box-shadow:0 20px 60px #63374819; }
-.paper-frame::before { content:""; position:absolute; inset:7px; border:1px solid var(--gilt); opacity:.35; border-radius:11px; pointer-events:none; }
-.paper-frame .art { box-shadow:none; border-radius:7px; }
-.paper-corner,.paper-seal { position:absolute; z-index:2; display:grid; place-items:center; pointer-events:none; }
-.paper-corner { top:3px; right:5px; color:var(--gilt); background:var(--surface); width:25px; height:25px; border-radius:50%; }
-.paper-seal { bottom:26px; right:24px; width:48px; height:48px; border:1px solid #ffffff80; border-radius:50%; color:#fff5ec; background:#a43e60; font-size:25px; box-shadow:0 5px 10px #442d3840; transform:rotate(-12deg); animation:seal-in .9s .35s var(--ease) both; }
-@keyframes seal-in { from { opacity:0; transform:scale(1.3) rotate(-30deg); } to { opacity:1; transform:scale(1) rotate(-12deg); } }
-.cover-index { display:flex; flex-wrap:wrap; gap:18px; border-top:1px solid var(--border); margin-top:28px; padding-top:15px; }
-.cover-index span { font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:baseline; }
-.cover-index b { font:400 27px Georgia,serif; color:var(--accent); }
-.library { position:relative; }
-.library::before { content:"✧"; position:absolute; top:-15px; left:50%; padding:0 12px; transform:translateX(-50%); color:var(--gilt); background:var(--paper); }
-.library .chapter { padding-bottom:26px; }
-.library .chapter::after { content:"Explorar →"; display:block; color:var(--accent); font-size:12px; margin-top:18px; }
-#field button.lit { animation:light-pulse .85s ease-in-out 2 alternate; }
-@keyframes light-pulse { to { transform:scale(.96); } }
-@media(max-width:750px) { .cover h1 { font-size:clamp(48px,13vw,76px); } .paper-frame { padding:10px; } }
+/* Home — editorial composition without double frames. */
+.cover{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(24px,6vw,84px);padding:12px 0 20px}
+.cover h1{font-size:clamp(54px,7vw,100px);line-height:.98;max-width:10ch}
+.cover h1 br{display:none}
+.cover .lead{max-width:40ch}
+.actions{margin-top:24px;gap:10px}
+.actions a{padding:11px 4px;text-decoration:none;min-height:44px}
+.actions #play{background:var(--surface);color:var(--ink);border-color:var(--border)}
+.actions #play:hover{background:var(--tint);color:var(--accent)}
+.open input{position:absolute;width:1px;height:1px;opacity:0}
+.cover-index{display:flex;flex-wrap:wrap;gap:16px 26px;margin:28px 0 8px}
+.cover-index span{display:flex;gap:6px;align-items:baseline;color:var(--muted);font-size:13px}
+.cover-index b{font:400 25px Georgia,serif;color:var(--accent)}
+.home-tools a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.scene{position:relative;width:100%;max-width:400px;justify-self:center;min-width:0}
+.paper-frame{position:relative}
+.art{width:100%;height:auto;aspect-ratio:420/525;object-fit:contain;border-radius:18px;box-shadow:0 20px 45px #34202b24;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.scene-caption{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;padding:12px 0}
+.library{margin-top:clamp(38px,6vw,72px);padding-top:22px;border-top:1px solid var(--border)}
+.library .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.library .chapter::after{content:"Explorar →";color:var(--accent);font-size:13px;margin-top:16px}
+.chapter[href$="#historia"] .chapter-art{object-fit:contain}
+.game{max-width:620px;margin:20px auto}
+#field{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#field button{min-width:0;min-height:54px;padding:4px;font:28px Georgia,serif;background:var(--tint)}
+#field button.lit{background:var(--accent);color:var(--on-accent)}
+.reader iframe{width:100%;height:82vh;display:block;border:1px solid var(--border);border-radius:10px;background:#fbf6f4}
+.reader button{margin-bottom:10px}
+@keyframes reveal{from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cover .eyebrow,.cover h1,.cover .lead,.cover .actions,.scene{animation:reveal .55s var(--ease) both}
+.cover h1{animation-delay:.07s}.cover .lead{animation-delay:.14s}.cover .actions{animation-delay:.2s}
+html.tab-hidden .scene{animation:none}
+@media(max-width:750px){.cover,.library .chapters{grid-template-columns:1fr}.scene{max-width:320px;margin:auto}.cover h1{font-size:clamp(48px,12vw,76px)}}
+@media(max-width:380px){.actions{display:grid}.actions a{text-align:center}}
+@media(prefers-reduced-motion:reduce){.art{transform:none}}

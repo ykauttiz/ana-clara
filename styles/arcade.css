@@ -4,13 +4,13 @@
 .arc-progress { display:grid; gap:12px; padding:clamp(14px,3vw,24px); margin:24px 0; }
 .arc-progress label { display:grid; gap:6px; }
 .arc-progress input { width:100%; }
-.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0 36px; }
-.tile { display:flex; align-items:center; gap:12px; min-width:0; min-height:104px; padding:18px; text-decoration:none; transition:transform .2s,background .2s; }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:20px 0 36px; }
+.tile { display:flex; align-items:center; gap:12px; min-width:0; min-height:88px; padding:14px; text-decoration:none; transition:transform .2s,background .2s; }
 .tile:hover { transform:translateY(-2px); background:var(--tint); }
 .tile[data-done="true"] { border-color:var(--accent); }
 .game-number { flex:0 0 32px; color:var(--accent); font:400 21px Georgia,serif; }
 .game-words { min-width:0; flex:1; }
-.game-words strong { display:block; color:var(--ink); font:400 20px/1.15 Georgia,serif; overflow-wrap:anywhere; }
+.game-words strong { display:block; color:var(--ink); font:400 19px/1.2 Georgia,serif; overflow-wrap:anywhere; }
 .game-words small { display:block; color:var(--muted); font-size:10px; letter-spacing:.08em; margin-top:6px; text-transform:uppercase; }
 .game-arrow { flex:0 0 auto; color:var(--accent); }
 .back { display:inline-block; padding:8px 0; }
@@ -45,11 +45,11 @@
 .board button:disabled { opacity:1; background:var(--accent); color:var(--on-accent); }
 .board button.picked { outline:3px solid var(--accent); outline-offset:2px; }
 
-.arcade-cover img { padding:9px; border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow); transform:rotate(1.5deg); animation:card-arrival .65s var(--ease) both; }
-@keyframes card-arrival { from { opacity:.5; transform:translateY(12px) rotate(-2deg); } to { opacity:1; transform:rotate(1.5deg); } }
-.tile { border-left:3px solid var(--border); }
-.tile[data-done="true"] { border-left-color:var(--accent); }
-.game-number { display:grid; place-items:center; width:38px; height:48px; flex-basis:38px; border:1px solid var(--border); border-radius:7px; background:var(--tint); }
+.arcade-cover img { padding:0; border:0; background:transparent; box-shadow:none; animation:card-arrival .45s var(--ease) both; }
+@keyframes card-arrival { from { opacity:.5; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+.tile[data-done="true"] { box-shadow:inset 3px 0 var(--accent); }
+.game-number { display:grid; place-items:center; width:38px; height:48px; flex-basis:38px; border:0; border-radius:10px; background:var(--tint); }
 .tile:hover .game-arrow { transform:translateX(2px); }
 .game-arrow { transition:transform .25s; }
 .board button.picked { animation:selection .3s var(--ease); }
@@ -57,3 +57,9 @@
 .sailing { box-shadow:inset 0 0 0 6px #fff8f51a; }
 .arrived .sailing { animation:arrival .65s var(--ease); }
 @keyframes arrival { from { opacity:.75; } to { opacity:1; } }
+
+.arc-progress{grid-template-columns:minmax(0,1fr) minmax(0,180px);align-items:end;background:var(--surface);gap:14px 20px}
+.arc-progress>strong,.arc-progress>progress,.arc-progress>.row,.arc-progress>p{grid-column:1/-1}
+.arc-progress label select{width:100%}
+@media(max-width:1050px) and (min-width:761px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:470px){.arc-progress{grid-template-columns:1fr}.tile{min-height:76px}}

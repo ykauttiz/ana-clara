@@ -113,3 +113,26 @@ test("decorative effects do not block game navigation",async ({page})=>{
   await page.getByRole("button",{name:"O farol",exact:true}).click();
   await expect(page.getByRole("button",{name:"Um mapa",exact:true})).toBeVisible();
 });
+
+test("Anápolis symbolic constellation reveals six links and persists",async({page})=>{
+ await page.goto("/atlas.html");
+ await expect(page.locator("#atlas-location")).toHaveText("Anápolis, Goiás");
+ await expect(page.locator("#completion")).toBeHidden();
+ for(const entry of await page.locator(".star-entry").all())await entry.click();
+ await expect(page.locator(".constellation-line.revealed")).toHaveCount(6);
+ await expect(page.locator("#completion")).toBeVisible();
+ await page.reload();
+ await expect(page.locator(".constellation-line.revealed")).toHaveCount(6);
+ await page.locator("#reset").click();
+ await expect(page.locator(".constellation-line.revealed")).toHaveCount(0);
+});
+test("arcade categories filter without breaking search",async({page})=>{
+ await page.goto("/arcade.html");
+ await page.getByLabel("Categoria").selectOption("Memória");
+ await expect(page.locator(".tile:visible")).toHaveCount(1);
+ await page.getByRole("searchbox").fill("não existe");
+ await expect(page.locator(".tile:visible")).toHaveCount(0);
+ await page.getByLabel("Categoria").selectOption("Todas");
+ await page.getByRole("searchbox").fill("");
+ await expect(page.locator(".tile:visible")).toHaveCount(16);
+});
