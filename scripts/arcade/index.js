@@ -39,8 +39,8 @@ const tracking=el("div","",panel,"arc-tracking");
 el("p","Seu progresso",tracking,"eyebrow");
 el("strong",completed.size+" de "+names.length+" jogos concluídos",tracking);const meter=el("progress","",tracking);meter.max=names.length;meter.value=completed.size;meter.setAttribute("aria-label","Jogos concluídos");
 const label=el("label","Encontrar jogo",panel);const filter=el("input","",label);filter.type="search";filter.placeholder="Digite um nome";
-const row=el("div","",panel,"row");let onlyUnfinished=false;const toggle=button("Só não concluídos",row,()=>{onlyUnfinished=!onlyUnfinished;toggle.setAttribute("aria-pressed",String(onlyUnfinished));applyFilter()});toggle.setAttribute("aria-pressed","false");
-const reset=button("Limpar progresso",row,()=>{if(confirm("Limpar as conquistas e visitas neste aparelho?")){completed.clear();visits.length=0;save();route();main.focus()}});
+const row=el("div","",panel,"row");let onlyUnfinished=false;const toggle=button("Só não concluídos",row,()=>{onlyUnfinished=!onlyUnfinished;toggle.setAttribute("aria-pressed",String(onlyUnfinished));applyFilter()});toggle.setAttribute("aria-pressed","false");toggle.className="quiet";
+button("Limpar progresso",row,()=>{if(confirm("Limpar as conquistas e visitas neste aparelho?")){completed.clear();visits.length=0;save();route();main.focus()}}).className="quiet";
 el("h2","Todos os jogos",main,"game-index");
 const empty=el("p","Nenhum jogo encontrado. Tente outro termo ou ajuste o filtro.",main,"empty-games");empty.setAttribute("role","status");empty.hidden=true;
 const grid=el("div","",main,"grid");const tiles=names.map((name,i)=>{const a=link("","g"+i,grid,"tile");a.dataset.done=String(completed.has(i));const numeral=el("i",String(i+1).padStart(2,"0"),a,"game-number");numeral.setAttribute("aria-hidden","true");const words=el("div","",a,"game-words");el("strong",name,words);el("small",completed.has(i)?"Concluído":"Jogar",words);el("span",completed.has(i)?"✓":"↗",a,"game-arrow");return a});
@@ -57,7 +57,7 @@ function applyFilter(){
   empty.hidden=visible!==0;
 }
 filter.addEventListener("input",applyFilter);
-el("h2","Paradas da caça ao tesouro",main);const stops=el("div","",main,"row");Object.entries(stamps).forEach(([id,[title]])=>link((visits.includes(id)?"✓ ":"")+title,id,stops,"action"))
+const treasure=el("section","",main,"treasure");el("p","Coleção de selos",treasure,"eyebrow");el("h2","Paradas da caça ao tesouro",treasure);const stops=el("div","",treasure,"row");Object.entries(stamps).forEach(([id,[title]])=>link((visits.includes(id)?"✓ ":"")+title,id,stops,"stamp"))
 window.ObservatoryMotion?.observe();
 }
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);main.focus({preventScroll:true})});route();

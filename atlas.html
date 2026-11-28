@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f5"><meta name="referrer" content="no-referrer"><title>Atlas celeste · Entre páginas</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf5f0"><meta name="referrer" content="no-referrer"><title>Atlas celeste · Entre páginas</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/atlas.css">
@@ -11,9 +11,9 @@
     <div>
       <div class="eyebrow">Expedição II · Mapa das luzes</div>
       <h1>Atlas <i>celeste.</i></h1>
-      <p>Um céu feito de pequenos pontos de luz. Toque nas seis estrelas, em qualquer ordem, para desenhar a constelação da enseada.</p>
+      <p class="lead">Um céu feito de pequenos pontos de luz. Toque nas seis estrelas, em qualquer ordem, para desenhar a constelação da enseada.</p>
       <div class="controls">
-        <button id="pause" type="button" aria-pressed="false">Pausar movimento</button>
+        <button class="quiet" id="pause" type="button" aria-pressed="false">Pausar movimento</button>
         <div class="quality-control">
           <label for="quality">Qualidade</label>
           <select id="quality"><option value="auto">Automática</option><option value="low">Leve</option><option value="high">Alta</option></select>
@@ -28,12 +28,8 @@
       <h2 id="title">O mapa em construção</h2>
       <p id="message" role="status">Nenhuma estrela descoberta.</p>
       <progress id="meter" max="6" value="0" aria-label="Estrelas descobertas"></progress>
-      <div class="controls"><button id="reset" type="button">Recomeçar constelação</button><button id="clear" type="button">Apagar progresso local</button></div>
+      <div class="controls"><button id="reset" type="button">Recomeçar constelação</button><button class="quiet" id="clear" type="button">Apagar progresso local</button></div>
     </section>
-    <figure class="atlas-illustration">
-      <img src="assets/atlas-paper.svg" width="480" height="260" alt="Ilustração de um mapa celeste em papel" loading="lazy">
-      <figcaption>Ilustração editorial · Atlas das luzes</figcaption>
-    </figure>
   </div>
 <section><div class="eyebrow">Continue explorando</div><h2>Três rotas para o cais.</h2><div class="chapters"><article class="chapter"><img class="chapter-art" src="assets/arcade-paper.svg" alt="" width="480" height="260" loading="lazy"><span aria-hidden="true">✧</span><b>Arcade</b><p>Explore os desafios do observatório.</p><a href="arcade.html">Todos os jogos →</a></article><article class="chapter"><img class="chapter-art" src="enseada.svg" alt="" width="420" height="390" loading="lazy"><span aria-hidden="true">☾</span><b>Travessia</b><p>Guie o barco entre as lanternas.</p><a href="arcade.html#g15">Começar →</a></article><article class="chapter"><img class="chapter-art" src="assets/garden-paper.svg" alt="" width="480" height="260" loading="lazy"><span aria-hidden="true">✿</span><b>Jardim</b><p>Visite uma parada da caça ao tesouro.</p><a href="arcade.html#jardim">Explorar →</a></article></div></section></main><footer class="site-footer"><span>Entre páginas · Rosa &amp; Papel</span><span>Uma pequena descoberta de cada vez.</span><a href="index.html">Voltar ao início ↑</a></footer>
 <script src="scripts/shared/core.js"></script>
