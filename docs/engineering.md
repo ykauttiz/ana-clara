@@ -93,9 +93,9 @@ flowchart TD
     A["Observatório · index.html"] --> B["Arcade · arcade.html"]
     A --> C["Atlas · atlas.html"]
     A --> D["Leitor de edição local"]
-    B --> E["games.js"]
-    B --> F["voyage.js"]
-    B --> G["arcade.css"]
+    B --> E["scripts/arcade/games.js"]
+    B --> F["scripts/arcade/voyage.js"]
+    B --> G["styles/arcade.css"]
     B --> H["localStorage"]
     C --> H
     C --> I["Canvas 2D"]
@@ -131,7 +131,7 @@ Não há declaração de conformidade integral com WCAG ou pontuação Lighthous
 
 ### Verificações automatizadas
 
-Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão e a posição do placar no jogo de ritmo, `tests/voyage.test.cjs` cobre os turnos, o reinício e a redução de movimento na travessia, `tests/arcade-ui.test.cjs` cobre o atalho de navegação do Arcade e `tests/motion.test.cjs` cobre as faíscas e as preferências de movimento. A suíte `tests/structure.test.cjs` verifica os caminhos e a estrutura dos arquivos. Ao todo são 34 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
+Execute `npm run check` e `npm test` com Node.js 20+. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte `tests/core.test.cjs` cobre o núcleo compartilhado. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão, a posição do placar no jogo de ritmo e a navegação por teclado no labirinto. As demais suítes verificam a travessia por turnos, o leitor local, as animações do Atlas, o atalho e os selos do Arcade, as preferências de movimento e os caminhos dos arquivos. Esses testes não substituem a verificação de interface em navegadores reais ou uma partida em tempo real da travessia.
 
 
 A sintaxe dos scripts da capa e do Atlas foi verificada em uma atualização anterior. Não há evidência, nesta documentação, de uma suíte E2E completa executada contra todas as páginas publicadas.

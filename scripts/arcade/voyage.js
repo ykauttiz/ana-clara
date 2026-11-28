@@ -16,7 +16,7 @@ function startVoyage(
   const track = [0, 2, 1, 2, 0, 1];
   let turn = 0;
   host.innerHTML =
-    '<p>Guie o barco até a faixa da lanterna. Recolha seis luzes para acender o farol. Use os botões ou as setas para cima e para baixo.</p><div class="sailing" tabindex="0" aria-label="Travessia em três faixas"><div class="horizon"></div><div class="waterlines"></div><div class="lantern">✧</div><div class="sailboat"><svg viewBox="0 0 70 60" aria-hidden="true"><path fill="#ffdcac" d="M34 3v38H5z"/><path fill="#df9a8c" d="M37 10v31h24z"/><path fill="#f7dbc4" d="M4 44h62l-11 12H15z"/></svg></div></div><p class="voyage-status" role="status"></p><div class="row"><button data-dir="-1">↑ Subir</button><button data-dir="1">↓ Descer</button><button class="mode"></button><button class="advance">Avançar onda</button></div><button class="reset-voyage">Recomeçar</button>';
+    '<p>Guie o barco até a faixa da lanterna. Recolha seis luzes para acender o farol. Use os botões ou as setas para cima e para baixo.</p><div class="sailing" tabindex="0" aria-label="Travessia em três faixas"><div class="waterlines"></div><div class="lantern">✧</div><div class="sailboat"><svg viewBox="0 0 70 60" aria-hidden="true"><path fill="#ffdcac" d="M34 3v38H5z"/><path fill="#df9a8c" d="M37 10v31h24z"/><path fill="#f7dbc4" d="M4 44h62l-11 12H15z"/></svg></div></div><p class="voyage-status" role="status"></p><div class="row"><button data-dir="-1">↑ Subir</button><button data-dir="1">↓ Descer</button><button class="mode"></button><button class="advance">Avançar onda</button></div><button class="reset-voyage">Recomeçar</button>';
   const boat = host.querySelector(".sailboat"),
     light = host.querySelector(".lantern"),
     screen = host.querySelector(".sailing"),
