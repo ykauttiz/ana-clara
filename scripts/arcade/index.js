@@ -7,7 +7,7 @@ const saved=ObservatoryCore.read(key,{})||{};
 const completed=new Set(ObservatoryCore.validIds(saved.completed,names.length));
 if(Array.isArray(saved.visits))visits.push(...new Set(saved.visits.filter(v=>Object.hasOwn(stamps,v))));
 function save(){ObservatoryCore.write(key,{completed:[...completed],visits})}
-function markComplete(i){completed.add(i);save()}
+function markComplete(i){const fresh=!completed.has(i);completed.add(i);save();if(fresh)document.dispatchEvent(new Event("observatory:achievement"))}
 function el(tag,txt,parent,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;if(parent)parent.append(n);return n}
 function link(txt,hash,parent,cls){const a=el("a",txt,parent,cls);a.href="#"+hash;return a}
 function button(txt,parent,action){const b=el("button",txt,parent);b.type="button";b.onclick=action;return b}

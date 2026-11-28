@@ -21,7 +21,7 @@ const $ = (id) => document.getElementById(id);
       grid.replaceChildren();
       $("score").textContent =
         hits === 7 ? "O barco chegou ao cais." : hits + " de 7 luzes";
-      if (hits === 7) return;
+      if (hits === 7) { document.dispatchEvent(new Event("observatory:achievement")); return; }
       for (let i = 0; i < 12; i++) {
         const b = document.createElement("button");
         b.type = "button";
@@ -113,17 +113,5 @@ const $ = (id) => document.getElementById(id);
         $("file").value = "";
       }
     };
-
-(() => {
- const root=document.documentElement, toggle=document.getElementById("motion"), scene=document.querySelector(".scene"), art=document.querySelector(".art"), media=matchMedia("(prefers-reduced-motion: reduce)");
- let manual=ObservatoryCore.read("observatorio-reduced",0)===1;
- const reduced=()=>manual||media.matches;
- function sync(){toggle.disabled=media.matches;toggle.title=media.matches?"Movimento reduzido pelo sistema":"";root.classList.toggle("still",reduced());toggle.setAttribute("aria-pressed",String(reduced()));toggle.textContent=reduced()?"Efeitos reduzidos":"Reduzir efeitos";if(reduced()){art.style.removeProperty("--rx");art.style.removeProperty("--ry")}}
- toggle.onclick=()=>{if(media.matches){toggle.title="O sistema está configurado para reduzir movimento.";return}manual=!manual;ObservatoryCore.write("observatorio-reduced",manual?1:0);sync()};if(media.addEventListener)media.addEventListener("change",sync);sync();
- if("IntersectionObserver" in window){root.classList.add("motion-ready");const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".observe").forEach(e=>observer.observe(e))}
- if(matchMedia("(hover:hover) and (pointer:fine)").matches){scene.addEventListener("pointermove",e=>{if(reduced())return;const r=scene.getBoundingClientRect();art.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*5)+"deg");art.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*7)+"deg")});scene.addEventListener("pointerleave",()=>{art.style.removeProperty("--rx");art.style.removeProperty("--ry")})}
- if("IntersectionObserver" in window){new IntersectionObserver(([entry])=>scene.classList.toggle("scene-paused",!entry.isIntersecting)).observe(scene)}
- document.addEventListener("visibilitychange",()=>root.classList.toggle("tab-hidden",document.hidden));
-})();
 
 })();

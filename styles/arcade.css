@@ -44,3 +44,16 @@
 
 .board button:disabled { opacity:1; background:var(--accent); color:var(--on-accent); }
 .board button.picked { outline:3px solid var(--accent); outline-offset:2px; }
+
+.arcade-cover img { padding:9px; border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow); transform:rotate(1.5deg); animation:card-arrival .65s var(--ease) both; }
+@keyframes card-arrival { from { opacity:.5; transform:translateY(12px) rotate(-2deg); } to { opacity:1; transform:rotate(1.5deg); } }
+.tile { border-left:3px solid var(--border); }
+.tile[data-done="true"] { border-left-color:var(--accent); }
+.game-number { display:grid; place-items:center; width:38px; height:48px; flex-basis:38px; border:1px solid var(--border); border-radius:7px; background:var(--tint); }
+.tile:hover .game-arrow { transform:translateX(2px); }
+.game-arrow { transition:transform .25s; }
+.board button.picked { animation:selection .3s var(--ease); }
+@keyframes selection { 50% { scale:1.035; } }
+.sailing { box-shadow:inset 0 0 0 6px #fff8f51a; }
+.arrived .sailing { animation:arrival .65s var(--ease); }
+@keyframes arrival { from { box-shadow:0 0 0 #edc37f00; } to { box-shadow:0 0 25px #edc37f; } }

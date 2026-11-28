@@ -166,6 +166,10 @@ Referências: [Obys Design Books](https://tympanus.net/codrops/2026/01/12/obys-d
 
 Todas as rotas públicas utilizam o mesmo cabeçalho, navegação, rodapé, tipografia, superfícies, botões, indicadores de foco e espaçamentos. O tema é armazenado na chave `entre-paginas-appearance-v1`; os jogos mantêm o progresso em chave separada. A cena do Atlas conserva o fundo celeste como parte da ilustração, não como um tema de interface diferente. O leitor hospeda a edição local em um iframe isolado, sem modificar o estilo interno do arquivo importado.
 
+## Movimento editorial
+
+A edição utiliza moldura de livro, selo ilustrado, barra de leitura, entrada escalonada, cartões animados, partículas breves em interações, celebração de conquistas, perspectiva suave no desktop e órbitas no Atlas. O controle de efeitos é global e persistente, respeita o sistema operacional e não condiciona a navegação. Os efeitos são decorativos e não substituem mensagens de estado.
+
 ## Engenharia
 
 ### Organização do código

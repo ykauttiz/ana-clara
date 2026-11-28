@@ -27,3 +27,7 @@ As páginas HTML permanecem na raiz para preservar URLs e GitHub Pages. Scripts 
 - [CI para Node.js — GitHub](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
 
 Nenhuma edição particular deve entrar no repositório público.
+
+## Movimento compartilhado
+
+`styles/base.css` define os efeitos comuns e `scripts/shared/motion.js` controla a preferência global, barra de leitura, partículas temporárias e revelação de cartões. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia inicia por turnos e permite ativar movimento quando a preferência de acessibilidade permite.

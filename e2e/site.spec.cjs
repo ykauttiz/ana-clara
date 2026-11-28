@@ -88,3 +88,28 @@ test("reader rejects invalid file and opens trusted fixture",async ({page})=>{
   await page.locator("#close").click();
   await expect(page.locator("#cover")).toBeVisible();
 });
+
+test("shared effects are optional and persist between pages", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/index.html");
+  await expect(page.locator("#motion")).toBeEnabled();
+  await page.locator("#motion").click();
+  await expect(page.locator("html")).toHaveClass(/motion-off/);
+  await page.goto("/arcade.html");
+  await expect(page.locator("#motion")).toHaveAttribute("aria-pressed","true");
+  await page.goto("/atlas.html");
+  await expect(page.locator("html")).toHaveClass(/motion-off/);
+  await page.locator("#motion").click();
+  await expect(page.locator("html")).not.toHaveClass(/motion-off/);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator("#motion")).toBeDisabled();
+  await expect(page.locator("html")).toHaveClass(/motion-off/);
+});
+test("decorative effects do not block game navigation",async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/arcade.html");
+  await page.locator(".tile").first().click();
+  await page.getByRole("button",{name:"Começar",exact:true}).click();
+  await page.getByRole("button",{name:"O farol",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Um mapa",exact:true})).toBeVisible();
+});

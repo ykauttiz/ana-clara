@@ -8,7 +8,7 @@ function startVoyage(host, onWin) {
     previous = 0,
     ended = false;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
-  let manual = media.matches;
+  let manual = true; // Start in the predictable, untimed mode.
   let disposed = false;
   let replacement = null;
   const track = [0, 2, 1, 2, 0, 1];
@@ -70,7 +70,7 @@ function startVoyage(host, onWin) {
     previous = 0;
     mode.textContent = manual ? "Jogar em movimento" : "Jogar por turnos";
     advance.hidden = !manual;
-    mode.disabled = ended || media.matches;
+    mode.disabled = ended || media.matches || !!window.ObservatoryMotion?.reduced();
     if (!disposed && !manual && !ended && !document.hidden) frame = requestAnimationFrame(tick);
     paint();
   }
@@ -90,7 +90,7 @@ function startVoyage(host, onWin) {
     }
   };
   mode.onclick = () => {
-    if (!ended && !media.matches) {
+    if (!ended && !media.matches && !window.ObservatoryMotion?.reduced()) {
       manual = !manual;
       modeChanged();
     }
@@ -102,14 +102,16 @@ function startVoyage(host, onWin) {
     disposed = true;
     cancelAnimationFrame(frame);
     document.removeEventListener("visibilitychange", modeChanged);
+    document.removeEventListener("observatory:motion", motionChanged);
     media.removeEventListener?.("change", motionChanged);
     if (replacement) replacement();
   }
   function motionChanged() {
-    if (media.matches) manual = true;
+    if (media.matches || window.ObservatoryMotion?.reduced()) manual = true;
     modeChanged();
   }
   document.addEventListener("visibilitychange", modeChanged);
+  document.addEventListener("observatory:motion", motionChanged);
   media.addEventListener?.("change", motionChanged);
   host.querySelector(".reset-voyage").onclick = () => {
     dispose();

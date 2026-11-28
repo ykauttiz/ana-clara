@@ -10,6 +10,8 @@ for (const [file, page] of Object.entries(pages)) {
     assert.ok(html.includes('href="styles/base.css"'));
     assert.ok(html.includes('href="styles/'+page+'.css"'));
     assert.ok(html.includes('src="scripts/shared/core.js"'));
+    assert.ok(html.includes('src="scripts/shared/motion.js"'));
+    assert.equal((html.match(/id="motion"/g)||[]).length,1);
     assert.ok(html.indexOf('src="scripts/shared/core.js"') < html.indexOf('src="scripts/'+page+'/index.js"'));
     assert.equal((html.match(/<link rel="stylesheet"/g)||[]).length,2);
     for (const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
