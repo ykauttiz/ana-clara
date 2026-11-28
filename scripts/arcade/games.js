@@ -97,10 +97,10 @@ function playGame(id, area, progress, complete) {
     feedback.className = "feedback";
     feedback.setAttribute("role", "status");
     feedback.textContent = msg;
-    area.append(feedback);
     const pad = document.createElement("div");
     pad.className = "row";
-    area.append(pad);
+    if (id === 11 && !won) area.append(pad, feedback);
+    else area.append(feedback, pad);
     function button(label, click, parent = pad) {
       const b = document.createElement("button");
       b.type = "button";

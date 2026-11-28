@@ -64,3 +64,16 @@ for(const [name,id,actions,visits=[]] of cases){
     assert.equal(completions,1);
   });
 }
+
+test("Pulso do farol mostra o placar depois do botão sem deslocar o alvo", () => {
+  const {playGame, Element} = setup(), host = new Element("section");
+  playGame(11, host, {visits: []}, () => {});
+  for (const message of ["", "1 de 4", "2 de 4"]) {
+    const row = host.children.find(child => child.className === "row");
+    const feedback = host.children.find(child => child.className === "feedback");
+    assert.ok(host.children.indexOf(row) < host.children.indexOf(feedback));
+    assert.equal(feedback.attributes.role, "status");
+    assert.equal(feedback.textContent, message);
+    row.querySelector("button").onclick();
+  }
+});
