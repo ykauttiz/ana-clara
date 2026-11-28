@@ -1,34 +1,37 @@
-/* Atlas: celestial scene and discovery controls. */
-.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:center; gap:clamp(20px,5vw,60px); padding:15px 0 36px; }
-.hero p { max-width:55ch; }
-.controls label { font-size:13px; color:var(--muted); }
-.sky { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1; border:1px solid var(--border); border-radius:var(--radius); background:radial-gradient(ellipse at 50% 85%,#765366,#3f3045 45%,#221f33 78%); }
-.sky canvas { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
-.orbit { position:absolute; width:68%; height:68%; left:16%; top:16%; border:1px solid #ffe0b52b; border-radius:50%; transform:rotateX(55deg) rotateZ(15deg); pointer-events:none; }
-.orbit.two { width:87%; height:87%; left:6.5%; top:6.5%; transform:rotateX(56deg) rotateZ(-32deg); }
-.moon { position:absolute; width:25%; aspect-ratio:1; left:37.5%; top:36%; border-radius:50%; background:radial-gradient(circle at 30% 25%,#ffebc6,#e9b7a8 49%,#9b738a 78%); box-shadow:0 0 65px #f8c5ad55; animation:float 7s ease-in-out infinite alternate; pointer-events:none; }
-.sky .star { position:absolute; z-index:2; left:var(--x); top:var(--y); width:44px; height:44px; padding:0; display:grid; place-items:center; transform:translate(-50%,-50%); border-radius:50%; background:#30243a; color:#f8d8c5; border-color:#e7b6c3; font-size:23px; transition:background .2s,box-shadow .2s; }
-.sky .star[aria-pressed="true"] { background:#f6d1ad; color:#40202d; box-shadow:0 0 24px #ffe5b07a; }
-.sky .star:active { transform:translate(-50%,-50%); }
-.caption { position:absolute; bottom:12px; left:0; width:100%; text-align:center; font:10px system-ui,sans-serif; letter-spacing:.14em; color:#f4d9c9; }
-.atlas-illustration { display:grid; grid-template-columns:minmax(0,280px) 1fr; gap:16px; align-items:center; padding:12px; margin:16px 0 24px; }
-.atlas-illustration img { width:100%; border-radius:8px; }
-.atlas-illustration figcaption { font-size:13px; color:var(--muted); }
-.atlas-page .chapter-art { height:140px; }
-.atlas-page .chapter a { margin-top:12px; }
-.paused .moon,.offscreen .moon { animation-play-state:paused; }
-.paused .star { transition:none; }
-@keyframes float { to { transform:translateY(-9px); } }
-@media(max-width:760px) { .hero,.atlas-illustration { grid-template-columns:1fr; } .sky { width:100%; max-width:480px; margin:auto; } .atlas-illustration img { max-width:360px; } }
-
-.sky { box-shadow:0 14px 42px #442d3829,inset 0 0 0 6px #f6d1ad16; }
-.sky::after { content:""; position:absolute; inset:9px; border:1px solid #f6d1ad40; border-radius:9px; pointer-events:none; z-index:1; }
-.sky .star { z-index:3; }
-.sky .star[aria-pressed="true"] { animation:star-awaken .35s ease-out; }
-@keyframes star-awaken { from { opacity:.65; } to { opacity:1; } }
-.sky .orbit { animation:orbit-drift 12s ease-in-out infinite alternate; }
-.sky .orbit.two { animation-name:orbit-drift-two; }
-@keyframes orbit-drift { to { transform:rotateX(55deg) rotateZ(32deg); } }
-@keyframes orbit-drift-two { to { transform:rotateX(56deg) rotateZ(-48deg); } }
-.paused .orbit,.offscreen .orbit,html.tab-hidden .orbit { animation-play-state:paused; }
-.atlas-illustration img { border:1px solid var(--border); }
+/* Atlas — a quiet, interactive night-sky print. */
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,6vw,80px);padding:16px 0 44px}
+.atlas-intro h1{max-width:9ch}
+.place-label{color:var(--accent);font-weight:600;font-size:15px}
+.atlas-controls{margin-top:24px}
+.atlas-controls label,.atlas-note{font-size:13px;color:var(--muted)}
+.atlas-note{max-width:44ch}
+.sky-figure{margin:0;min-width:0}
+.sky-figure figcaption{padding:12px 0;color:var(--muted);font-size:13px;text-align:center}
+.sky{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:radial-gradient(ellipse at 50% 51%,#4b304b 0%,#281f39 48%,#171827 100%);border-radius:24px;box-shadow:0 20px 60px #20152530}
+.sky canvas,#connections,#stars{position:absolute;inset:0;width:100%;height:100%}
+.sky canvas,#connections{pointer-events:none}
+#connections{overflow:visible}
+.constellation-line{stroke:#f4c1c4;stroke-width:1.35;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .65s ease,opacity .3s}
+.constellation-line.revealed{opacity:.92;stroke-dashoffset:0}
+.sky.complete .constellation-line{stroke:#ffe0cc}
+.sky .star{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;padding:0;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:#282139;color:#f8d8c5;border:1px solid #cfa2b8;font-size:23px;line-height:1;z-index:2}
+.sky .star[aria-pressed="true"]{background:#fbe1cd;color:#55263c;box-shadow:0 0 28px #f4c1c475;border-color:#ffe2cf}
+.sky .star:active{transform:translate(-50%,-50%)}
+.sky .star:focus-visible{outline:3px solid #fff8f5;outline-offset:3px}
+.sky-label,.sky-caption{position:absolute;left:0;width:100%;text-align:center;color:#f3d1d6;font-size:11px;letter-spacing:.16em;pointer-events:none}
+.sky-label{top:5%}.sky-caption{bottom:5%;letter-spacing:.08em}
+.atlas-journal{margin:0 0 64px;padding:28px 0 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.journal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.journal-heading h2{margin-bottom:12px}
+#count{font:400 32px Georgia,serif;white-space:nowrap;color:var(--accent)}
+.star-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.star-entry{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.entry-mark{font-size:20px;color:var(--accent)}
+.atlas-completion{background:var(--tint);border-radius:18px;padding:24px;text-align:center;margin:20px 0}
+.atlas-completion>span{font-size:26px;color:var(--accent)}
+.atlas-completion h3{font-size:30px;margin:6px 0}
+.atlas-completion p{margin:4px 0}
+.atlas-page .chapter-art{height:clamp(125px,15vw,185px)}
+.atlas-page .chapter a{margin-top:auto;padding-top:12px;min-height:44px}
+html.paused .constellation-line{transition:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-bottom:28px}.atlas-intro h1{max-width:none}.sky{max-width:540px;margin:auto}.star-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

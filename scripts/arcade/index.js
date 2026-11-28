@@ -23,10 +23,12 @@ const label=el("label","Encontrar jogo",panel);const filter=el("input","",label)
 const row=el("div","",panel,"row");let onlyUnfinished=false;const toggle=button("Só não concluídos",row,()=>{onlyUnfinished=!onlyUnfinished;toggle.setAttribute("aria-pressed",String(onlyUnfinished));applyFilter()});toggle.setAttribute("aria-pressed","false");
 const reset=button("Limpar progresso",row,()=>{if(confirm("Limpar as conquistas e visitas neste aparelho?")){completed.clear();visits.length=0;save();route();main.focus()}});
 const empty=el("p","Nenhum jogo encontrado.",panel);empty.setAttribute("role","status");empty.hidden=true;
-const grid=el("div","",main,"grid");const tiles=names.map((name,i)=>{const a=link("","g"+i,grid,"tile");a.dataset.done=String(completed.has(i));const numeral=el("i",String(i+1).padStart(2,"0"),a,"game-number");numeral.setAttribute("aria-hidden","true");const words=el("div","",a,"game-words");el("strong",name,words);el("small",completed.has(i)?"Concluído":"Jogar",words);el("span",completed.has(i)?"✓":"↗",a,"game-arrow");return a});
+const categories=["História","Memória","Lógica","Exploração","Lógica","Atenção","Lógica","História","Exploração","Exploração","Lógica","Atenção","História","Lógica","História","Exploração"];
+const categoryLabel=el("label","Categoria",panel);const category=el("select","",categoryLabel);for(const name of ["Todas",...new Set(categories)]){const option=el("option",name,category);option.value=name;}
+const grid=el("div","",main,"grid");const tiles=names.map((name,i)=>{const a=link("","g"+i,grid,"tile");a.dataset.done=String(completed.has(i));const numeral=el("i",String(i+1).padStart(2,"0"),a,"game-number");numeral.setAttribute("aria-hidden","true");const words=el("div","",a,"game-words");el("strong",name,words);el("small",categories[i]+" · "+(completed.has(i)?"Concluído":"Jogar"),words);el("span",completed.has(i)?"✓":"↗",a,"game-arrow");return a});
 const normalize=ObservatoryCore.normalize;
-function applyFilter(){let visible=0;tiles.forEach((tile,i)=>{tile.hidden=(onlyUnfinished&&completed.has(i))||!normalize(names[i]).includes(normalize(filter.value.trim()));if(!tile.hidden)visible++});empty.hidden=visible!==0}
-filter.addEventListener("input",applyFilter);
+function applyFilter(){let visible=0;tiles.forEach((tile,i)=>{tile.hidden=(onlyUnfinished&&completed.has(i))||(category.value!=="Todas"&&categories[i]!==category.value)||!normalize(names[i]).includes(normalize(filter.value.trim()));if(!tile.hidden)visible++});empty.hidden=visible!==0}
+filter.addEventListener("input",applyFilter);category.addEventListener("change",applyFilter);
 el("h2","Paradas da caça ao tesouro",main);const stops=el("div","",main,"row");Object.entries(stamps).forEach(([id,[title]])=>link((visits.includes(id)?"✓ ":"")+title,id,stops,"action"))
 }
 document.querySelector(".skip-link").addEventListener("click",event=>{event.preventDefault();main.focus();});

@@ -35,3 +35,7 @@ Nenhuma edição particular deve entrar no repositório público.
 ## Auditoria de compatibilidade
 
 O CI usa matriz Chromium/Firefox/WebKit, com capturas e relatórios axe. A preferência global cancela também animações programáticas ativas; o modo local do Atlas não pode contradizê-la. A travessia reinicia seu próprio estado sem acumular controladores. Referências: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Playwright Browsers](https://playwright.dev/docs/browsers), [web.dev animations](https://web.dev/articles/animations-guide).
+
+## Constelação simbólica de Anápolis
+
+`config.js` contém metadados, seis pontos e conexões. O controlador cria botões acessíveis e linhas SVG independentes do canvas decorativo. A chave `atlas-celeste-v2:anapolis-first-night` evita misturar descobertas da edição anterior; as preferências gráficas antigas são reaproveitadas. A constelação é artística, não um mapa astronômico.

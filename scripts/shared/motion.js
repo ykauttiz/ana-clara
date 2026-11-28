@@ -89,7 +89,7 @@
   }
   document.addEventListener("click", event => {
     if (!event.detail || !event.target.closest?.("button:not(:disabled), .chapter, .tile")) return;
-    if (event.target.closest?.("#motion")) return;
+    if (!event.target.closest?.(".game-sheet button, #field button, .sky .star")) return;
     sparkle(event.clientX,event.clientY);
   });
   document.addEventListener("observatory:achievement", () => {

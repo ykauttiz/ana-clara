@@ -1,0 +1,3 @@
+const test=require("node:test");const assert=require("node:assert/strict");const config=require("../scripts/atlas/config.js");
+test("six unique stars and valid normalized positions",()=>{assert.equal(config.stars.length,6);assert.equal(new Set(config.stars.map(s=>s.label)).size,6);for(const s of config.stars){assert.ok(s.x>0&&s.x<100&&s.y>0&&s.y<100);assert.ok(s.note);}});
+test("closed constellation with six edges and no invalid indices",()=>{assert.equal(config.connections.length,6);const degrees=Array(6).fill(0);for(const [a,b] of config.connections){assert.notEqual(a,b);assert.ok(a>=0&&a<6&&b>=0&&b<6);degrees[a]++;degrees[b]++;}assert.deepEqual(degrees,[2,2,2,2,2,2]);});
