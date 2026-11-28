@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "description": "Static interactive observatory; Node only for development checks",
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
+    "test": "node --test",
     "check": "node --check core.js && node --check home.js && node --check arcade-ui.js && node --check games.js && node --check voyage.js && node --check atlas.js"
   },
   "engines": {
