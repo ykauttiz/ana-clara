@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Entre páginas — Observatório: farol, lua e céu noturno" width="100%">
+<img src="assets/book-cover.svg" alt="Entre páginas — capa de livro em rosa, flores e envelope" width="320">
 
 # Entre páginas · Observatório
 
@@ -39,7 +39,7 @@ Entre páginas é uma aplicação web estática, criada para reunir uma narrativ
 
 <table>
 <tr>
-<td width="43%" align="center"><img src="enseada.svg" width="290" alt="Ilustração original da enseada, com um farol e lua."></td>
+<td width="43%" align="center"><img src="assets/book-cover.svg" width="290" alt="Capa editorial em rosa e papel."></td>
 <td valign="middle">
 <strong>01 / OBSERVATÓRIO</strong>
 <h3>O começo da expedição</h3>
@@ -49,7 +49,7 @@ Uma abertura editorial com partículas, farol animado, efeitos de profundidade, 
 </td>
 </tr>
 <tr>
-<td width="43%"><img src="docs/atlas-preview.svg" alt="Ilustração conceitual do Atlas Celeste com seis estrelas ligadas em torno de uma lua."></td>
+<td width="43%"><img src="assets/atlas-paper.svg" alt="Ilustração vetorial do Atlas Celeste."></td>
 <td valign="middle">
 <strong>02 / ATLAS CELESTE</strong>
 <h3>Um céu de descobertas</h3>
@@ -59,7 +59,7 @@ Seis estrelas interativas, constelação construída ao explorar, renderização
 </td>
 </tr>
 <tr>
-<td width="43%"><img src="docs/arcade-preview.svg" alt="Ilustração conceitual de seis cartas com símbolos dos minijogos."></td>
+<td width="43%"><img src="assets/arcade-paper.svg" alt="Ilustração de cartas e peças de jogos."></td>
 <td valign="middle">
 <strong>03 / ARCADE</strong>
 <h3>Pequenas aventuras</h3>
@@ -70,7 +70,7 @@ Dezesseis jogos, busca por nome, filtros, conquistas locais e tema noturno. Expl
 </tr>
 </table>
 
-<sub>As artes do Atlas e do Arcade são ilustrações conceituais próprias, não capturas de tela. Os links de implementação abrem o código no GitHub.</sub>
+<sub>As artes são ilustrações vetoriais próprias, não capturas de tela. Os links de implementação abrem o código no GitHub.</sub>
 
 ### Biblioteca de jogos
 
@@ -148,6 +148,8 @@ Consulte [o guia de publicação](docs/guide.md#publicação). Não publique edi
 
 ## Direção visual — Rosa & papel
 
+A capa, as cartas do arcade, o mapa celeste e o jardim foram redesenhados em SVG e estão disponíveis em `assets/`. As quatro ilustrações são servidas localmente, sem dependências externas. A capa utiliza carregamento prioritário e os cartões usam carregamento sob demanda. A experiência pública mantém o conteúdo pessoal separado.
+
 A interface pública utiliza uma camada editorial compartilhada (`editorial.css`) em creme, rosa antigo e vinho. Os ambientes preservam as mecânicas originais, com tipografia serifada, superfícies discretas, navegação responsiva e efeitos contidos. O arcade mantém a alternativa noturna.
 
 | Elemento | Token |
@@ -204,6 +206,7 @@ ana-clara/
 ├── tests/                              # Núcleo e jogos (23 casos)
 ├── package.json                        # Comandos de desenvolvimento
 ├── .github/workflows/quality.yml        # CI
+├── assets/                             # 4 ilustrações SVG da edição Rosa & Papel
 ├── docs/                               # Guias e artes
 ├── .gitignore
 └── README.md
