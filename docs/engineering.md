@@ -6,7 +6,7 @@ Referência de arquitetura, design, movimento, validação e limites da implemen
 
 ## Direção artística
 
-Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras, tipografia serifada e detalhes de papelaria. A folha `editorial.css` organiza as ilustrações e `design-system.css` define tokens e componentes de todas as rotas públicas. `appearance.js` mantém o tema claro/noturno entre páginas e abas. O Atlas preserva uma cena celeste escura para dar contraste às estrelas.
+Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras, tipografia serifada e detalhes de papelaria. A folha `styles/base.css` organiza as ilustrações e `styles/base.css` define tokens e componentes de todas as rotas públicas. `scripts/shared/appearance.js` mantém o tema claro/noturno entre páginas e abas. O Atlas preserva uma cena celeste escura para dar contraste às estrelas.
 
 | Cor | Token | Uso |
 | --- | --- | --- |
@@ -55,22 +55,32 @@ O projeto não utiliza WebGL, Three.js ou GSAP no código atual. Esses recursos 
 
 ## Arquitetura
 
-A edição 2.0 separa os ativos da capa, arcade e Atlas e concentra as funções de armazenamento, normalização de busca, validação de IDs, movimentação e qualidade adaptativa em `core.js`. Os scripts mantêm execução nativa, sem bundler.
+### Organização do código
+
+A aplicação carrega uma folha comum (`styles/base.css`) e uma folha específica por página. Os scripts ficam em diretórios por responsabilidade. O código continua usando scripts clássicos com ordem explícita para preservar a execução direta por arquivo local; não é uma migração para ES modules. Quatro testes estruturais verificam os links locais, as folhas de estilo, a ordem do núcleo e a ausência de scripts/estilos antigos na raiz.
+
+
+A edição 2.0 separa os ativos da capa, arcade e Atlas e concentra as funções de armazenamento, normalização de busca, validação de IDs, movimentação e qualidade adaptativa em `scripts/shared/core.js`. Os scripts mantêm execução nativa, sem bundler.
 
 ```text
 ana-clara/
-├── index.html / home.css / home.js      # Capa e leitor
-├── arcade.html / arcade.css             # Biblioteca e estilos
-├── arcade-ui.css / arcade-ui.js         # Interface do arcade
-├── games.js / voyage.js                 # Mecânicas e travessia
-├── atlas.html / atlas.css / atlas.js    # Constelação
-├── core.js                             # Estado, busca, regras e perfis
-├── enseada.svg                         # Ilustração
-├── tests/                              # Núcleo e jogos (23 casos)
-├── package.json                        # Comandos de desenvolvimento
-├── .github/workflows/quality.yml        # CI
-├── docs/                               # Guias e artes
-├── .gitignore
+├── index.html, arcade.html, atlas.html
+├── assets/                 # Ilustrações SVG
+├── enseada.svg              # Gravura usada pelo quebra-cabeça
+├── styles/
+│   ├── base.css            # Tokens, cabeçalho, rodapé, controles
+│   ├── home.css            # Capa, leitor e luzes
+│   ├── arcade.css          # Biblioteca e tabuleiros
+│   └── atlas.css           # Cena celeste
+├── scripts/
+│   ├── shared/             # Núcleo e aparência
+│   ├── home/index.js       # Capa e leitor
+│   ├── arcade/             # Interface, jogos e travessia
+│   └── atlas/index.js      # Constelação
+├── tests/                  # Lógica, jogos e estrutura
+├── docs/                   # Guias e ilustrações
+├── .github/workflows/      # CI
+├── package.json
 └── README.md
 ```
 
@@ -119,7 +129,7 @@ Não há declaração de conformidade integral com WCAG ou pontuação Lighthous
 
 ### Verificações automatizadas
 
-Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte adicional `tests/games.test.cjs` cobre os 15 fluxos de conclusão em DOM simulado. Ao todo são 23 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
+Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte adicional `tests/games.test.cjs` cobre os 15 fluxos de conclusão em DOM simulado. Ao todo são 27 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
 
 
 A sintaxe dos scripts da capa e do Atlas foi verificada em uma atualização anterior. Não há evidência, nesta documentação, de uma suíte E2E completa executada contra todas as páginas publicadas.
