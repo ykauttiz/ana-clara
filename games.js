@@ -83,9 +83,11 @@ function playGame(id, area, progress, complete) {
   function draw(msg = "") {
     const focusIndex = Array.from(area.querySelectorAll("button")).indexOf(document.activeElement);
     area.replaceChildren();
-    const title = document.createElement("h2");
-    title.textContent = won ? "Página concluída" : games[id][0];
-    area.append(title);
+    if (won) {
+      const title = document.createElement("h2");
+      title.textContent = "Página concluída";
+      area.append(title);
+    }
     const desc = document.createElement("p");
     desc.textContent = won
       ? story || "Mais uma marca no seu livro."
