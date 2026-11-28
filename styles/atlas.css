@@ -24,8 +24,8 @@
 .sky { box-shadow:0 14px 42px #442d3829,inset 0 0 0 6px #f6d1ad16; }
 .sky::after { content:""; position:absolute; inset:9px; border:1px solid #f6d1ad40; border-radius:9px; pointer-events:none; z-index:1; }
 .sky .star { z-index:3; }
-.sky .star[aria-pressed="true"] { animation:star-awaken .5s ease-out; }
-@keyframes star-awaken { from { box-shadow:0 0 0 10px #ffe5b000; } to { box-shadow:0 0 24px #ffe5b07a; } }
+.sky .star[aria-pressed="true"] { animation:star-awaken .35s ease-out; }
+@keyframes star-awaken { from { opacity:.65; } to { opacity:1; } }
 .sky .orbit { animation:orbit-drift 12s ease-in-out infinite alternate; }
 .sky .orbit.two { animation-name:orbit-drift-two; }
 @keyframes orbit-drift { to { transform:rotateX(55deg) rotateZ(32deg); } }

@@ -31,3 +31,7 @@ Nenhuma edição particular deve entrar no repositório público.
 ## Movimento compartilhado
 
 `styles/base.css` define os efeitos comuns e `scripts/shared/motion.js` controla a preferência global, barra de leitura, partículas temporárias e revelação de cartões. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia inicia por turnos e permite ativar movimento quando a preferência de acessibilidade permite.
+
+## Auditoria de compatibilidade
+
+O CI usa matriz Chromium/Firefox/WebKit, com capturas e relatórios axe. A preferência global cancela também animações programáticas ativas; o modo local do Atlas não pode contradizê-la. A travessia reinicia seu próprio estado sem acumular controladores. Referências: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Playwright Browsers](https://playwright.dev/docs/browsers), [web.dev animations](https://web.dev/articles/animations-guide).

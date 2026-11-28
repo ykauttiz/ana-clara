@@ -234,7 +234,7 @@ ana-clara/
 
 ## Desenvolvimento e testes
 
-A revisão de estabilidade acrescenta testes de navegação, tema, responsividade, leitor local, persistência, travessia e Atlas em Chromium com Playwright. Para rodar localmente (Python e Node disponíveis): `npm install --no-save --package-lock=false @playwright/test@1.56.1`, `npx playwright install chromium` e `npm run test:browser`. Consulte o CI para resultados. A edição pública não exige dependências de runtime.
+A revisão de estabilidade acrescenta testes de navegação, tema, responsividade, leitor local, persistência, travessia e Atlas em Chromium com Playwright. Para rodar localmente (Python e Node disponíveis): `npm install --no-save --package-lock=false @playwright/test@1.56.1 @axe-core/playwright@4.10.2`, `npx playwright install chromium firefox webkit` e `npm run test:browser`. Consulte o CI para resultados. A edição pública não exige dependências de runtime.
 
 A aplicação continua sem dependências JavaScript de runtime. Node.js 20+ é necessário apenas para executar as verificações de desenvolvimento; não é preciso instalar pacotes.
 
@@ -271,6 +271,8 @@ A refatoração não implica cobertura de testes E2E de todos os jogos. O leitor
 
 ## Qualidade e privacidade
 
+A auditoria de compatibilidade executa Chromium, Firefox e WebKit em jobs separados. Capturas de tela em 390 e 1440 px nos dois temas e relatórios axe são gerados como artefatos do CI; achados graves/críticos bloqueiam a verificação. Consulte o resultado efetivo no workflow. Isso não substitui testes em aparelhos físicos ou auditoria manual WCAG.
+
 > [!IMPORTANT]
 > O repositório é público e não possui autenticação de visitantes. Não envie conversas, fotografias particulares, credenciais ou edições pessoais ao Git. O leitor local deve receber apenas HTML de origem confiável; seu isolamento não é garantia absoluta contra documentos maliciosos.
 
@@ -278,12 +280,12 @@ A implementação contempla navegação por teclado em componentes principais, c
 
 | Verificação | Situação documentada |
 | --- | --- |
-| Sintaxe dos seis scripts da aplicação | Verificação de compilação JavaScript realizada durante a refatoração |
+| Sintaxe dos scripts da aplicação | Verificação de compilação JavaScript realizada durante a refatoração |
 | Núcleo compartilhado | 8 casos executados em ambiente JavaScript |
 | Jogos convencionais | 15 fluxos de conclusão executados em DOM simulado |
 | CI | Workflow configurado; consultar o resultado real |
 | Catálogo de jogos | Conferido com o código |
-| Testes E2E de todos os ambientes | Ainda não comprovados |
+| Testes E2E dos ambientes | 12 cenários aprovados anteriormente em Chromium; matriz ampliada nesta revisão |
 | Publicação online | Não confirmada nesta revisão |
 | Métricas reais em aparelhos físicos | Pendentes |
 
@@ -296,8 +298,8 @@ A implementação contempla navegação por teclado em componentes principais, c
 - [x] Refatoração de ativos e núcleo compartilhado
 - [ ] Suíte de regressão automatizada para todos os jogos
 - [x] CI de sintaxe e testes unitários configurado
-- [ ] Verificação automatizada de links
-- [ ] Auditoria de acessibilidade e Core Web Vitals
+- [x] Verificação automatizada de referências locais
+- [ ] Auditoria manual de acessibilidade e Core Web Vitals
 - [ ] Novos cenários ilustrados e experiências de movimento
 - [ ] Avaliação de 3D real com fallback leve
 
