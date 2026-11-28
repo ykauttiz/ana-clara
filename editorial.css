@@ -1,0 +1,30 @@
+/* Rose & paper: shared editorial finish for the public experience. */
+:root{--rose-ink:#442d38;--rose-paper:#fff8f5;--rose-accent:#a43e60;--rose-line:#dfc3ca;--rose-soft:#f7e7e9;--rose-dark:#2d202a;--rose-night:#261d25}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+header,footer{gap:12px;flex-wrap:wrap}header a,header button{min-height:44px;display:inline-flex;align-items:center}header nav{flex-wrap:wrap;gap:12px}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.045em}
+button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rose-accent);outline-offset:3px}
+body:not(.evening){--ink:var(--rose-ink);--paper:var(--rose-paper);--muted:#745964;--wine:var(--rose-accent);--rule:var(--rose-line);--tint:var(--rose-soft);--gold:var(--rose-accent);--rose:#ad5571;--border:var(--rose-line);--line:var(--rose-line);--bg:var(--rose-paper);color-scheme:light;background:var(--rose-paper);color:var(--rose-ink)}
+body:not(.evening) header,body:not(.evening) footer{border-color:var(--rose-line);color:var(--rose-ink)}
+body:not(.evening) header a,body:not(.evening) .eyebrow,body:not(.evening) h1 i{color:var(--rose-accent)}
+body:not(.evening) .lead,body:not(.evening) p{color:#745964}
+body:not(.evening) button,body:not(.evening) select,body:not(.evening) .open{background:#fffdfb;color:var(--rose-ink);border-color:var(--rose-line)}
+body:not(.evening) button:hover,body:not(.evening) button[aria-pressed=true]{background:var(--rose-soft)}
+body:not(.evening) .open{background:var(--rose-accent);color:white;border-color:var(--rose-accent);box-shadow:none}
+body:not(.evening) .chapter,body:not(.evening) .panel,body:not(.evening) .tile{background:#fffdfb;color:var(--rose-ink);border-color:var(--rose-line);box-shadow:none;border-radius:10px}
+body:not(.evening) .chapter:hover,body:not(.evening) .tile:hover{border-color:var(--rose-accent);background:var(--rose-soft)}
+body:not(.evening) .chapter:before{display:none}
+body:not(.evening) .chapter small,body:not(.evening) .chapter .symbol{color:var(--rose-accent)}
+body:not(.evening) .scene-caption{color:#745964}
+body:not(.evening) .art{border-radius:12px;border:1px solid var(--rose-line);box-shadow:10px 10px 0 var(--rose-soft)}
+body:not(.evening) .scene:before{display:none}
+body:not(.evening) .sky-dust{display:none}
+body:not(.evening) .sky{border-radius:12px}
+body:not(.evening) .sky .star{background:#261d25;color:#f6d1ad;border-color:#e6b3b0}
+body:not(.evening) .sky .star[aria-pressed=true]{background:#f6d1ad;color:#40202d}
+body:not(.evening) #field button.lit{background:#a43e60;color:#fff}
+body:not(.evening) .sailing,body:not(.evening) .map-tiles{color:#fff5e8}
+body:not(.evening) .board .picked{outline:2px solid var(--rose-accent)}
+body.evening{--paper:#261d25;--ink:#f9e9e4;--muted:#d7bfc5;--wine:#f1a9bc;--rule:#a47b8966;--tint:#362731}
+@media(max-width:700px){header nav{gap:6px}h1{font-size:clamp(42px,11vw,70px)}.chapter,.tile{min-width:0}body:not(.evening) .art{box-shadow:6px 6px 0 var(--rose-soft)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
