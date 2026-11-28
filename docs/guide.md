@@ -48,6 +48,10 @@ O documento é renderizado em um iframe com sandbox, sem permissão de mesma ori
 - Para conservar o progresso de uma edição, abra o HTML diretamente em um navegador que permita o armazenamento local.
 - O iframe não é uma garantia absoluta contra HTML malicioso.
 
+## Aparência
+
+O controle Tema noturno/Tema claro está disponível em todas as páginas públicas. A escolha é preservada entre rotas no mesmo navegador quando o armazenamento está disponível. O estilo interno de edições importadas não é alterado pelo leitor.
+
 ## Persistência
 
 | Chave de armazenamento | Conteúdo |
