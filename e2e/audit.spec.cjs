@@ -36,6 +36,20 @@ test("global reduced motion locks local animation overrides",async({page})=>{
   await page.locator("#pause").click();
   await expect(page.locator("html")).toHaveClass(/paused/);
 });
+test("Home and navigation links meet 44px touch targets at 390px",async({page})=>{
+  await page.setViewportSize({width:390,height:900});
+  for(const path of ["/index.html","/arcade.html","/atlas.html"]){
+    await page.goto(path);
+    const home=page.getByRole("navigation").getByRole("link",{name:"Início",exact:true});
+    const links=path==="/index.html" ? [home,page.getByRole("link",{name:"Explorar os 16 jogos →",exact:true})] : [home];
+    await page.evaluate(()=>document.fonts.ready);
+    for(const link of links){
+      const box=await link.boundingBox();
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
 test("voyage supports repeated restarts and route disposal",async({page})=>{
   await page.goto("/arcade.html#g15");
   await page.getByRole("button",{name:"Começar",exact:true}).click();

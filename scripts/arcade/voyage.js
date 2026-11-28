@@ -8,7 +8,7 @@ function startVoyage(host, onWin) {
     previous = 0,
     ended = false;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
-  let manual = true; // Start in the predictable, untimed mode.
+  let manual = true;
   let disposed = false;
   const track = [0, 2, 1, 2, 0, 1];
   let turn = 0;
@@ -114,11 +114,12 @@ function startVoyage(host, onWin) {
   host.querySelector(".reset-voyage").onclick = () => {
     cancelAnimationFrame(frame);
     lane = 1; stars = 0; target = 0; progress = 0; turn = 0; previous = 0; ended = false;
-    manual = true;
     light.hidden = false;
     host.classList.remove("arrived");
     host.querySelectorAll("[data-dir], .advance").forEach(button => { button.disabled = false; });
-    describe(); modeChanged(); screen.focus({preventScroll:true});
+    describe();
+    modeChanged();
+    screen.focus({ preventScroll: true });
   };
   modeChanged();
   describe();

@@ -12,7 +12,7 @@
     control.textContent = evening ? "Tema claro" : "Tema noturno";
     control.setAttribute("aria-pressed", String(evening));
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = evening ? "#261d25" : "#fff8f5";
+    if (meta) meta.content = evening ? "#1d1721" : "#faf6f1";
   }
   control.addEventListener("click", () => {
     evening = !evening;

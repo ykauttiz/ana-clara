@@ -1,37 +1,90 @@
-/* Atlas — a quiet, interactive night-sky print. */
-.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,6vw,80px);padding:16px 0 44px}
-.atlas-intro h1{max-width:9ch}
-.place-label{color:var(--accent);font-weight:600;font-size:15px}
-.atlas-controls{margin-top:24px}
-.atlas-controls label,.atlas-note{font-size:13px;color:var(--muted)}
-.atlas-note{max-width:44ch}
-.sky-figure{margin:0;min-width:0}
-.sky-figure figcaption{padding:12px 0;color:var(--muted);font-size:13px;text-align:center}
-.sky{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:radial-gradient(ellipse at 50% 51%,#4b304b 0%,#281f39 48%,#171827 100%);border-radius:24px;box-shadow:0 20px 60px #20152530}
-.sky canvas,#connections,#stars{position:absolute;inset:0;width:100%;height:100%}
-.sky canvas,#connections{pointer-events:none}
-#connections{overflow:visible}
-.constellation-line{stroke:#f4c1c4;stroke-width:1.35;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .65s ease,opacity .3s}
-.constellation-line.revealed{opacity:.92;stroke-dashoffset:0}
-.sky.complete .constellation-line{stroke:#ffe0cc}
-.sky .star{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;padding:0;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:#282139;color:#f8d8c5;border:1px solid #cfa2b8;font-size:23px;line-height:1;z-index:2}
-.sky .star[aria-pressed="true"]{background:#fbe1cd;color:#55263c;box-shadow:0 0 28px #f4c1c475;border-color:#ffe2cf}
-.sky .star:active{transform:translate(-50%,-50%)}
-.sky .star:focus-visible{outline:3px solid #fff8f5;outline-offset:3px}
-.sky-label,.sky-caption{position:absolute;left:0;width:100%;text-align:center;color:#f3d1d6;font-size:11px;letter-spacing:.16em;pointer-events:none}
-.sky-label{top:5%}.sky-caption{bottom:5%;letter-spacing:.08em}
-.atlas-journal{margin:0 0 64px;padding:28px 0 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.journal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.journal-heading h2{margin-bottom:12px}
-#count{font:400 32px Georgia,serif;white-space:nowrap;color:var(--accent)}
-.star-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
-.star-entry{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
-.entry-mark{font-size:20px;color:var(--accent)}
-.atlas-completion{background:var(--tint);border-radius:18px;padding:24px;text-align:center;margin:20px 0}
-.atlas-completion>span{font-size:26px;color:var(--accent)}
-.atlas-completion h3{font-size:30px;margin:6px 0}
-.atlas-completion p{margin:4px 0}
-.atlas-page .chapter-art{height:clamp(125px,15vw,185px)}
-.atlas-page .chapter a{margin-top:auto;padding-top:12px;min-height:44px}
-html.paused .constellation-line{transition:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-bottom:28px}.atlas-intro h1{max-width:none}.sky{max-width:540px;margin:auto}.star-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.hero h1 i { display: block; }
+.hero label { color: var(--muted); font-size: var(--text-small); }
+.hero .controls { margin-top: var(--space-2); }
+.hero .lead { max-width: 34ch; }
+.quality-control { display: inline-flex; gap: var(--space-1); align-items: center; flex-wrap: wrap; }
+.atlas-place { display: flex; flex-wrap: wrap; gap: .25rem var(--space-2); font-size: var(--text-small); letter-spacing: .07em; font-variant-caps: all-small-caps; }
+#atlas-location { color: var(--accent); font-weight: 650; }
+#atlas-coordinates, #count { font-variant-numeric: tabular-nums; }
+.sky-figure { margin: 0; min-width: 0; }
+.sky-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem var(--space-1); padding-top: var(--space-1); color: var(--muted); font-size: var(--text-small); }
+#atlas-name { color: var(--ink); font-weight: 650; }
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.3;
+  border-radius: var(--radius-scene);
+  background: radial-gradient(ellipse at 52% 82%, #4c3049, #292438 57%, #181929 100%);
+  box-shadow: var(--shadow-scene);
+}
+
+.sky :is(canvas, svg) { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+.constellation-line {
+  stroke: #f5c5b6;
+  stroke-linecap: round;
+  stroke-width: .32;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 420ms var(--ease), opacity var(--duration);
+}
+.constellation-line.revealed { stroke-dashoffset: 0; opacity: .82; }
+.complete .constellation-line { stroke: #ffe0ae; opacity: 1; filter: drop-shadow(0 0 3px #ffc68890); }
+.revealing .constellation-line { animation: trace-edge 850ms var(--ease) calc(var(--line-order) * 52ms) both; }
+@keyframes trace-edge { from { stroke-dashoffset: 1; opacity: 0; } }
+
+.sky .star {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f8d8c5;
+  font-size: 1.125rem;
+}
+
+.sky .star:hover { background: #574359; }
+.sky .star:focus-visible { outline-color: #ffe2a5; }
+.sky .star[aria-pressed="true"] { color: #ffe0ae; text-shadow: 0 0 .65rem #ffc688; }
+.sky .star:not([aria-pressed="true"]) { color: #f4d9cb; }
+.paused .constellation-line { transition: none; animation: none; }
+.offscreen .constellation-line { transition: none; }
+
+.atlas-journal { max-width: 48rem; margin-inline: auto; }
+.journal-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--space-2); margin-bottom: var(--space-2); }
+.journal-heading h2 { margin: 0; }
+#count { color: var(--accent); font: 470 var(--text-card)/1.2 var(--font-display); white-space: nowrap; }
+.atlas-journal progress { height: .375rem; margin-bottom: var(--space-2); }
+#message { min-height: 2lh; margin-bottom: var(--space-1); }
+.star-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem var(--space-1); margin-bottom: var(--space-2); }
+.star-entry { display: flex; align-items: center; gap: var(--space-1); text-align: start; }
+.entry-mark { color: var(--accent); }
+.atlas-completion { display: flex; gap: var(--space-2); margin-block: var(--space-2); padding-block: var(--space-2); border-block: 1px solid var(--rule); }
+.atlas-completion > span { color: var(--accent); }
+.atlas-completion h3 { margin-bottom: .25rem; }
+.atlas-completion p, .atlas-note { margin-bottom: 0; }
+.revealing .atlas-completion { animation: completion-in 300ms var(--ease) 1000ms both; }
+@keyframes completion-in { from { opacity: 0; } }
+.atlas-note { font-size: var(--text-small); }
+.atlas-page .chapter-art[src="enseada.svg"] { object-fit: cover; }
+
+@media (max-width: 46rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .sky-figure { width: min(100%, 36rem); justify-self: center; }
+  .sky { aspect-ratio: 1.14; }
+}
+@media (max-width: 34rem) { .star-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

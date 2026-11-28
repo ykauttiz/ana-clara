@@ -4,7 +4,9 @@
 
 ## Responsabilidades
 
-- `styles/base.css`: única fonte de tokens visuais, temas, controles, tipografia e componentes compartilhados.
+- `styles/tokens.css`: fontes locais, temas e escalas visuais.
+- `styles/base.css`: ordem de camadas, reset, tipografia e acessibilidade.
+- `styles/components.css`: navegação, controles, cartões e superfícies compartilhadas.
 - `styles/{home,arcade,atlas}.css`: apenas layouts e interações de cada ambiente.
 - `scripts/shared/`: armazenamento, regras puras, preferências de aparência.
 - `scripts/home/`: capa, leitor e desafio de luzes.
@@ -16,7 +18,7 @@ As páginas HTML permanecem na raiz para preservar URLs e GitHub Pages. Scripts 
 ## Como modificar
 
 1. Identifique o ambiente e altere a folha ou script correspondente.
-2. Se a mudança é comum a todos, altere somente o componente em base.css ou o núcleo compartilhado.
+2. Se a mudança é comum a todos, altere o token em `tokens.css`, o componente em `components.css` ou o núcleo compartilhado.
 3. Rode `npm run check` e `npm test` com Node.js 20+.
 4. Teste o navegador e verifique o resultado do CI antes da integração.
 
@@ -30,12 +32,12 @@ Nenhuma edição particular deve entrar no repositório público.
 
 ## Movimento compartilhado
 
-`styles/base.css` define os efeitos comuns e `scripts/shared/motion.js` controla a preferência global, barra de leitura, partículas temporárias e revelação de cartões. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia inicia por turnos e permite ativar movimento quando a preferência de acessibilidade permite.
+`styles/base.css` aplica a redução de movimento e `scripts/shared/motion.js` controla a preferência global, a perspectiva da capa e as partículas de conquista. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia começa por turnos e oferece modo em movimento conforme a preferência de acessibilidade.
 
 ## Auditoria de compatibilidade
 
-O CI usa matriz Chromium/Firefox/WebKit, com capturas e relatórios axe. A preferência global cancela também animações programáticas ativas; o modo local do Atlas não pode contradizê-la. A travessia reinicia seu próprio estado sem acumular controladores. Referências: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Playwright Browsers](https://playwright.dev/docs/browsers), [web.dev animations](https://web.dev/articles/animations-guide).
+O CI usa Chromium, Firefox e WebKit, com capturas e relatórios axe. A preferência global cancela também animações programáticas ativas; o modo local do Atlas não pode contradizê-la. A Travessia reinicia o estado sem criar outro controlador.
 
 ## Constelação simbólica de Anápolis
 
-`config.js` contém metadados, seis pontos e conexões. O controlador cria botões acessíveis e linhas SVG independentes do canvas decorativo. A chave `atlas-celeste-v2:anapolis-first-night` evita misturar descobertas da edição anterior; as preferências gráficas antigas são reaproveitadas. A constelação é artística, não um mapa astronômico.
+`scripts/atlas/config.js` define os textos, seis estrelas e conexões. O controlador cria botões acessíveis e linhas SVG independentes do canvas decorativo. A chave `atlas-celeste-v2:anapolis-first-night` preserva as descobertas dessa edição por índice; as preferências gráficas da edição anterior são reaproveitadas. As linhas aparecem quando as duas pontas são descobertas. A revelação final não se repete ao recarregar e é instantânea com movimento reduzido. A constelação é artística, não um mapa astronômico.

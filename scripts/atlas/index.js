@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const config = AtlasConfig;
+  const config = window.AtlasConfig;
   const $ = id => document.getElementById(id);
   const sky = $("sky"), canvas = $("canvas"), ctx = canvas.getContext("2d");
   const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,21 +11,26 @@
   let quality = validQuality(saved.quality) ? saved.quality : validQuality(previous.quality) ? previous.quality : "auto";
   let manual = typeof saved.manual === "boolean" ? saved.manual : previous.manual === true;
   let selected = new Set(ObservatoryCore.validIds(saved.selected, config.stars.length));
-  let visible = true, raf = 0, last = 0, w = 0, h = 0, particles = [];
+  let visible = true, raf = 0, last = 0, w = 0, h = 0, particles = [], pulse;
+  const journal = $("journal");
   const globalReduced = () => media.matches || !!window.ObservatoryMotion?.reduced();
   const reduced = () => manual || globalReduced();
   $("atlas-name").textContent = config.title;
+  $("atlas-eyebrow").textContent = config.eyebrow;
   $("atlas-location").textContent = config.location;
+  $("atlas-coordinates").textContent = config.coordinates;
+  $("atlas-subtext").textContent = config.subtext;
   $("atlas-description").textContent = config.description;
   $("completion-title").textContent = config.completionTitle;
   $("completion-text").textContent = config.completionText;
   $("meter").max = config.stars.length;
   const ns = "http://www.w3.org/2000/svg";
-  const lines = config.connections.map(([a,b]) => {
+  const lines = config.connections.map(([a,b], index) => {
     const p = config.stars[a], q = config.stars[b];
     const line = document.createElementNS(ns,"line");
     for (const [k,v] of Object.entries({x1:p.x,y1:p.y,x2:q.x,y2:q.y,pathLength:1}))line.setAttribute(k,v);
     line.setAttribute("class","constellation-line");
+    line.style.setProperty("--line-order",index);
     $("connections").append(line);
     return line;
   });
@@ -40,17 +45,24 @@
     return b;
   });
   const entries = config.stars.map((star,i)=>{
-    const b=document.createElement("button"); b.type="button"; b.className="star-entry";
+    const b=document.createElement("button"); b.type="button"; b.className="star-entry quiet";
     const icon=document.createElement("span");icon.className="entry-mark";icon.setAttribute("aria-hidden","true");icon.textContent="✧";
     const name=document.createElement("span");name.textContent=star.label;
     b.append(icon,name);b.addEventListener("click",()=>discover(i));$("star-list").append(b);return b;
   });
   function save(){ObservatoryCore.write(key,{selected:[...selected],quality,manual});}
+  function stopReveal(){
+    pulse?.cancel();
+    pulse=undefined;
+    sky.classList.remove("revealing");
+    journal.classList.remove("revealing");
+  }
+  function canAnimate(){return !reduced()&&!document.hidden;}
   function render(message=""){
     const done = selected.size === config.stars.length;
     $("meter").value=selected.size;
     $("count").textContent=selected.size+" / "+config.stars.length;
-    $("message").textContent=message || (done?config.completionTitle:selected.size+" de "+config.stars.length+" estrelas descobertas.");
+    $("message").textContent=message || selected.size+" de "+config.stars.length+" estrelas descobertas.";
     $("completion").hidden=!done;
     sky.classList.toggle("complete",done);
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(selected.has(i))));
@@ -65,11 +77,18 @@
   }
   function discover(i){
     const fresh=!selected.has(i);
-    selected.add(i);save();
+    if(fresh){selected.add(i);save();}
     const star=config.stars[i];
-    render(star.label+" — "+star.note);
-    if(fresh && selected.size===config.stars.length)document.dispatchEvent(new Event("observatory:achievement"));
-    if(fresh&&!reduced())window.ObservatoryMotion?.animate(buttons[i],[{opacity:.6},{opacity:1}],{duration:260,easing:"ease-out"});
+    const finished=fresh&&selected.size===config.stars.length;
+    render(finished ? config.completionTitle+"." : star.label+" — "+star.note);
+    if(!fresh||!canAnimate())return;
+    stopReveal();
+    if(finished){
+      sky.classList.add("revealing");
+      journal.classList.add("revealing");
+    }else if(visible){
+      pulse=window.ObservatoryMotion?.animate(buttons[i],[{opacity:.65},{opacity:1}],{duration:230,easing:"ease-out"});
+    }
   }
   function draw(t){
     if(!ctx||!w||!h)return;
@@ -97,20 +116,22 @@
   function sync(){
     document.documentElement.classList.toggle("paused",reduced());
     sky.classList.toggle("offscreen",!visible||document.hidden);
+    if(!canAnimate())stopReveal();
+    else if(!visible){pulse?.cancel();pulse=undefined;}
     $("pause").disabled=globalReduced();
     $("pause").title=globalReduced()?"Efeitos reduzidos pela preferência global":"";
     $("pause").textContent=reduced()?"Movimento reduzido":"Pausar movimento";
     $("pause").setAttribute("aria-pressed",String(reduced()));
     if(raf)cancelAnimationFrame(raf);raf=0;last=0;draw(0);
-    if(!reduced()&&visible&&!document.hidden&&ctx)raf=requestAnimationFrame(tick);
+    if(canAnimate()&&visible&&ctx)raf=requestAnimationFrame(tick);
   }
   $("pause").onclick=()=>{if(globalReduced())return;manual=!manual;save();sync();};
   $("quality").value=quality;
   $("quality").onchange=()=>{quality=$("quality").value;save();resize();};
-  $("reset").onclick=()=>{selected.clear();save();render();};
+  $("reset").onclick=()=>{stopReveal();selected.clear();save();render();};
   $("clear").onclick=()=>{
     if(!confirm("Apagar as descobertas e preferências do Atlas neste aparelho?"))return;
-    selected.clear();quality="auto";manual=false;$("quality").value=quality;
+    stopReveal();selected.clear();quality="auto";manual=false;$("quality").value=quality;
     ObservatoryCore.remove("atlas-celeste-v1");ObservatoryCore.remove(key);
     render();resize();sync();
   };

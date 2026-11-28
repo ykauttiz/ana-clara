@@ -2,7 +2,7 @@ const {test, expect} = require("@playwright/test");
 test.beforeEach(async ({page}) => {
   page.on("pageerror", error => { throw error; });
 });
-for (const width of [320,390,768,1440]) {
+for (const width of [320,360,390,430,768,1024,1440]) {
   test("layout and theme at "+width+"px", async ({page}) => {
     await page.setViewportSize({width,height:900});
     await page.goto("/index.html");
@@ -83,8 +83,10 @@ test("reader rejects invalid file and opens trusted fixture",async ({page})=>{
   const file=page.locator("#file");
   await file.setInputFiles({name:"invalid.html",mimeType:"text/html",buffer:Buffer.from("<p>invalid</p>")});
   await expect(page.locator("#notice")).toContainText("Selecione");
-  await file.setInputFiles({name:"fixture.html",mimeType:"text/html",buffer:Buffer.from('<!doctype html><meta name="edition" content="entre-paginas-v1"><p>Livro de teste</p>')});
-  await expect(page.frameLocator("#book").getByText("Livro de teste")).toBeVisible();
+  await file.setInputFiles({name:"fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({format:"entre-paginas-v1",title:"Livro de teste",pages:["<b>Texto literal</b>"]}))});
+  await expect(page.locator("#book").getByRole("heading",{name:"Livro de teste"})).toBeVisible();
+  await expect(page.locator("#book p")).toHaveText("<b>Texto literal</b>");
+  await expect(page.locator("#book b")).toHaveCount(0);
   await page.locator("#close").click();
   await expect(page.locator("#cover")).toBeVisible();
 });
@@ -115,16 +117,45 @@ test("decorative effects do not block game navigation",async ({page})=>{
 });
 
 test("Anápolis symbolic constellation reveals six links and persists",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
  await page.goto("/atlas.html");
+ await expect(page.locator("#pause")).toBeDisabled();
  await expect(page.locator("#atlas-location")).toHaveText("Anápolis, Goiás");
+ await expect(page.locator("#atlas-coordinates")).toHaveText("16.328° S · 48.953° W");
+ await expect(page.locator("#atlas-name")).toHaveText("Constelação da primeira noite");
  await expect(page.locator("#completion")).toBeHidden();
- for(const entry of await page.locator(".star-entry").all())await entry.click();
+ const [first,second,...rest] = await page.locator(".star-entry").all();
+ await first.focus();
+ await page.keyboard.press("Enter");
+ await expect(page.locator(".star").first()).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator(".constellation-line.revealed")).toHaveCount(0);
+ await second.click();
+ await expect(page.locator(".constellation-line.revealed")).toHaveCount(1);
+ for(const entry of rest)await entry.click();
  await expect(page.locator(".constellation-line.revealed")).toHaveCount(6);
  await expect(page.locator("#completion")).toBeVisible();
+ await expect(page.locator("#completion-title")).toHaveText("Constelação revelada");
+ await expect(page.locator("#sky")).not.toHaveClass(/revealing/);
  await page.reload();
  await expect(page.locator(".constellation-line.revealed")).toHaveCount(6);
  await page.locator("#reset").click();
  await expect(page.locator(".constellation-line.revealed")).toHaveCount(0);
+});
+
+test("Atlas reveals once and local pause skips the remaining animation",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/atlas.html");
+ for(const entry of await page.locator(".star-entry").all())await entry.click();
+ await expect(page.locator("#sky")).toHaveClass(/revealing/);
+ await page.locator("#pause").click();
+ await expect(page.locator("#sky")).not.toHaveClass(/revealing/);
+ await expect(page.locator("#completion")).toBeVisible();
+ await page.locator("#reset").click();
+ for(const entry of await page.locator(".star-entry").all())await entry.click();
+ await expect(page.locator("#sky")).not.toHaveClass(/revealing/);
+ await expect(page.locator("#completion")).toBeVisible();
+ await page.reload();
+ await expect(page.locator("#sky")).not.toHaveClass(/revealing/);
 });
 test("arcade categories filter without breaking search",async({page})=>{
  await page.goto("/arcade.html");
