@@ -43,7 +43,8 @@
 #field { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); margin-block: var(--space-2); }
 #field button { min-width: 0; padding: .45rem; font-size: 1.5rem; }
 #field .lit { background: var(--accent); color: var(--on-accent); }
-.reader iframe { display: block; width: 100%; height: 82vh; margin-top: var(--space-2); border: 1px solid var(--control-edge); border-radius: var(--radius-control); background: #fff9f5; }
+.reader article { margin: var(--space-5) auto; max-width: 65ch; overflow-wrap: anywhere; }
+.reader article p { white-space: pre-wrap; line-height: 1.75; }
 
 @media (max-width: 56rem) { .library .chapters { --chapter-columns: 2; } }
 @media (max-width: 46rem) {

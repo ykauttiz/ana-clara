@@ -13,11 +13,11 @@
     subtext: "Anápolis, Goiás · Onde tudo começou",
     stars: [
       {x:50,y:36,label:"Encontro",note:"O instante em que dois caminhos se cruzaram."},
-      {x:31,y:23,label:"Primeira luz",note:"O começo, antes de sabermos que era um começo."},
+      {x:31,y:23,label:"Começo",note:"O começo, antes de sabermos que era um começo."},
       {x:19,y:47,label:"Descoberta",note:"Uma noite que ganhou um lugar próprio na memória."},
       {x:51,y:78,label:"Memória",note:"O ponto para onde o olhar volta quando pensa naquela noite."},
       {x:82,y:44,label:"Caminho",note:"O fio que liga aquela noite às páginas que vieram depois."},
-      {x:69,y:20,label:"Horizonte",note:"Tudo o que ainda não estava escrito."}
+      {x:69,y:20,label:"Esperança",note:"Tudo o que ainda não estava escrito."}
     ],
     connections:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]
   };

@@ -28,7 +28,7 @@ A cena, os cartões e o arcade têm ajustes responsivos. A preferência de redu�
 
 ### Componentes e tema
 
-O cabeçalho e rodapé, cartões, botões, campos, painéis, tabuleiros e indicadores de foco seguem os mesmos tokens CSS. A preferência de tema usa `entre-paginas-appearance-v1` e migra a opção noturna antiga do arcade. Edições HTML importadas permanecem isoladas e conservam seu próprio CSS.
+O cabeçalho e rodapé, cartões, botões, campos, painéis, tabuleiros e indicadores de foco seguem os mesmos tokens CSS. A preferência de tema usa `entre-paginas-appearance-v1` e migra a opção noturna antiga do arcade. O leitor local exibe os textos da edição JSON com a tipografia e o tema da página.
 
 - **Tokens**: escala de espaços de 8, 16 e 24 px, com seções fluidas de 32–52 e 48–96 px. Largura máxima de 73 rem e margem lateral fluida. Títulos, subtítulos e corpo têm escalas em `clamp()` com limites em rem.
 - **Controles**: ação principal preenchida; ações secundárias com borda; preferências como botões de texto. Alvos principais de pelo menos 44 px, foco de 3 px e estado ativo que também muda um rótulo, traço ou símbolo.
@@ -111,7 +111,7 @@ flowchart TD
     C --> H
     C --> I["Canvas 2D"]
     A --> H
-    D --> J["iframe sandbox"]
+    D --> J["Leitor de texto JSON"]
 ```
 
 ### Decisões de engenharia
@@ -189,7 +189,6 @@ O `.gitignore` ajuda a evitar inclusões acidentais, mas não protege arquivos j
 | [web.dev — High-performance CSS animations](https://web.dev/articles/animations-guide) | Desempenho de animações |
 | [web.dev — Web Vitals](https://web.dev/articles/vitals) | Métricas de experiência |
 | [W3C — WCAG 2.2](https://www.w3.org/TR/WCAG22/) | Referência de acessibilidade |
-| [MDN — iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) | Isolamento de documentos |
 | [GitHub Docs — GitHub Pages](https://docs.github.com/en/pages) | Publicação estática |
 
 ---

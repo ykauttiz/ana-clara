@@ -5,18 +5,27 @@ const $ = (id) => document.getElementById(id);
       target = 0, readGeneration = 0;
     function clearBook() {
       readGeneration++;
-      $("book").removeAttribute("srcdoc");
+      $("book").replaceChildren();
       $("file").value = "";
       $("notice").textContent = "";
     }
-    function localLinks() {
-      document.addEventListener("click", (e) => {
-        const a = e.target.closest?.('a[href]');
-        if (!a || e.defaultPrevented) return;
-        e.preventDefault();
-        const href = a.getAttribute("href");
-        if (href.startsWith("#")) window.location.hash = href;
-      });
+    function renderEdition(edition) {
+      const validText = (value, limit) =>
+        typeof value === "string" && value.length <= limit && value.trim().length > 0;
+      if (edition?.format !== "entre-paginas-v1" || !validText(edition.title, 200) ||
+          !Array.isArray(edition.pages) || edition.pages.length < 1 || edition.pages.length > 100 ||
+          !edition.pages.every(page => validText(page, 20000))) {
+        throw new Error("Formato de edição inválido");
+      }
+      clearBook();
+      const title = document.createElement("h2");
+      title.textContent = edition.title;
+      $("book").append(title);
+      for (const page of edition.pages) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = page;
+        $("book").append(paragraph);
+      }
     }
     function board() {
       const grid = $("field");
@@ -59,7 +68,6 @@ const $ = (id) => document.getElementById(id);
       if (location.hash !== "#jogo") location.hash = "jogo";
       else showGame();
     }
-    $("jump").onclick = (e) => { e.preventDefault(); start(); };
     $("play").onclick = start;
     $("restart").onclick = showGame;
     function showHome() {
@@ -87,17 +95,10 @@ const $ = (id) => document.getElementById(id);
       const generation = ++readGeneration;
       $("notice").textContent = "Lendo a edição…";
       try {
-        if (f.size > 1e7) throw Error();
+        if (f.size > 1000000) throw Error();
         const page = await f.text();
         if (generation !== readGeneration) return;
-        if (!page.includes("entre-paginas-v1")) throw Error();
-        // The policy precedes any imported markup; avoid parsing the file in
-        // the parent document, where an inert parse can still load resources.
-        const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'; object-src 'none'";
-        const prefix = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + policy + '"><meta name="referrer" content="no-referrer">';
-        const shim = "<script>(" + localLinks.toString() + ")()<" + "/script>";
-        clearBook();
-        $("book").srcdoc = prefix + shim + page;
+        renderEdition(JSON.parse(page));
         $("cover").hidden = true;
         $("library").hidden = true;
         $("jogo").hidden = true;
@@ -106,7 +107,7 @@ const $ = (id) => document.getElementById(id);
       } catch {
         if (generation !== readGeneration) return;
         $("notice").textContent =
-          "Selecione o arquivo HTML da edição Entre páginas (até 10 MB).";
+          "Selecione o arquivo JSON da edição Entre páginas (até 1 MB).";
         $("file").value = "";
       }
     };

@@ -38,19 +38,17 @@ Os 16 jogos são contabilizados no progresso do arcade. Os dois desafios adicion
 
 ## Leitor de edições
 
-O botão **Abrir meu livro** permite selecionar uma edição HTML compatível que já esteja no dispositivo. O leitor verifica o tamanho do arquivo (até 10.000.000 bytes) e procura o marcador `entre-paginas-v1`. Esses critérios são verificações de formato, não uma autenticação de origem.
+Selecione **Abrir edição JSON** na capa. O arquivo permanece em memória até fechar o livro. Cada entrada de `pages` é um texto e conserva suas quebras de linha. Salve este exemplo como `livro.private.json`.
 
-O documento é renderizado em um iframe com sandbox, sem permissão de mesma origem. A política de conteúdo é inserida antes do HTML importado, sem análise prévia do documento no DOM da página principal. A política restringe vários tipos de recursos externos, mas não garante proteção absoluta contra navegação ou código malicioso. A edição não é enviada ao repositório pelo leitor.
+```json
+{"format":"entre-paginas-v1","title":"Meu livro","pages":["Primeiro capítulo.","Segunda página."]}
+```
 
-- Abra somente edições de procedência confiável.
-- Fechar o leitor descarta o documento carregado.
-- O leitor público não oferece persistência das conquistas da edição importada.
-- Para conservar o progresso de uma edição, abra o HTML diretamente em um navegador que permita o armazenamento local.
-- O iframe não é uma garantia absoluta contra HTML malicioso.
+O leitor aceita até 1 MB, título de até 200 caracteres e 1 a 100 textos de até 20.000 caracteres cada. Para migrar uma edição HTML, copie seu título e os textos para esse formato. Jogos, scripts e estilos do HTML antigo ficam fora do leitor público.
 
 ## Aparência
 
-O controle Tema noturno/Tema claro está disponível em todas as páginas públicas. A escolha é preservada entre rotas no mesmo navegador quando o armazenamento está disponível. O estilo interno de edições importadas não é alterado pelo leitor.
+O controle Tema noturno/Tema claro está disponível em todas as páginas públicas. A escolha é preservada entre rotas no mesmo navegador quando o armazenamento está disponível.
 
 ## Persistência
 

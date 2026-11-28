@@ -43,7 +43,7 @@ test("O leitor não muda de página sem arquivo e permite tentar outra vez após
   assert.equal(input.value, "");
   assert.match(get("notice").textContent, /Selecione o arquivo/);
   input.value = "edicao.html";
-  input.files = [{ size: 20, text: async () => "entre-paginas-v1" }];
+  input.files = [{ size: 20, text: async () => JSON.stringify({format:"entre-paginas-v1", title:"Edição", pages:["Texto"]}) }];
   await input.onchange();
   assert.equal(input.value, "");
   assert.equal(get("notice").textContent, "");
