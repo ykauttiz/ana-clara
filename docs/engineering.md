@@ -6,7 +6,7 @@ Referência de arquitetura, design, movimento, validação e limites da implemen
 
 ## Direção artística
 
-Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras, tipografia serifada e detalhes de papelaria. A folha compartilhada `editorial.css` reúne os ajustes das três páginas públicas. O arcade conserva o modo noturno; o Atlas preserva uma cena celeste escura para dar contraste às estrelas.
+Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras, tipografia serifada e detalhes de papelaria. A folha `editorial.css` organiza as ilustrações e `design-system.css` define tokens e componentes de todas as rotas públicas. `appearance.js` mantém o tema claro/noturno entre páginas e abas. O Atlas preserva uma cena celeste escura para dar contraste às estrelas.
 
 | Cor | Token | Uso |
 | --- | --- | --- |
@@ -19,6 +19,10 @@ Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras,
 As ilustrações `assets/book-cover.svg`, `assets/arcade-paper.svg`, `assets/atlas-paper.svg` e `assets/garden-paper.svg` são arquivos vetoriais locais. A capa tem dimensões declaradas e os cartões carregam imagens sob demanda. A tipografia usa Georgia e fontes de sistema. Não há fontes externas necessárias.
 
 A cena, os cartões e o arcade têm ajustes responsivos. A preferência de redução de movimento é preservada. A edição pessoal continua fora do repositório público.
+
+### Componentes e tema
+
+O cabeçalho e rodapé, cartões, botões, campos, painéis, tabuleiros e indicadores de foco seguem os mesmos tokens CSS. A preferência de tema usa `entre-paginas-appearance-v1` e migra a opção noturna antiga do arcade. Edições HTML importadas permanecem isoladas e conservam seu próprio CSS.
 
 ## Engenharia de movimento
 
