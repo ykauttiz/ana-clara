@@ -1,88 +1,45 @@
 <!doctype html>
 <html lang="pt-BR">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>Arcade da enseada</title
-  ><link rel="stylesheet" href="arcade.css" />
-  <header>
-    <a class="brand" href="./">✧ Entre páginas</a
-    ><a href="#menu">Todos os jogos</a>
-  </header>
-  <main id="main"><h1>Arcade da enseada</h1></main>
-  <script src="games.js"></script>
-  <script src="voyage.js"></script>
-  <script>
-    const main = document.querySelector("main"),
-      visits = [],
-      artImages = ["enseada.svg"];
-    const names = [...games.map((g) => g[0]), "Travessia das lanternas"];
-    const stamps = {
-      historia: [
-        "História",
-        "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.",
-      ],
-      album: ["Álbum", "Uma gravura do cais no fim da tarde."],
-      jardim: [
-        "Jardim",
-        "Entre os canteiros da enseada crescem flores que abrem ao anoitecer.",
-      ],
-    };
-    function route() {
-      const id = location.hash.slice(1);
-      if (Object.hasOwn(stamps, id)) {
-        if (!visits.includes(id)) visits.push(id);
-        main.innerHTML =
-          '<a class="back" href="#menu">← Jogos</a><h1>' +
-          stamps[id][0] +
-          "</h1><p>" +
-          stamps[id][1] +
-          "</p>" +
-          (id === "album"
-            ? '<img width="300" src="enseada.svg" alt="Gravura da enseada">'
-            : "");
-        return;
-      }
-      if (/^g(?:[0-9]|1[0-5])$/.test(id)) {
-        let i = +id.slice(1);
-        main.innerHTML =
-          '<a class="back" href="#menu">← Jogos</a><h1>' +
-          names[i] +
-          '</h1><section id="game" class="panel"><p>' +
-          (games[i]?.[1] || "Recolha seis lanternas com o barco.") +
-          '</p><button id="start">Começar</button></section>';
-        document.querySelector("#start").onclick = () => {
-          const g = document.querySelector("#game");
-          if (i === 15) startVoyage(g, () => {});
-          else playGame(i, g, { visits }, () => {});
-        };
-        return;
-      }
-      main.innerHTML =
-        '<h1>Arcade da enseada</h1><div class="grid">' +
-        names
-          .map(
-            (n, i) =>
-              '<a class="tile" href="#g' +
-              i +
-              '"><strong>' +
-              n +
-              "</strong><span>↗</span></a>",
-          )
-          .join("") +
-        '</div><h2>Paradas da caça ao tesouro</h2><div class="row">' +
-        Object.entries(stamps)
-          .map(
-            ([id, [title]]) =>
-              '<a class="action" href="#' + id + '">' + title + "</a>",
-          )
-          .join("") +
-        "</div>";
-    }
-    window.addEventListener("hashchange", () => {
-      route();
-      window.scrollTo(0, 0);
-    });
-    route();
-  </script>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Arcade da enseada</title><link rel="stylesheet" href="arcade.css">
+<style>
+.arc-progress{display:grid;gap:12px;margin:24px 0;padding:18px;border:1px solid var(--rule);border-radius:12px}.arc-progress progress{width:100%;accent-color:var(--wine)}.arc-progress label{display:grid;gap:6px}.arc-progress input{width:100%;border:1px solid var(--rule);border-radius:6px;padding:10px;background:var(--paper);color:var(--ink)}.tile[data-done="true"]{border-color:var(--wine)}.tile span{font-size:14px}.tile[hidden]{display:none!important}.arc-progress .row{align-items:center;flex-wrap:wrap}header nav{gap:8px;flex-wrap:wrap;justify-content:flex-end}main:focus{outline:none}@media(max-width:480px){header{gap:8px}.brand{font-size:20px}header nav a,#theme{font-size:12px}#theme{padding:6px 9px}.arc-progress{padding:12px}}@media(prefers-reduced-motion:no-preference){.tile{transition:transform .2s ease,background .2s ease}.tile:hover{transform:translateY(-2px)}}
+</style></head>
+<body><header><a class="brand" href="./">✧ Entre páginas</a><nav><a href="#menu">Todos os jogos</a><button id="theme" type="button" aria-pressed="false">Tema noturno</button></nav></header>
+<main id="main" tabindex="-1"><h1>Arcade da enseada</h1></main>
+<script src="games.js"></script><script src="voyage.js"></script>
+<script>
+"use strict";
+const main=document.querySelector("main"),visits=[],artImages=["enseada.svg"];
+const names=[...games.map(g=>g[0]),"Travessia das lanternas"];
+const stamps={historia:["História","A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada."],album:["Álbum","Uma gravura do cais no fim da tarde."],jardim:["Jardim","Entre os canteiros da enseada crescem flores que abrem ao anoitecer."]};
+const key="entre-paginas-arcade-v2";
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+const completed=new Set(Array.isArray(saved.completed)?saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<names.length):[]);
+if(Array.isArray(saved.visits))visits.push(...new Set(saved.visits.filter(v=>Object.hasOwn(stamps,v))));
+let evening=saved.evening===true;
+function save(){try{localStorage.setItem(key,JSON.stringify({completed:[...completed],visits,evening}))}catch{}}
+function markComplete(i){completed.add(i);save()}
+function theme(){document.body.classList.toggle("evening",evening);const b=document.querySelector("#theme");b.textContent=evening?"Tema claro":"Tema noturno";b.setAttribute("aria-pressed",String(evening))}
+document.querySelector("#theme").onclick=()=>{evening=!evening;theme();save()};theme();
+function el(tag,txt,parent,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;if(parent)parent.append(n);return n}
+function link(txt,hash,parent,cls){const a=el("a",txt,parent,cls);a.href="#"+hash;return a}
+function button(txt,parent,action){const b=el("button",txt,parent);b.type="button";b.onclick=action;return b}
+function route(){
+const id=location.hash.slice(1);main.replaceChildren();
+if(Object.hasOwn(stamps,id)){if(!visits.includes(id)){visits.push(id);save()}link("← Jogos","menu",main,"back");el("h1",stamps[id][0],main);el("p",stamps[id][1],main);if(id==="album"){const img=el("img","",main);img.src="enseada.svg";img.alt="Gravura da enseada";img.width=300;img.style.maxWidth="100%"}return}
+if(/^g(?:[0-9]|1[0-5])$/.test(id)){const i=Number(id.slice(1));link("← Jogos","menu",main,"back");el("h1",names[i],main);if(completed.has(i))el("p","✓ Concluído anteriormente",main,"eyebrow");const area=el("section","",main,"panel");el("p",games[i]?.[1]||"Recolha seis lanternas com o barco.",area);button("Começar",area,()=>{if(i===15)startVoyage(area,()=>markComplete(i));else playGame(i,area,{visits},()=>markComplete(i))});return}
+el("h1","Arcade da enseada",main);el("p","Escolha uma pequena aventura. Explore no seu ritmo, sem prazo.",main,"lead");
+const panel=el("section","",main,"arc-progress");panel.setAttribute("aria-label","Progresso");
+el("strong",completed.size+" de "+names.length+" jogos concluídos",panel);const meter=el("progress","",panel);meter.max=names.length;meter.value=completed.size;meter.setAttribute("aria-label","Jogos concluídos");
+const label=el("label","Encontrar jogo",panel);const filter=el("input","",label);filter.type="search";filter.placeholder="Digite um nome";
+const row=el("div","",panel,"row");let onlyUnfinished=false;const toggle=button("Só não concluídos",row,()=>{onlyUnfinished=!onlyUnfinished;toggle.setAttribute("aria-pressed",String(onlyUnfinished));applyFilter()});toggle.setAttribute("aria-pressed","false");
+const reset=button("Limpar progresso",row,()=>{if(confirm("Limpar as conquistas e visitas neste aparelho?")){completed.clear();visits.length=0;save();route();main.focus()}});
+const empty=el("p","Nenhum jogo encontrado.",panel);empty.setAttribute("role","status");empty.hidden=true;
+const grid=el("div","",main,"grid");const tiles=names.map((name,i)=>{const a=link("","g"+i,grid,"tile");a.dataset.done=String(completed.has(i));el("strong",name,a);el("span",completed.has(i)?"✓ Concluído":"↗ Jogar",a);return a});
+const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function applyFilter(){let visible=0;tiles.forEach((tile,i)=>{tile.hidden=(onlyUnfinished&&completed.has(i))||!normalize(names[i]).includes(normalize(filter.value.trim()));if(!tile.hidden)visible++});empty.hidden=visible!==0}
+filter.addEventListener("input",applyFilter);
+el("h2","Paradas da caça ao tesouro",main);const stops=el("div","",main,"row");Object.entries(stamps).forEach(([id,[title]])=>link((visits.includes(id)?"✓ ":"")+title,id,stops,"action"))
+}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);main.focus({preventScroll:true})});route();
+</script></body></html>
