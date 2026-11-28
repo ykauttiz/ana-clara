@@ -50,19 +50,23 @@ O projeto não utiliza WebGL, Three.js ou GSAP no código atual. Esses recursos 
 
 ## Arquitetura
 
+A edição 2.0 separa os ativos da capa, arcade e Atlas e concentra as funções de armazenamento, normalização de busca, validação de IDs, movimentação e qualidade adaptativa em `core.js`. Os scripts mantêm execução nativa, sem bundler.
+
 ```text
 ana-clara/
-├── index.html       # Capa, leitor local e Luzes da enseada
-├── arcade.html      # Menu, rotas, busca e conquistas
-├── arcade.css       # Estilos e temas do arcade
-├── games.js         # Mecânicas dos 15 jogos convencionais
-├── voyage.js        # Travessia em tempo real ou por turnos
-├── atlas.html       # Cena Canvas e constelação interativa
-├── enseada.svg      # Ilustração original da enseada
-├── docs/
-│   └── banner.svg   # Identidade editorial da documentação
-├── .gitignore       # Exclusão de arquivos locais e privados
-└── README.md        # Este guia
+├── index.html / home.css / home.js      # Capa e leitor
+├── arcade.html / arcade.css             # Biblioteca e estilos
+├── arcade-ui.css / arcade-ui.js         # Interface do arcade
+├── games.js / voyage.js                 # Mecânicas e travessia
+├── atlas.html / atlas.css / atlas.js    # Constelação
+├── core.js                             # Estado, busca, regras e perfis
+├── enseada.svg                         # Ilustração
+├── tests/                              # Núcleo e jogos (23 casos)
+├── package.json                        # Comandos de desenvolvimento
+├── .github/workflows/quality.yml        # CI
+├── docs/                               # Guias e artes
+├── .gitignore
+└── README.md
 ```
 
 Árvore dos arquivos principais; não representa necessariamente todos os arquivos do repositório.
@@ -107,6 +111,11 @@ Prioridades de manutenção:
 Não há declaração de conformidade integral com WCAG ou pontuação Lighthouse certificada.
 
 ## Validação
+
+### Verificações automatizadas
+
+Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte adicional `tests/games.test.cjs` cobre os 15 fluxos de conclusão em DOM simulado. Ao todo são 23 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
+
 
 A sintaxe dos scripts da capa e do Atlas foi verificada em uma atualização anterior. Não há evidência, nesta documentação, de uma suíte E2E completa executada contra todas as páginas publicadas.
 

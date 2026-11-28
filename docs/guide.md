@@ -40,7 +40,7 @@ Os 16 jogos são contabilizados no progresso do arcade. Os dois desafios adicion
 
 O botão **Abrir meu livro** permite selecionar uma edição HTML compatível que já esteja no dispositivo. O leitor verifica o tamanho do arquivo (até 10.000.000 bytes) e procura o marcador `entre-paginas-v1`. Esses critérios são verificações de formato, não uma autenticação de origem.
 
-O documento é renderizado em um iframe com sandbox, sem permissão de mesma origem, e recebe uma política de conteúdo que restringe vários tipos de recursos externos. A edição não é enviada ao repositório pelo leitor.
+O documento é renderizado em um iframe com sandbox, sem permissão de mesma origem. A política de conteúdo é inserida antes do HTML importado, sem análise prévia do documento no DOM da página principal. A política restringe vários tipos de recursos externos, mas não garante proteção absoluta contra navegação ou código malicioso. A edição não é enviada ao repositório pelo leitor.
 
 - Abra somente edições de procedência confiável.
 - Fechar o leitor descarta o documento carregado.

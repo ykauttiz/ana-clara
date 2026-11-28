@@ -4,3 +4,11 @@
 private/
 upload/
 dist/
+
+# Local-only editions and development artifacts
+private-editions/
+*.private.html
+playwright-report/
+test-results/
+node_modules/
+.DS_Store

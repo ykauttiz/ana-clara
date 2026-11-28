@@ -1,3 +1,4 @@
+"use strict";
 const games = [
   ["Entre as páginas", "Responda às três perguntas sobre o observatório."],
   ["Pares de impressão", "Vire duas cartas por vez para reunir os três pares."],
@@ -63,6 +64,7 @@ const shuffled = (values) => {
   return copy;
 };
 function playGame(id, area, progress, complete) {
+  if (!Number.isInteger(id) || id < 0 || id >= games.length) throw new RangeError("Jogo inválido");
   let stage = 0,
     selected = -1,
     matched = [],
@@ -79,6 +81,7 @@ function playGame(id, area, progress, complete) {
     revealed = [],
     story = "";
   function draw(msg = "") {
+    const focusIndex = Array.from(area.querySelectorAll("button")).indexOf(document.activeElement);
     area.replaceChildren();
     const title = document.createElement("h2");
     title.textContent = won ? "Página concluída" : games[id][0];
@@ -98,15 +101,18 @@ function playGame(id, area, progress, complete) {
     area.append(pad);
     function button(label, click, parent = pad) {
       const b = document.createElement("button");
+      b.type = "button";
       b.textContent = label;
       b.onclick = click;
       parent.append(b);
       return b;
     }
     button("Recomeçar", () => playGame(id, area, progress, complete), area);
-    if (won) return;
+    if (won) { area.querySelector("button")?.focus({preventScroll:true}); return; }
     function finish(text) {
+      if (won) return;
       won = true;
+      area.onkeydown = null;
       complete(id);
       draw(text || "Conquista registrada.");
     }
@@ -121,6 +127,7 @@ function playGame(id, area, progress, complete) {
       items.forEach((v, i) => {
         const b = button(v, () => act(i));
         if (i === selected) b.classList.add("picked");
+        if ([2,6,13].includes(id)) b.setAttribute("aria-pressed",String(i===selected));
       });
     }
     function options(list, act) {
@@ -225,7 +232,7 @@ function playGame(id, area, progress, complete) {
         (i) => {
           if (i !== target) return draw("Siga a luz.");
           if (++stage === 5) return finish();
-          target = (target + 1 + Math.floor(Math.random() * 8)) % 9;
+          target = ObservatoryCore.nextIndex(target,9);
           draw(stage + " de 5");
         },
       );
@@ -233,7 +240,7 @@ function playGame(id, area, progress, complete) {
     if (id === 6) {
       grid(Array.from("LIVRROSACENATELA"), 4, (i) =>
         pair(i, (a, b) =>
-          a === 4 && b === 7
+          (a === 4 && b === 7) || (a === 7 && b === 4)
             ? finish()
             : draw("Procure da esquerda para a direita."),
         ),
@@ -284,14 +291,8 @@ function playGame(id, area, progress, complete) {
         map.append(cell);
       }
       function move(delta) {
-        const next = pos + delta;
-        if (
-          next < 0 ||
-          next > 15 ||
-          (Math.abs(delta) === 1 &&
-            Math.floor(next / 4) !== Math.floor(pos / 4)) ||
-          blocks.includes(next)
-        )
+        const next = ObservatoryCore.gridMove(pos,delta,4,4,blocks);
+        if (next === pos)
           return draw("Caminho fechado.");
         pos = next;
         if (id === 9 && pos === 8) key = true;
@@ -360,9 +361,7 @@ function playGame(id, area, progress, complete) {
       grid(match, 3, (i) =>
         pair(i, (a, b) => {
           if (
-            Math.abs((a % 3) - (b % 3)) +
-              Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) !==
-            1
+            !ObservatoryCore.adjacent(a,b,3)
           )
             return draw("Escolha casas vizinhas.");
           [match[a], match[b]] = [match[b], match[a]];
@@ -409,6 +408,10 @@ function playGame(id, area, progress, complete) {
           finish("Fim da sessão.");
         },
       );
+    }
+    if (focusIndex >= 0) {
+      const nextButtons = area.querySelectorAll("button");
+      nextButtons[Math.min(focusIndex,nextButtons.length-1)]?.focus({preventScroll:true});
     }
   }
   area.onkeydown = null;

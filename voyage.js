@@ -1,3 +1,4 @@
+"use strict";
 function startVoyage(host, onWin) {
   let lane = 1,
     stars = 0,
@@ -42,6 +43,7 @@ function startVoyage(host, onWin) {
       ended = true;
       light.hidden = true;
       host.classList.add("arrived");
+      host.querySelectorAll("[data-dir], .advance, .mode").forEach(button => { button.disabled = true; });
       onWin();
     }
     turn++;
@@ -51,7 +53,7 @@ function startVoyage(host, onWin) {
     paint();
   }
   function tick(time) {
-    if (!host.isConnected || ended || manual) return;
+    if (!host.isConnected || ended || manual) { frame = 0; return; }
     const delta = previous ? Math.min(time - previous, 85) : 0;
     previous = time;
     if (!document.hidden) {

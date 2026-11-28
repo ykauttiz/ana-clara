@@ -20,6 +20,8 @@ Um universo ilustrado em que pequenas histórias, jogos de navegador e animaçõ
 
 ## Visão geral
 
+**Edição de engenharia 2.0** — a experiência pública agora possui ativos separados por ambiente, funções compartilhadas e verificações de desenvolvimento, preservando a identidade editorial e a biblioteca de jogos.
+
 Entre páginas é uma aplicação web estática, criada para reunir uma narrativa visual e desafios interativos sem exigir uma conta, um backend ou uma etapa de compilação para a demonstração pública. A estética parte de uma enseada noturna: um farol, cartas, estrelas e páginas de um livro ilustrado.
 
 <div align="center">
@@ -152,8 +154,10 @@ flowchart LR
     A --> C["Atlas Celeste"]
     A --> D["Leitor local"]
     B --> E["15 jogos + travessia"]
-    B --> F["localStorage"]
-    C --> F
+    A --> I["core.js"]
+    B --> I
+    C --> I
+    I --> F["localStorage"]
     C --> G["Canvas 2D"]
     D --> H["iframe sandbox"]
 ```
@@ -164,6 +168,7 @@ flowchart LR
 | Movimento | CSS keyframes, transforms, Web Animations e View Transition API |
 | Cena procedural | Canvas 2D, requestAnimationFrame, ResizeObserver |
 | Interação | JavaScript nativo, botões e rotas por fragmento |
+| Núcleo compartilhado | core.js: armazenamento seguro contra falhas, busca, validação de IDs e regras de grade |
 | Estado | localStorage para preferências e conquistas não sensíveis |
 | Leitor | iframe isolado, restrições de recursos e verificação de formato |
 
@@ -174,19 +179,17 @@ O Atlas adapta sua quantidade de partículas e resolução de renderização. A 
 
 ```text
 ana-clara/
-├── index.html
-├── arcade.html
-├── arcade.css
-├── games.js
-├── voyage.js
-├── atlas.html
-├── enseada.svg
-├── docs/
-│   ├── banner.svg
-│   ├── atlas-preview.svg
-│   ├── arcade-preview.svg
-│   ├── guide.md
-│   └── engineering.md
+├── index.html / home.css / home.js      # Capa e leitor
+├── arcade.html / arcade.css             # Biblioteca e estilos
+├── arcade-ui.css / arcade-ui.js         # Interface do arcade
+├── games.js / voyage.js                 # Mecânicas e travessia
+├── atlas.html / atlas.css / atlas.js    # Constelação
+├── core.js                             # Estado, busca, regras e perfis
+├── enseada.svg                         # Ilustração
+├── tests/                              # Núcleo e jogos (23 casos)
+├── package.json                        # Comandos de desenvolvimento
+├── .github/workflows/quality.yml        # CI
+├── docs/                               # Guias e artes
 ├── .gitignore
 └── README.md
 ```
@@ -194,6 +197,30 @@ ana-clara/
 </details>
 
 [Detalhes de arquitetura, movimento, paleta, desempenho e testes →](docs/engineering.md)
+
+## Desenvolvimento e testes
+
+A aplicação continua sem dependências JavaScript de runtime. Node.js 20+ é necessário apenas para executar as verificações de desenvolvimento; não é preciso instalar pacotes.
+
+```bash
+npm run check
+npm test
+```
+
+Os testes unitários cobrem oito cenários: armazenamento indisponível e JSON inválido, persistência, IDs, busca sem acentos, troca de luz, movimento em grade, adjacência e orçamento gráfico. Além disso, 15 testes de conclusão exercitam todos os jogos convencionais em um DOM simulado; a travessia em tempo real ainda necessita de teste de navegador. O GitHub Actions executa os dois comandos em pushes para `main` e pull requests. Consulte [Quality checks](https://github.com/ykauttiz/ana-clara/actions/workflows/quality.yml) para resultados reais.
+
+### Mudanças de engenharia
+
+- CSS e JavaScript separados do HTML nas três páginas.
+- Núcleo compartilhado sem dependências e proteção contra falhas de armazenamento.
+- Seleção de luz sem repetição imediata e movimentação em grade sem atravessar bordas.
+- Caça-palavras aceita seleção em ambas as direções.
+- Preservação de foco em controles durante a reconstrução de jogos.
+- Preferência de redução de movimento do sistema tem prioridade.
+- Leitor cancela seleções antigas e inclui política de conteúdo antes do HTML importado.
+- Cenas da capa pausadas fora da tela e quando a aba fica oculta.
+
+A refatoração não implica cobertura de testes E2E de todos os jogos. O leitor continua destinado exclusivamente a edições confiáveis.
 
 ## Documentação
 
@@ -213,7 +240,10 @@ A implementação contempla navegação por teclado em componentes principais, c
 
 | Verificação | Situação documentada |
 | --- | --- |
-| Sintaxe dos scripts da capa e Atlas | Verificada em revisão anterior |
+| Sintaxe dos seis scripts da aplicação | Verificação de compilação JavaScript realizada durante a refatoração |
+| Núcleo compartilhado | 8 casos executados em ambiente JavaScript |
+| Jogos convencionais | 15 fluxos de conclusão executados em DOM simulado |
+| CI | Workflow configurado; consultar o resultado real |
 | Catálogo de jogos | Conferido com o código |
 | Testes E2E de todos os ambientes | Ainda não comprovados |
 | Publicação online | Não confirmada nesta revisão |
@@ -225,8 +255,10 @@ A implementação contempla navegação por teclado em componentes principais, c
 - [x] Arcade com 16 jogos, busca, conquistas e tema noturno
 - [x] Atlas Celeste e qualidade gráfica adaptativa
 - [x] Identidade visual e documentação modular
+- [x] Refatoração de ativos e núcleo compartilhado
 - [ ] Suíte de regressão automatizada para todos os jogos
-- [ ] CI de testes e verificação de links
+- [x] CI de sintaxe e testes unitários configurado
+- [ ] Verificação automatizada de links
 - [ ] Auditoria de acessibilidade e Core Web Vitals
 - [ ] Novos cenários ilustrados e experiências de movimento
 - [ ] Avaliação de 3D real com fallback leve
