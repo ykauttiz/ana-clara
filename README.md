@@ -150,7 +150,7 @@ Consulte [o guia de publicação](docs/guide.md#publicação). Não publique edi
 
 A capa, as cartas do arcade, o mapa celeste e o jardim foram redesenhados em SVG e estão disponíveis em `assets/`. As quatro ilustrações são servidas localmente, sem dependências externas. A capa utiliza carregamento prioritário e os cartões usam carregamento sob demanda. A experiência pública mantém o conteúdo pessoal separado.
 
-A interface pública utiliza uma camada editorial compartilhada (`editorial.css`) em creme, rosa antigo e vinho. Os ambientes preservam as mecânicas originais, com tipografia serifada, superfícies discretas, navegação responsiva e efeitos contidos. O arcade mantém a alternativa noturna.
+A interface pública utiliza uma camada editorial compartilhada (`editorial.css`) em creme, rosa antigo e vinho. Os ambientes preservam as mecânicas originais, com tipografia serifada, superfícies discretas, navegação responsiva e efeitos contidos. O tema claro e noturno é compartilhado por todas as páginas e preservado ao navegar.
 
 | Elemento | Token |
 | --- | --- |
@@ -161,6 +161,10 @@ A interface pública utiliza uma camada editorial compartilhada (`editorial.css`
 | Noite | `#261D25` |
 
 Referências: [Obys Design Books](https://tympanus.net/codrops/2026/01/12/obys-design-books-turning-a-reading-list-into-a-tactile-web-library/), [MERSI](https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/) e [movimento acessível](https://web.dev/learn/accessibility/motion). A direção visual é uma interpretação própria. Edições particulares permanecem fora do Git.
+
+### Consistência visual
+
+Todas as rotas públicas utilizam o mesmo cabeçalho, navegação, rodapé, tipografia, superfícies, botões, indicadores de foco e espaçamentos. O tema é armazenado na chave `entre-paginas-appearance-v1`; os jogos mantêm o progresso em chave separada. A cena do Atlas conserva o fundo celeste como parte da ilustração, não como um tema de interface diferente. O leitor hospeda a edição local em um iframe isolado, sem modificar o estilo interno do arquivo importado.
 
 ## Engenharia
 
@@ -200,7 +204,9 @@ ana-clara/
 ├── arcade-ui.css / arcade-ui.js         # Interface do arcade
 ├── games.js / voyage.js                 # Mecânicas e travessia
 ├── atlas.html / atlas.css / atlas.js    # Constelação
-├── editorial.css                      # Identidade visual compartilhada
+├── editorial.css                      # Composição das ilustrações
+├── design-system.css                  # Tokens e componentes compartilhados
+├── appearance.js                      # Tema persistente entre páginas
 ├── core.js                             # Estado, busca, regras e perfis
 ├── enseada.svg                         # Ilustração
 ├── tests/                              # Núcleo e jogos (23 casos)
