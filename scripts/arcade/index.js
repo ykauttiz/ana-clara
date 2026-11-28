@@ -5,7 +5,7 @@ const stamps={historia:["História","A lanterna do cais se apaga. Uma leitora en
 const key="entre-paginas-arcade-v2";
 const saved=ObservatoryCore.read(key,{})||{};
 const completed=new Set(ObservatoryCore.validIds(saved.completed,names.length));
-if(Array.isArray(saved.visits))visits.push(...new Set(saved.visits.filter(v=>Object.hasOwn(stamps,v))));
+if(Array.isArray(saved.visits))visits.push(...new Set(saved.visits.filter(v=>typeof v==="string"&&Object.hasOwn(stamps,v))));
 function save(){ObservatoryCore.write(key,{completed:[...completed],visits})}
 function markComplete(i){completed.add(i);save()}
 function el(tag,txt,parent,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;if(parent)parent.append(n);return n}

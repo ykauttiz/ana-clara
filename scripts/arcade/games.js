@@ -268,7 +268,7 @@ function playGame(id, area, progress, complete) {
       const blocks = id === 8 ? [1, 5, 9, 11] : [2, 6, 10],
         goal = 15;
       const map = document.createElement("div");
-      map.className = "board map-tiles " + (id === 9 ? "forest" : "harbor");
+      map.className = id === 9 ? "board map-tiles forest" : "board map-tiles";
       map.style.setProperty("--cols", 4);
       area.insertBefore(map, pad);
       for (let i = 0; i < 16; i++) {
@@ -320,7 +320,7 @@ function playGame(id, area, progress, complete) {
         if (delta && !won) {
           e.preventDefault();
           move(delta);
-          area.focus();
+          if (!won) area.focus({preventScroll:true});
         }
       };
       area.tabIndex = -1;

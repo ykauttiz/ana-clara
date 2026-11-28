@@ -72,6 +72,12 @@ function draw(t){
   }
 }
 function tick(t){raf=0;if(reduced()||!visible||document.hidden)return;if(t-last>32){draw(t);last=t}raf=requestAnimationFrame(tick)}
+function stopDiscoveries(){
+  traces.clear();
+  for(const pulse of pulses)pulse.cancel();
+  pulses.clear();
+  sky.querySelector(".motion-sparks")?.remove();
+}
 function sync(){
   const paused=reduced(), offscreen=!visible||document.hidden;
   document.documentElement.classList.toggle("paused",paused);
@@ -83,15 +89,11 @@ function sync(){
   $("pause").setAttribute("aria-pressed",String(paused));
   if(raf)cancelAnimationFrame(raf);
   raf=0;
-  if(paused||offscreen){
-    traces.clear();
-    for(const pulse of pulses)pulse.cancel();
-    pulses.clear();
-  }
+  if(paused||offscreen)stopDiscoveries();
   draw(performance.now());
   if(!paused&&!offscreen&&ctx)raf=requestAnimationFrame(tick);
 }
 $("pause").onclick=()=>{if(media.matches)return;manual=!manual;save();sync()};$("quality").value=quality;$("quality").onchange=()=>{quality=$("quality").value;save();resize()};
-$("reset").onclick=()=>{selected.clear();traces.clear();update()};$("clear").onclick=()=>{selected.clear();traces.clear();quality="auto";manual=false;$("quality").value=quality;update();ObservatoryCore.remove(key);resize();sync()};
+$("reset").onclick=()=>{selected.clear();stopDiscoveries();update()};$("clear").onclick=()=>{selected.clear();stopDiscoveries();quality="auto";manual=false;$("quality").value=quality;update();ObservatoryCore.remove(key);resize();sync()};
 if(media.addEventListener)media.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);if("ResizeObserver"in window)new ResizeObserver(resize).observe(sky);else window.addEventListener("resize",resize);if("IntersectionObserver"in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(sky);resize();update();sync();
 })();

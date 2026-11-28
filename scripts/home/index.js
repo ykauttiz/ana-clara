@@ -5,6 +5,8 @@ const $ = (id) => document.getElementById(id);
     function clearBook() {
       readGeneration++;
       $("book").removeAttribute("srcdoc");
+      $("file").value = "";
+      $("notice").textContent = "";
     }
     function localLinks() {
       document.addEventListener("click", (e) => {
@@ -62,7 +64,6 @@ const $ = (id) => document.getElementById(id);
       $("reader").hidden = true;
       $("jogo").hidden = true;
       clearBook();
-      $("file").value = "";
       $("play").focus();
     }
     $("close").onclick = home;
@@ -84,7 +85,6 @@ const $ = (id) => document.getElementById(id);
         const shim = "<script>(" + localLinks.toString() + ")()<" + "/script>";
         clearBook();
         $("book").srcdoc = prefix + shim + page;
-        $("notice").textContent = "";
         $("cover").hidden = true;
         $("library").hidden = true;
         $("jogo").hidden = true;
@@ -92,6 +92,7 @@ const $ = (id) => document.getElementById(id);
         $("close").focus();
       } catch {
         if (generation !== readGeneration) return;
+        $("file").value = "";
         $("notice").textContent =
           "Selecione o arquivo HTML da edição Entre páginas.";
       }

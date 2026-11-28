@@ -42,3 +42,30 @@ test("O atalho para o conteúdo mantém a rota do jogo", () => {
   assert.equal(focused, main);
   assert.equal(scrolled, main);
 });
+
+test("O Arcade ignora selos inválidos no progresso salvo", () => {
+  const element = () => ({
+    children: [],
+    append(child) { this.children.push(child); },
+    replaceChildren() { this.children = []; },
+  });
+  const main = element();
+  const document = {
+    createElement: element,
+    querySelector: selector => selector === "main" ? main : { addEventListener() {} },
+  };
+  for (const [saved, expected] of [
+    [{}, []],
+    [{ visits: ["album", "jardim"] }, ["album", "jardim"]],
+    [{ visits: ["historia", { toString: null }, ["album"], "historia", "desconhecido"] }, ["historia"]],
+  ]) {
+    const visits = vm.runInNewContext(source + "\nJSON.stringify(visits)", {
+      document, location: { hash: "#g0" },
+      ObservatoryCore: { ...ObservatoryCore, read: () => saved },
+      window: { addEventListener() {} },
+      games: [["Entre as páginas", "Responda às perguntas."]],
+    });
+    assert.deepEqual(JSON.parse(visits), expected);
+    assert.equal(main.children[0].className, "game-route");
+  }
+});
