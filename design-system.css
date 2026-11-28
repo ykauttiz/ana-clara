@@ -3,7 +3,9 @@ body {
   --surface:#fffdfb; --surface-muted:#f7e7e9; --fg:#442d38; --subtle:#745964;
   --accent:#a43e60; --edge:#dfc3ca; --on-accent:#fff8f5; --shadow:0 8px 24px #6337480d;
   --radius:14px; --page-width:min(1120px,calc(100% - 40px));
-  background:#fff8f5; color:var(--fg); min-height:100vh; color-scheme:light;
+  --paper:#fff8f5; --gold:var(--accent); --rose:var(--accent); --border:var(--edge); --line:var(--edge); --bg:var(--paper);
+  background:var(--paper); color:var(--fg); min-height:100vh; color-scheme:light;
+  font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 body.evening {
   --surface:#30242e; --surface-muted:#3b2a36; --fg:#f9e9e4; --subtle:#d7bfc5;
@@ -85,3 +87,20 @@ body.evening .library{border-color:var(--edge)}
 @media(max-width:760px){body{--page-width:calc(100% - 32px)}body .site-header{grid-template-columns:minmax(0,1fr) auto;gap:8px}body .site-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:4px}body .site-nav a{padding:9px 10px}body .site-brand{font-size:22px}body.arcade-page .grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .site-footer{align-items:flex-start;flex-direction:column}}
 @media(max-width:470px){body.arcade-page .grid{grid-template-columns:1fr}body .game-sheet .board button{min-height:44px}body .brand-mark{width:32px;height:32px;flex-basis:32px}body .site-theme{padding:8px 10px}body .site-brand{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Consistent illustration framing, focus and touch targets. */
+body h1 i{color:var(--accent)}
+body .scene:before,body .sky-dust{display:none}
+body .art{border-radius:var(--radius);border:1px solid var(--edge);box-shadow:var(--shadow)}
+body .sky{border-radius:var(--radius);border-color:var(--edge)}
+body .chapter-art{border-color:var(--edge)}
+body .atlas-illustration,body .arc-progress{border-radius:var(--radius)}
+body .game-sheet .board button{font-size:22px}
+body .game-sheet .row button,body .controls button,body .controls select{max-width:100%;overflow-wrap:anywhere}
+body .chapter small,body .chapter strong,body .chapter b{color:var(--fg)}
+body .home-page .chapter:hover{transform:translateY(-3px)}
+body .site-nav a,body button,body select,body .open{touch-action:manipulation}
+body .site-brand:hover{color:var(--accent)}
+body .game-sheet .board button:active,body button:active{transform:scale(.98)}
+@media(max-width:760px){body .site-header .site-theme{justify-self:end}body .site-nav{justify-content:space-between}body .site-nav a{font-size:12px}body .site-theme{font-size:12px}body .home-page .actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){body button:active,body .chapter:hover,body .tile:hover{transform:none}}
