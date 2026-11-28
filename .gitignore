@@ -1,0 +1,6 @@
+*.zip
+*.env
+.env*
+private/
+upload/
+dist/

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Arcade da enseada</title
+  ><link rel="stylesheet" href="arcade.css" />
+  <header>
+    <a class="brand" href="./">✧ Entre páginas</a
+    ><a href="#menu">Todos os jogos</a>
+  </header>
+  <main id="main"><h1>Arcade da enseada</h1></main>
+  <script src="games.js"></script>
+  <script src="voyage.js"></script>
+  <script>
+    const main = document.querySelector("main"),
+      visits = [],
+      artImages = ["enseada.svg"];
+    const names = [...games.map((g) => g[0]), "Travessia das lanternas"];
+    const stamps = {
+      historia: [
+        "História",
+        "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.",
+      ],
+      album: ["Álbum", "Uma gravura do cais no fim da tarde."],
+      jardim: [
+        "Jardim",
+        "Entre os canteiros da enseada crescem flores que abrem ao anoitecer.",
+      ],
+    };
+    function route() {
+      const id = location.hash.slice(1);
+      if (Object.hasOwn(stamps, id)) {
+        if (!visits.includes(id)) visits.push(id);
+        main.innerHTML =
+          '<a class="back" href="#menu">← Jogos</a><h1>' +
+          stamps[id][0] +
+          "</h1><p>" +
+          stamps[id][1] +
+          "</p>" +
+          (id === "album"
+            ? '<img width="300" src="enseada.svg" alt="Gravura da enseada">'
+            : "");
+        return;
+      }
+      if (/^g(?:[0-9]|1[0-5])$/.test(id)) {
+        let i = +id.slice(1);
+        main.innerHTML =
+          '<a class="back" href="#menu">← Jogos</a><h1>' +
+          names[i] +
+          '</h1><section id="game" class="panel"><p>' +
+          (games[i]?.[1] || "Recolha seis lanternas com o barco.") +
+          '</p><button id="start">Começar</button></section>';
+        document.querySelector("#start").onclick = () => {
+          const g = document.querySelector("#game");
+          if (i === 15) startVoyage(g, () => {});
+          else playGame(i, g, { visits }, () => {});
+        };
+        return;
+      }
+      main.innerHTML =
+        '<h1>Arcade da enseada</h1><div class="grid">' +
+        names
+          .map(
+            (n, i) =>
+              '<a class="tile" href="#g' +
+              i +
+              '"><strong>' +
+              n +
+              "</strong><span>↗</span></a>",
+          )
+          .join("") +
+        '</div><h2>Paradas da caça ao tesouro</h2><div class="row">' +
+        Object.entries(stamps)
+          .map(
+            ([id, [title]]) =>
+              '<a class="action" href="#' + id + '">' + title + "</a>",
+          )
+          .join("") +
+        "</div>";
+    }
+    window.addEventListener("hashchange", () => {
+      route();
+      window.scrollTo(0, 0);
+    });
+    route();
+  </script>
+</html>
