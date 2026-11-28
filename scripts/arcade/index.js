@@ -24,8 +24,12 @@ if(/^g(?:[0-9]|1[0-5])$/.test(id)){
   area.tabIndex=-1;
   el("p",games[i]?.[1]||"Recolha seis lanternas com o barco.",area);
   button("Começar",area,()=>{
-    if(i===15)startVoyage(area,()=>markComplete(i));
-    else {playGame(i,area,{visits},()=>markComplete(i));area.focus({preventScroll:true})}
+    const celebrate = () => {
+      markComplete(i);
+      queueMicrotask(() => window.ObservatoryMotion?.celebrate(area));
+    };
+    if(i===15)startVoyage(area,celebrate);
+    else {playGame(i,area,{visits},celebrate);area.focus({preventScroll:true})}
   }).className="primary";
   return;
 }
@@ -41,9 +45,20 @@ el("h2","Todos os jogos",main,"game-index");
 const empty=el("p","Nenhum jogo encontrado. Tente outro termo ou ajuste o filtro.",main,"empty-games");empty.setAttribute("role","status");empty.hidden=true;
 const grid=el("div","",main,"grid");const tiles=names.map((name,i)=>{const a=link("","g"+i,grid,"tile");a.dataset.done=String(completed.has(i));const numeral=el("i",String(i+1).padStart(2,"0"),a,"game-number");numeral.setAttribute("aria-hidden","true");const words=el("div","",a,"game-words");el("strong",name,words);el("small",completed.has(i)?"Concluído":"Jogar",words);el("span",completed.has(i)?"✓":"↗",a,"game-arrow");return a});
 const normalize=ObservatoryCore.normalize;
-function applyFilter(){let visible=0;tiles.forEach((tile,i)=>{tile.hidden=(onlyUnfinished&&completed.has(i))||!normalize(names[i]).includes(normalize(filter.value.trim()));if(!tile.hidden)visible++});empty.hidden=visible!==0}
+function applyFilter(){
+  let visible=0;
+  const query=normalize(filter.value.trim());
+  tiles.forEach((tile,i)=>{
+    const wasHidden=tile.hidden;
+    tile.hidden=(onlyUnfinished&&completed.has(i))||!normalize(names[i]).includes(query);
+    tile.classList.toggle("motion-filter",wasHidden&&!tile.hidden);
+    if(!tile.hidden)visible++;
+  });
+  empty.hidden=visible!==0;
+}
 filter.addEventListener("input",applyFilter);
 el("h2","Paradas da caça ao tesouro",main);const stops=el("div","",main,"row");Object.entries(stamps).forEach(([id,[title]])=>link((visits.includes(id)?"✓ ":"")+title,id,stops,"action"))
+window.ObservatoryMotion?.observe();
 }
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);main.focus({preventScroll:true})});route();
 document.querySelector(".skip-link").addEventListener("click",event=>{

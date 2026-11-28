@@ -2,6 +2,10 @@
 .arcade-cover { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,380px); align-items:center; gap:clamp(18px,4vw,48px); }
 .arcade-cover h1 { margin:12px 0 20px; }
 .arcade-cover img { width:100%; border:1px solid var(--border); border-radius:var(--radius); }
+.motion-enhanced:not(.motion-off) .arcade-cover :is(.eyebrow,h1,.lead,img) { animation:folio-enter var(--motion-enter) var(--ease) backwards; animation-delay:var(--entrance-delay,0ms); }
+.arcade-cover h1 { --entrance-delay:60ms; }
+.arcade-cover .lead { --entrance-delay:120ms; }
+.arcade-cover img { --entrance-delay:150ms; }
 .arc-progress {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
@@ -16,6 +20,10 @@
 .arc-progress input { width:100%; padding:10px 12px; }
 .arc-progress .row { grid-column:2; }
 .game-index { margin:0 0 18px; }
+.tile:nth-child(3n + 2) { --entrance-delay:55ms; }
+.tile:nth-child(3n) { --entrance-delay:110ms; }
+.motion-enhanced:not(.motion-off) .tile.motion-filter { animation:filter-in 320ms var(--ease) both; }
+@keyframes filter-in { from { opacity:.62; } to { opacity:1; } }
 .empty-games { padding:18px; border:1px dashed var(--border); border-radius:var(--radius); }
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0 36px; }
 .tile { display:flex; align-items:center; gap:14px; min-width:0; min-height:86px; padding:14px; text-decoration:none; }
@@ -32,6 +40,7 @@
 .back { display:inline-flex; align-items:center; min-height:44px; padding:8px 0; font-size:.875rem; font-weight:600; text-decoration:none; }
 .back:hover { text-decoration:underline; }
 .story-sheet,.game-sheet,.game-route { max-width:760px; margin-inline:auto; }
+.game-sheet { position:relative; }
 .game-route h1 { margin:8px 0 24px; font-size:clamp(38px,6vw,72px); }
 .game-route .panel > p:first-child { margin-top:0; }
 .story-sheet img { width:min(100%,440px); margin:24px auto 0; border-radius:10px; }

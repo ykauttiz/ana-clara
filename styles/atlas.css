@@ -1,6 +1,14 @@
 /* Atlas: celestial scene and discovery controls. */
 .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:center; gap:clamp(24px,6vw,76px); padding:0 0 clamp(28px,5vw,60px); }
 .hero h1 { margin-block:12px 20px; }
+.motion-enhanced:not(.motion-off,.paused) .hero :is(.eyebrow,h1,p,.controls,.sky) {
+  animation:folio-enter var(--motion-enter) var(--ease) backwards;
+  animation-delay:var(--entrance-delay,0ms);
+}
+.hero h1 { --entrance-delay:60ms; }
+.hero p { --entrance-delay:125ms; }
+.hero .controls { --entrance-delay:185ms; }
+.hero .sky { --entrance-delay:130ms; }
 .hero p { max-width:55ch; }
 .controls label { font-size:13px; color:var(--muted); }
 .quality-control { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
@@ -23,6 +31,41 @@
 .sky .star:focus-visible { outline-color:#ffe2a5; }
 .sky .star[aria-pressed="true"] { background:#f6d1ad; color:#40202d; box-shadow:0 0 24px #ffe5b07a; }
 .sky .star:active { transform:translate(-50%,-50%); }
+.motion-enhanced:not(.motion-off,.paused) .sky .star::after {
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border:1px solid #ffd99ca0;
+  border-radius:inherit;
+  pointer-events:none;
+  animation:star-halo 4.5s ease-out infinite;
+  animation-delay:var(--twinkle-offset,0s);
+}
+.motion-enhanced:not(.motion-off,.paused) .sky::after {
+  content:"";
+  position:absolute;
+  top:29%;
+  right:12%;
+  width:15%;
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ffe9bd,transparent);
+  opacity:0;
+  pointer-events:none;
+  animation:shooting-star 9s linear infinite;
+}
+.motion-enhanced:not(.motion-off,.paused) .sky .motion-sparks { color:#ffe0a8; }
+.offscreen::after,.offscreen .star::after { animation-play-state:paused !important; }
+@keyframes star-halo {
+  0%, 100% { opacity:0; transform:scale(.96); }
+  14% { opacity:.55; transform:scale(1.04); }
+  34% { opacity:0; transform:scale(1.28); }
+}
+@keyframes shooting-star {
+  0%, 52% { opacity:0; transform:translate(90%,-32px) rotate(-27deg); }
+  56% { opacity:.9; }
+  65%, 100% { opacity:0; transform:translate(-260%,72px) rotate(-27deg); }
+}
 .caption { position:absolute; bottom:12px; left:0; width:100%; text-align:center; font:10px system-ui,sans-serif; letter-spacing:.14em; color:#f4d9c9; }
 .atlas-notes { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:20px; margin-bottom:clamp(36px,6vw,68px); }
 .atlas-notes > * { margin:0; }

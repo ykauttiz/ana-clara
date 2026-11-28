@@ -30,16 +30,18 @@ O movimento é utilizado para orientar a exploração, indicar mudanças e const
 
 | Técnica | Implementação atual |
 | --- | --- |
-| CSS keyframes | Farol, ondas, cintilação, partículas e lua |
-| CSS transforms | Perspectiva do cenário e órbitas simuladas |
-| Canvas 2D | Partículas procedurais e linhas da constelação |
-| Web Animations API | Feedback animado ao descobrir uma estrela |
+| CSS keyframes | Entradas em sequência, ornamentos da capa, revelação dos resultados do Arcade, faíscas, ondas, halos e estrelas cadentes |
+| CSS transforms | Perspectiva da capa, inclinação dos cartões e reflexo guiado pelo ponteiro |
+| Canvas 2D | Partículas procedurais e traçado progressivo das conexões da constelação |
+| Web Animations API | Pulso visual na primeira descoberta de cada estrela |
 | View Transition API | Transições de estados da capa em navegadores compatíveis |
-| IntersectionObserver | Revelação de elementos e pausa do Atlas fora da tela |
+| IntersectionObserver | Revelação de painéis e cartões, pausa da capa e do Atlas fora da tela |
 | ResizeObserver | Redimensionamento da superfície Canvas |
-| requestAnimationFrame | Renderização do Atlas e travessia |
+| requestAnimationFrame | Renderização do Atlas e da travessia, e no máximo uma atualização por quadro para a inclinação dos cartões |
 | CSS Scroll-driven Animations | Revelação de capítulos do Atlas quando suportada |
-| prefers-reduced-motion | Redução de animações conforme a preferência do dispositivo |
+| prefers-reduced-motion | Controles da Capa e do Atlas e preferência do sistema desativam efeitos decorativos; o Arcade também respeita a preferência salva na Capa |
+
+Os efeitos decorativos usam `transform` e `opacity` e não ocupam espaço no fluxo do documento. Faíscas de conclusão são removidas ao final da animação; a Travessia continua oferecendo o modo por turnos.
 
 ### Qualidade adaptativa do Atlas
 
@@ -129,7 +131,7 @@ Não há declaração de conformidade integral com WCAG ou pontuação Lighthous
 
 ### Verificações automatizadas
 
-Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão, `tests/voyage.test.cjs` cobre os turnos e o reinício da travessia e `tests/arcade-ui.test.cjs` cobre o atalho de navegação do Arcade. A suíte `tests/structure.test.cjs` verifica os caminhos e a estrutura dos arquivos. Ao todo são 30 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
+Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão e a posição do placar no jogo de ritmo, `tests/voyage.test.cjs` cobre os turnos e o reinício da travessia, `tests/arcade-ui.test.cjs` cobre o atalho de navegação do Arcade e `tests/motion.test.cjs` cobre as faíscas e as preferências de movimento. A suíte `tests/structure.test.cjs` verifica os caminhos e a estrutura dos arquivos. Ao todo são 33 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
 
 
 A sintaxe dos scripts da capa e do Atlas foi verificada em uma atualização anterior. Não há evidência, nesta documentação, de uma suíte E2E completa executada contra todas as páginas publicadas.
