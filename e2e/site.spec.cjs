@@ -115,7 +115,9 @@ test("decorative effects do not block game navigation",async ({page})=>{
 });
 
 test("Anápolis symbolic constellation reveals six links and persists",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
  await page.goto("/atlas.html");
+ await expect(page.locator("#pause")).toBeDisabled();
  await expect(page.locator("#atlas-location")).toHaveText("Anápolis, Goiás");
  await expect(page.locator("#atlas-coordinates")).toHaveText("16.328° S · 48.953° W");
  await expect(page.locator("#atlas-name")).toHaveText("Constelação da primeira noite");
