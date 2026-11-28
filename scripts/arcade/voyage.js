@@ -2,7 +2,8 @@
 function startVoyage(
   host,
   onWin,
-  manual = matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  manual = (window.ObservatoryMotion?.reduced() ??
+    matchMedia("(prefers-reduced-motion: reduce)").matches) ||
     document.documentElement.classList.contains("low"),
 ) {
   let lane = 1,

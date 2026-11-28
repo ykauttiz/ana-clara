@@ -5,7 +5,7 @@ const { join } = require("node:path");
 
 const source = readFileSync(join(__dirname, "../scripts/arcade/voyage.js"), "utf8");
 
-function voyage(reduced = false) {
+function voyage(reduced = false, saved = false) {
   let controls, completions = 0;
   const element = () => ({
     style: {},
@@ -29,12 +29,19 @@ function voyage(reduced = false) {
     },
   };
   const document = { documentElement: { classList: { contains: () => false } } };
-  const start = new Function("document", "matchMedia", "requestAnimationFrame", "cancelAnimationFrame", source + "\nreturn startVoyage;")(
-    document, () => ({ matches: reduced }), () => 1, () => {},
+  const window = saved ? { ObservatoryMotion: { reduced: () => true } } : {};
+  const start = new Function("document", "window", "matchMedia", "requestAnimationFrame", "cancelAnimationFrame", source + "\nreturn startVoyage;")(
+    document, window, () => ({ matches: reduced }), () => 1, () => {},
   );
   start(host, () => completions++);
   return { control: selector => host.querySelector(selector), completed: () => completions };
 }
+
+test("Travessia inicia por turnos quando a redução de efeitos foi salva na Capa", () => {
+  const { control } = voyage(false, true);
+  assert.equal(control(".advance").hidden, false);
+  assert.equal(control(".mode").textContent, "Jogar em movimento");
+});
 
 test("Travessia reinicia sem trocar o modo escolhido", () => {
   const { control } = voyage();

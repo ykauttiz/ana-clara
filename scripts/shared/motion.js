@@ -104,7 +104,7 @@
     setTimeout(() => burst.remove(), 800);
   }
 
-  window.ObservatoryMotion = { observe, celebrate, sync };
+  window.ObservatoryMotion = { observe, celebrate, reduced, sync };
   sync();
   root.classList.add("motion-enhanced");
   observe();

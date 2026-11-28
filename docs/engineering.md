@@ -41,7 +41,7 @@ O movimento é utilizado para orientar a exploração, indicar mudanças e const
 | CSS Scroll-driven Animations | Revelação de capítulos do Atlas quando suportada |
 | prefers-reduced-motion | Controles da Capa e do Atlas e preferência do sistema desativam efeitos decorativos; o Arcade também respeita a preferência salva na Capa |
 
-Os efeitos decorativos usam `transform` e `opacity` e não ocupam espaço no fluxo do documento. Faíscas de conclusão são removidas ao final da animação; a Travessia continua oferecendo o modo por turnos.
+Os efeitos decorativos usam `transform` e `opacity` e não ocupam espaço no fluxo do documento. Faíscas de conclusão são removidas ao final da animação. A Travessia inicia por turnos quando a redução de movimento do sistema ou a opção “Reduzir efeitos” da Capa está ativa.
 
 ### Qualidade adaptativa do Atlas
 
@@ -131,7 +131,7 @@ Não há declaração de conformidade integral com WCAG ou pontuação Lighthous
 
 ### Verificações automatizadas
 
-Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão e a posição do placar no jogo de ritmo, `tests/voyage.test.cjs` cobre os turnos e o reinício da travessia, `tests/arcade-ui.test.cjs` cobre o atalho de navegação do Arcade e `tests/motion.test.cjs` cobre as faíscas e as preferências de movimento. A suíte `tests/structure.test.cjs` verifica os caminhos e a estrutura dos arquivos. Ao todo são 33 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
+Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão e a posição do placar no jogo de ritmo, `tests/voyage.test.cjs` cobre os turnos, o reinício e a redução de movimento na travessia, `tests/arcade-ui.test.cjs` cobre o atalho de navegação do Arcade e `tests/motion.test.cjs` cobre as faíscas e as preferências de movimento. A suíte `tests/structure.test.cjs` verifica os caminhos e a estrutura dos arquivos. Ao todo são 34 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
 
 
 A sintaxe dos scripts da capa e do Atlas foi verificada em uma atualização anterior. Não há evidência, nesta documentação, de uma suíte E2E completa executada contra todas as páginas publicadas.

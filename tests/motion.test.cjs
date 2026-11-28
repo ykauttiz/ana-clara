@@ -55,7 +55,12 @@ test("Uma celebração renderiza faíscas temporárias", () => {
 test("Celebrações não executam com movimento reduzido ou com a página oculta", () => {
   const hidden = setup();
   hidden.document.hidden = true;
-  for (const { motion, host } of [setup({ reduced: true }), setup({ arcade: true, saved: true }), hidden]) {
+  const system = setup({ reduced: true });
+  const saved = setup({ arcade: true, saved: true });
+  assert.equal(system.motion.reduced(), true);
+  assert.equal(saved.motion.reduced(), true);
+  assert.equal(hidden.motion.reduced(), false);
+  for (const { motion, host } of [system, saved, hidden]) {
     motion.celebrate(host);
     assert.equal(host.children.length, 0);
     assert.doesNotThrow(() => motion.celebrate(null));
