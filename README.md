@@ -186,7 +186,7 @@ ana-clara/
 ├── atlas.html / atlas.css / atlas.js    # Constelação
 ├── core.js                             # Estado, busca, regras e perfis
 ├── enseada.svg                         # Ilustração
-├── tests/core.test.cjs                  # Testes unitários
+├── tests/                              # Núcleo e jogos (23 casos)
 ├── package.json                        # Comandos de desenvolvimento
 ├── .github/workflows/quality.yml        # CI
 ├── docs/                               # Guias e artes
@@ -207,7 +207,7 @@ npm run check
 npm test
 ```
 
-Os testes unitários cobrem oito cenários: armazenamento indisponível e JSON inválido, persistência, IDs, busca sem acentos, troca de luz, movimento em grade, adjacência e orçamento gráfico. O GitHub Actions executa os dois comandos em pushes para `main` e pull requests. Consulte [Quality checks](https://github.com/ykauttiz/ana-clara/actions/workflows/quality.yml) para resultados reais.
+Os testes unitários cobrem oito cenários: armazenamento indisponível e JSON inválido, persistência, IDs, busca sem acentos, troca de luz, movimento em grade, adjacência e orçamento gráfico. Além disso, 15 testes de conclusão exercitam todos os jogos convencionais em um DOM simulado; a travessia em tempo real ainda necessita de teste de navegador. O GitHub Actions executa os dois comandos em pushes para `main` e pull requests. Consulte [Quality checks](https://github.com/ykauttiz/ana-clara/actions/workflows/quality.yml) para resultados reais.
 
 ### Mudanças de engenharia
 
@@ -241,7 +241,9 @@ A implementação contempla navegação por teclado em componentes principais, c
 | Verificação | Situação documentada |
 | --- | --- |
 | Sintaxe dos seis scripts da aplicação | Verificação de compilação JavaScript realizada durante a refatoração |
-| Núcleo compartilhado | Oito casos unitários executados em ambiente JavaScript; execução Node/CI verificável pelo workflow |
+| Núcleo compartilhado | 8 casos executados em ambiente JavaScript |
+| Jogos convencionais | 15 fluxos de conclusão executados em DOM simulado |
+| CI | Workflow configurado; consultar o resultado real |
 | Catálogo de jogos | Conferido com o código |
 | Testes E2E de todos os ambientes | Ainda não comprovados |
 | Publicação online | Não confirmada nesta revisão |
