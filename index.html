@@ -200,12 +200,29 @@
         animation: none !important;
       }
     }
-  </style>
-  <header><b>✧ Entre páginas</b><a href="#jogo" id="jump">Jogar</a></header>
+  
+:root{color-scheme:dark;--gold:#f6d1ad;--rose:#e9b3aa;--ink:#f9efdf;--muted:#b7bed1;--border:#b9b1cf30;--ease:cubic-bezier(.22,1,.36,1)}
+body{background:radial-gradient(ellipse at 80% 10%,#503449 0,transparent 38%),radial-gradient(ellipse at 10% 65%,#212d4a 0,transparent 50%),#111727;color:var(--ink);overflow-x:clip}
+header,main,footer{width:min(1180px,90%)}header{gap:14px;flex-wrap:wrap}header b{font-size:24px;letter-spacing:-.05em}header nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header a{font-size:13px;text-decoration:none}#motion{font-size:12px;min-height:40px;padding:8px 12px;border-radius:100px}
+main{padding:clamp(32px,6vw,84px) 0}.cover{grid-template-columns:1fr 1fr;gap:6%;min-height:min(620px,76vh)}.cover>div{min-width:0}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.25em;font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";display:block;width:30px;height:1px;background:currentColor}
+h1{font-size:clamp(50px,7.8vw,112px);line-height:.91;margin:24px 0;letter-spacing:-.07em}h1 i{color:var(--rose);font-weight:400}.lead{font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:var(--muted)}.actions{margin-top:28px}.open,button{border-radius:100px;transition:background .25s,border-color .25s,transform .25s var(--ease)}.open{background:var(--gold);box-shadow:0 8px 30px #efb39922}.open:hover{background:#ffe9c9}.actions a{padding:10px 0;text-decoration:none;border-bottom:1px solid var(--border)}.art{width:100%;max-width:none;box-shadow:0 22px 90px #080d1d80;border:1px solid #e5b6a43d;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease);border-radius:48% 48% 12px 12px;overflow:hidden}
+.scene{position:relative;min-width:0;isolation:isolate}.scene:before{content:"";position:absolute;inset:10% -6% -8%;z-index:-1;border:1px solid #e6b7a42d;border-radius:50% 50% 16px 16px;transform:rotate(5deg)}.scene-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:15px 4px}
+.sky-dust{pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:2}.dust{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;background:#ffe4bb;border-radius:50%;box-shadow:0 0 12px #ffc987;animation:drift var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes drift{0%{transform:translate3d(0,8px,0);opacity:.15}100%{transform:translate3d(15px,-30px,0);opacity:.9}}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes aperture{from{opacity:0;transform:scale(.94);clip-path:inset(8% 8% 8% 8% round 46% 46% 8px 8px)}to{opacity:1;transform:scale(1);clip-path:inset(0 round 46% 46% 8px 8px)}}
+.cover .eyebrow,.cover h1,.cover .lead,.cover .actions{animation:reveal .8s var(--ease) both}.cover h1{animation-delay:.12s}.cover .lead{animation-delay:.24s}.cover .actions{animation-delay:.36s}.scene{animation:aperture 1.25s var(--ease) both}
+.library{margin-top:clamp(60px,10vw,140px);border-top:1px solid var(--border);padding-top:30px}.library h2{font-size:clamp(38px,5vw,64px);margin:16px 0 32px}.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.chapter{display:flex;flex-direction:column;min-height:230px;padding:24px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#ffffff0b,#ffffff02);text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s}.chapter:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top right,#dfb18c24,transparent 60%);opacity:0;transition:opacity .35s}.chapter:hover:before,.chapter:focus-visible:before{opacity:1}.chapter small{font:11px system-ui;letter-spacing:.18em;color:var(--gold)}.chapter .symbol{font:46px Georgia;color:var(--rose);margin:14px 0}.chapter strong{font:30px/1.05 Georgia;letter-spacing:-.04em}.chapter p{color:var(--muted);font-size:14px;margin-bottom:0}.chapter>*{position:relative}.chapter:hover{border-color:var(--rose);transform:translateY(-5px)}
+.motion-ready .observe{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.motion-ready .observe.visible{opacity:1;transform:none}.chapter:nth-child(2){transition-delay:.06s}.chapter:nth-child(3){transition-delay:.12s}
+::view-transition-old(root){animation:fade-out .18s ease both}::view-transition-new(root){animation:reveal .48s var(--ease) both}@keyframes fade-out{to{opacity:0}}
+html.still *,html.still *:before,html.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.still .observe{opacity:1;transform:none}html.still .art{transform:none}
+@media(max-width:750px){.cover{grid-template-columns:1fr;gap:30px;min-height:0}.scene{max-width:460px;margin:0 auto;width:100%}.art{margin:0;max-width:none}.chapters{grid-template-columns:1fr}.chapter{min-height:175px}.chapter .symbol{font-size:32px}header nav{gap:9px}h1{font-size:clamp(49px,12vw,78px)}.library{margin-top:65px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.observe{opacity:1!important;transform:none!important}.art{transform:none!important}}
+</style>
+  <header><b>✧ Entre páginas</b><nav aria-label="Navegação principal"><a href="arcade.html">Arcade</a><a href="#jogo" id="jump">Jogar</a><button id="motion" type="button" aria-pressed="false">Reduzir efeitos</button></nav></header>
   <main>
     <section class="cover" id="cover">
       <div>
-        <h1>O <i>observatório</i><br />de papel.</h1>
+        <p class="eyebrow">Uma viagem pela enseada · Volume I</p><h1>O <i>observatório</i><br />de papel.</h1>
         <p class="lead">
           Acenda as estrelas da enseada ou abra uma edição que você recebeu. O
           livro é lido neste aparelho.
@@ -223,7 +240,7 @@
         </div>
         <p id="notice" role="status"></p>
       </div>
-      <svg
+      <div class="scene"><div class="sky-dust" id="dust" aria-hidden="true"></div><svg
         class="art"
         viewBox="0 0 420 390"
         role="img"
@@ -266,8 +283,9 @@
         <path fill="#ffdcaa" d="M216 183h17v13h-17z" />
         <path fill="#353046" d="M211 183l13-11 13 11zm0 13h27v4h-27z" />
         <path class="light" fill="url(#beam)" d="M225 189l200-58v83z" />
-      </svg>
+      </svg><div class="scene-caption"><span>Fig. 01 — A enseada</span><span>23° · Noite</span></div></div>
     </section>
+    <section class="library" id="library" aria-label="Explore o observatório"><p class="eyebrow">Escolha seu caminho</p><h2>Uma noite, muitas descobertas.</h2><div class="chapters"><a class="chapter observe" href="arcade.html"><small>01 / Arcade</small><span class="symbol" aria-hidden="true">✧</span><strong>Dezesseis aventuras</strong><p>Jogos de memória, quebra-cabeças, constelações e muito mais.</p></a><a class="chapter observe" href="arcade.html#historia"><small>02 / História</small><span class="symbol" aria-hidden="true">☾</span><strong>O mapa da enseada</strong><p>Conheça os pequenos capítulos que dão vida ao observatório.</p></a><a class="chapter observe" href="arcade.html#jardim"><small>03 / Jardim</small><span class="symbol" aria-hidden="true">✿</span><strong>Flores ao anoitecer</strong><p>Visite o jardim e descubra uma parada da caça ao tesouro.</p></a></div></section>
     <section class="game" id="jogo" hidden>
       <h2>Luzes da enseada</h2>
       <p>
@@ -335,6 +353,7 @@
       hits = 0;
       target = Math.floor(Math.random() * 12);
       $("cover").hidden = true;
+      $("library").hidden = true;
       $("reader").hidden = true;
       clearBook();
       $("jogo").hidden = false;
@@ -349,6 +368,7 @@
     $("restart").onclick = start;
     function home() {
       $("cover").hidden = false;
+      $("library").hidden = false;
       $("reader").hidden = true;
       $("jogo").hidden = true;
       clearBook();
@@ -377,6 +397,7 @@
         $("book").srcdoc = "<!doctype html>" + doc.documentElement.outerHTML;
         $("notice").textContent = "";
         $("cover").hidden = true;
+        $("library").hidden = true;
         $("jogo").hidden = true;
         $("reader").hidden = false;
         $("close").focus();
@@ -386,4 +407,18 @@
       }
     };
   </script>
+<script>
+(() => {
+ const root=document.documentElement, toggle=document.getElementById("motion"), scene=document.querySelector(".scene"), art=document.querySelector(".art"), media=matchMedia("(prefers-reduced-motion: reduce)");
+ let manual=false;try{manual=localStorage.getItem("observatorio-reduced")==="1"}catch{}
+ const reduced=()=>manual||media.matches;
+ function sync(){root.classList.toggle("still",reduced());toggle.setAttribute("aria-pressed",String(reduced()));toggle.textContent=reduced()?"Efeitos reduzidos":"Reduzir efeitos";if(reduced()){art.style.removeProperty("--rx");art.style.removeProperty("--ry")}}
+ toggle.onclick=()=>{manual=!manual;try{localStorage.setItem("observatorio-reduced",manual?"1":"0")}catch{}sync()};if(media.addEventListener)media.addEventListener("change",sync);sync();
+ const dust=document.getElementById("dust");for(let i=0;i<24;i++){const p=document.createElement("span");p.className="dust";p.style.cssText="--x:"+(i*37%99)+"%;--y:"+(i*19%78)+"%;--t:"+(3+i%6)+"s;--d:-"+(i%7)+"s";dust.append(p)}
+ if("IntersectionObserver" in window){root.classList.add("motion-ready");const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".observe").forEach(e=>observer.observe(e))}
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches){scene.addEventListener("pointermove",e=>{if(reduced())return;const r=scene.getBoundingClientRect();art.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*5)+"deg");art.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*7)+"deg")});scene.addEventListener("pointerleave",()=>{art.style.removeProperty("--rx");art.style.removeProperty("--ry")})}
+ function transition(fn){return !reduced()&&typeof document.startViewTransition==="function"?document.startViewTransition(fn):fn()}
+ for(const id of ["jump","play","back","close","restart"]){const b=document.getElementById(id), original=b.onclick;if(original)b.onclick=e=>{e.preventDefault();transition(()=>original.call(b,e))}}
+})();
+</script>
 </html>
