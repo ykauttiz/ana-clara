@@ -61,3 +61,15 @@ test("voyage supports repeated restarts and route disposal",async({page})=>{
   await page.getByRole("link",{name:"← Jogos"}).click();
   await expect(page.locator(".tile")).toHaveCount(16);
 });
+
+test("os 16 jogos têm controles acessíveis ao começar", async ({page}) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({width:390,height:844});
+  for (let id = 0; id < 16; id++) {
+    await page.goto("/arcade.html#g" + id);
+    await page.getByRole("button",{name:"Começar",exact:true}).click();
+    const audit = await new AxeBuilder({page})
+      .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
+    expect(audit.violations.map(v => v.id), "Jogo " + (id + 1)).toEqual([]);
+  }
+});
