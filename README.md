@@ -166,6 +166,10 @@ Referências: [Obys Design Books](https://tympanus.net/codrops/2026/01/12/obys-d
 
 Todas as rotas públicas utilizam o mesmo cabeçalho, navegação, rodapé, tipografia, superfícies, botões, indicadores de foco e espaçamentos. O tema é armazenado na chave `entre-paginas-appearance-v1`; os jogos mantêm o progresso em chave separada. A cena do Atlas conserva o fundo celeste como parte da ilustração, não como um tema de interface diferente. O leitor hospeda a edição local em um iframe isolado, sem modificar o estilo interno do arquivo importado.
 
+## Movimento editorial
+
+A edição utiliza moldura de livro, selo ilustrado, barra de leitura, entrada escalonada, cartões animados, partículas breves em interações, celebração de conquistas, perspectiva suave no desktop e órbitas no Atlas. O controle de efeitos é global e persistente, respeita o sistema operacional e não condiciona a navegação. Os efeitos são decorativos e não substituem mensagens de estado.
+
 ## Engenharia
 
 ### Organização do código
@@ -229,6 +233,8 @@ ana-clara/
 [Detalhes de arquitetura, movimento, paleta, desempenho e testes →](docs/engineering.md)
 
 ## Desenvolvimento e testes
+
+A revisão de estabilidade acrescenta testes de navegação, tema, responsividade, leitor local, persistência, travessia e Atlas em Chromium com Playwright. Para rodar localmente (Python e Node disponíveis): `npm install --no-save --package-lock=false @playwright/test@1.56.1`, `npx playwright install chromium` e `npm run test:browser`. Consulte o CI para resultados. A edição pública não exige dependências de runtime.
 
 A aplicação continua sem dependências JavaScript de runtime. Node.js 20+ é necessário apenas para executar as verificações de desenvolvimento; não é preciso instalar pacotes.
 

@@ -2,9 +2,10 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f5"><meta name="referrer" content="no-referrer"><title>Atlas celeste · Entre páginas</title>
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/atlas.css">
-</head><body class="atlas-page"><a class="skip-link" href="#content">Ir ao conteúdo</a>
+</head><body class="atlas-page">
+  <div class="page-progress" aria-hidden="true"><span></span></div><a class="skip-link" href="#content">Ir ao conteúdo</a>
 <header class="site-header"><a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✧</span><span>Entre páginas<span class="brand-edition">Rosa &amp; Papel</span></span></a>
-<nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="arcade.html">Arcade</a><a href="atlas.html" aria-current="page">Atlas celeste</a></nav><button class="site-theme" id="theme" type="button" aria-pressed="false">Tema noturno</button></header>
+<nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="arcade.html">Arcade</a><a href="atlas.html" aria-current="page">Atlas celeste</a></nav><div class="site-preferences"><button class="site-theme" id="theme" type="button" aria-pressed="false">Tema noturno</button><button class="site-motion" id="motion" type="button" aria-pressed="false">Reduzir efeitos</button></div></header>
 <main id="content" tabindex="-1">
 <section class="hero"><div><div class="eyebrow">Expedição II · Mapa das luzes</div><h1>Atlas<br>celeste.</h1><p>Um céu feito de pequenos pontos de luz. Toque nas seis estrelas, em qualquer ordem, para desenhar a constelação da enseada.</p><div class="controls"><button id="pause" type="button" aria-pressed="false">Pausar movimento</button><label for="quality">Qualidade</label><select id="quality"><option value="auto">Automática</option><option value="low">Leve</option><option value="high">Alta</option></select></div></div><div class="sky" id="sky"><canvas id="canvas" aria-hidden="true"></canvas><div class="orbit"></div><div class="orbit two"></div><div class="moon"></div><div id="stars"></div><div class="caption">Atlas 02 · Constelação da enseada</div></div></section>
 <figure class="atlas-illustration"><img src="assets/atlas-paper.svg" width="480" height="260" alt="Ilustração de um mapa celeste em papel" loading="lazy"><figcaption>Ilustração editorial · Atlas das luzes</figcaption></figure>
@@ -16,6 +17,7 @@
 <footer class="site-footer"><span>Entre páginas · Rosa &amp; Papel</span><span>Uma pequena descoberta de cada vez.</span><a href="index.html">Voltar ao início ↑</a></footer>
   <script src="scripts/shared/core.js"></script>
   <script src="scripts/shared/appearance.js"></script>
+  <script src="scripts/shared/motion.js"></script>
   <script src="scripts/atlas/index.js"></script>
 </body>
 </html>

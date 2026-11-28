@@ -140,6 +140,7 @@ function playGame(id, area, progress, complete) {
       }
       const first = selected;
       selected = -1;
+      if (first === i) return draw("Seleção cancelada.");
       action(first, i);
     }
     if (id === 0) {
@@ -165,8 +166,9 @@ function playGame(id, area, progress, complete) {
         ),
         3,
         (i) => {
+          if (matched.includes(i)) return;
           if (revealed.length === 2) revealed = [];
-          if (matched.includes(i) || revealed.includes(i)) return;
+          if (revealed.includes(i)) return;
           revealed.push(i);
           if (revealed.length === 2 && deck[revealed[0]] === deck[i]) {
             matched.push(...revealed);
@@ -178,9 +180,11 @@ function playGame(id, area, progress, complete) {
           );
         },
       );
-      [...pad.children].forEach((b, i) =>
-        b.setAttribute("aria-label", "Carta " + (i + 1) + ": " + b.textContent),
-      );
+      [...pad.children].forEach((b, i) => {
+        b.setAttribute("aria-label", "Carta " + (i + 1) + ": " + b.textContent);
+        b.setAttribute("aria-pressed", String(matched.includes(i) || revealed.includes(i)));
+        if (matched.includes(i)) { b.disabled = true; b.setAttribute("aria-label", "Par encontrado: " + b.textContent); }
+      });
     }
     if (id === 2) {
       grid(
@@ -238,11 +242,11 @@ function playGame(id, area, progress, complete) {
       );
     }
     if (id === 6) {
-      grid(Array.from("LIVRROSACENATELA"), 4, (i) =>
+      grid(Array.from("LIVRROSACENATELAS"), 4, (i) =>
         pair(i, (a, b) =>
           (a === 4 && b === 7) || (a === 7 && b === 4)
             ? finish()
-            : draw("Procure da esquerda para a direita."),
+            : draw("Procure a palavra ROSA na mesma linha."),
         ),
       );
     }
@@ -266,6 +270,8 @@ function playGame(id, area, progress, complete) {
       const blocks = id === 8 ? [1, 5, 9, 11] : [2, 6, 10],
         goal = 15;
       const map = document.createElement("div");
+      map.setAttribute("role", "img");
+      map.setAttribute("aria-label", "Posição: linha " + (Math.floor(pos/4)+1) + ", coluna " + (pos%4+1) + (id===9 ? (key ? ". Carta recolhida." : ". Carta na linha 3, coluna 1.") : "") + ". Destino: linha 4, coluna 4.");
       map.className = "board map-tiles " + (id === 9 ? "forest" : "harbor");
       map.style.setProperty("--cols", 4);
       area.insertBefore(map, pad);
@@ -306,7 +312,7 @@ function playGame(id, area, progress, complete) {
         );
       }
       ["↑", "←", "↓", "→"].forEach((v, i) =>
-        button(v, () => move([-4, -1, 4, 1][i])),
+        button(v, () => move([-4, -1, 4, 1][i])).setAttribute("aria-label", ["Subir", "Esquerda", "Descer", "Direita"][i]),
       );
       area.onkeydown = (e) => {
         const delta = {
@@ -318,7 +324,7 @@ function playGame(id, area, progress, complete) {
         if (delta && !won) {
           e.preventDefault();
           move(delta);
-          area.focus();
+          if (!won) area.focus();
         }
       };
       area.tabIndex = -1;
