@@ -61,7 +61,7 @@ ana-clara/
 ├── atlas.html / atlas.css / atlas.js    # Constelação
 ├── core.js                             # Estado, busca, regras e perfis
 ├── enseada.svg                         # Ilustração
-├── tests/core.test.cjs                  # Testes unitários
+├── tests/                              # Núcleo e jogos (23 casos)
 ├── package.json                        # Comandos de desenvolvimento
 ├── .github/workflows/quality.yml        # CI
 ├── docs/                               # Guias e artes
@@ -114,7 +114,7 @@ Não há declaração de conformidade integral com WCAG ou pontuação Lighthous
 
 ### Verificações automatizadas
 
-Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte não substitui testes de interface em navegadores reais.
+Execute `npm run check` e `npm test` com Node.js 20+. A suíte `tests/core.test.cjs` cobre oito cenários do núcleo. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte adicional `tests/games.test.cjs` cobre os 15 fluxos de conclusão em DOM simulado. Ao todo são 23 casos, sem incluir a travessia em tempo real. A suíte não substitui testes de interface em navegadores reais.
 
 
 A sintaxe dos scripts da capa e do Atlas foi verificada em uma atualização anterior. Não há evidência, nesta documentação, de uma suíte E2E completa executada contra todas as páginas publicadas.
