@@ -145,7 +145,7 @@ Não há declaração de conformidade integral com WCAG ou pontuação Lighthous
 Execute `npm run check` e `npm test` com Node.js 20+. O workflow `.github/workflows/quality.yml` automatiza esses comandos. A suíte `tests/core.test.cjs` cobre o núcleo compartilhado. Em DOM simulado, `tests/games.test.cjs` cobre os 15 fluxos de conclusão, a posição do placar no jogo de ritmo e a navegação por teclado no labirinto. As demais suítes verificam a travessia por turnos, o leitor local, as animações do Atlas, o atalho e os selos do Arcade, as preferências de movimento e os caminhos dos arquivos. Esses testes não substituem a verificação de interface em navegadores reais ou uma partida em tempo real da travessia.
 
 
-O workflow também roda `npm run test:browser` com Playwright e Chromium, verificando as três páginas, os 16 jogos, persistência, busca, leitor local, Atlas, movimento e larguras de 320 a 1440 px.
+O workflow também roda `npm run test:browser` com Playwright em Chromium, Firefox e WebKit, verificando as três páginas, os 16 jogos, persistência, busca, leitor local, Atlas, movimento e larguras de 320 a 1440 px.
 
 ### Checklist de regressão manual
 

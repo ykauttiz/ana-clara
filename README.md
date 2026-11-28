@@ -35,4 +35,4 @@ O CI roda os testes de interface em Chromium, Firefox e WebKit e guarda capturas
 
 Os [tokens visuais](styles/tokens.css) definem a paleta e as fontes. A [configuração do Atlas](scripts/atlas/config.js) reúne a narrativa, as posições e as conexões. Preserve a ordem das estrelas ao ajustar o desenho para manter o progresso das edições existentes.
 
-Consulte [arquitetura](docs/architecture.md), [engenharia](docs/engineering.md) e [decisões de pesquisa](docs/research.md). A demonstração é pública. Mantenha edições pessoais, fotos e conversas fora do Git. A licença geral do projeto ainda não foi definida.
+Consulte [arquitetura](docs/architecture.md), [engenharia](docs/engineering.md), [decisões de pesquisa](docs/research.md) e [resultados da auditoria](docs/audit.md). A demonstração é pública. Mantenha edições pessoais, fotos e conversas fora do Git. A licença geral do projeto ainda não foi definida.
