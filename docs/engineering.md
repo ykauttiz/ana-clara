@@ -6,18 +6,19 @@ Referência de arquitetura, design, movimento, validação e limites da implemen
 
 ## Direção artística
 
-A identidade visual utiliza uma linguagem de livro ilustrado, com contraste entre o céu noturno e elementos de papel. O sistema privilegia grandes títulos serifados, detalhes discretos em linhas, símbolos celestes e ilustrações originais.
+Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras, tipografia serifada e detalhes de papelaria. A folha compartilhada `editorial.css` reúne os ajustes das três páginas públicas. O arcade conserva o modo noturno; o Atlas preserva uma cena celeste escura para dar contraste às estrelas.
 
-| Cor | Referência | Uso |
+| Cor | Token | Uso |
 | --- | --- | --- |
-| Azul profundo | `#111727` | Fundo cinematográfico |
-| Azul ardósia | `#242D48` | Profundidade e superfícies |
-| Pêssego | `#F6D1AD` | Ações e destaques |
-| Rosa antigo | `#E9B3AA` | Elementos editoriais |
-| Marfim | `#F9EFDF` | Texto principal |
-| Cinza azulado | `#B7BED1` | Texto secundário |
+| Creme | `#FFF8F5` | Fundo |
+| Rosa suave | `#F7E7E9` | Superfícies |
+| Rosa antigo | `#AD5571` | Detalhes |
+| Vinho | `#A43E60` | Ações |
+| Tinta | `#442D38` | Texto |
 
-A tipografia utiliza Georgia e fontes de sistema, evitando a necessidade de buscar fontes externas durante a navegação.
+As ilustrações `assets/book-cover.svg`, `assets/arcade-paper.svg`, `assets/atlas-paper.svg` e `assets/garden-paper.svg` são arquivos vetoriais locais. A capa tem dimensões declaradas e os cartões carregam imagens sob demanda. A tipografia usa Georgia e fontes de sistema. Não há fontes externas necessárias.
+
+A cena, os cartões e o arcade têm ajustes responsivos. A preferência de redução de movimento é preservada. A edição pessoal continua fora do repositório público.
 
 ## Engenharia de movimento
 
