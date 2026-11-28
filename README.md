@@ -230,6 +230,8 @@ ana-clara/
 
 ## Desenvolvimento e testes
 
+A revisão de estabilidade acrescenta testes de navegação, tema, responsividade, leitor local, persistência, travessia e Atlas em Chromium com Playwright. Para rodar localmente (Python e Node disponíveis): `npm install --no-save --package-lock=false @playwright/test@1.56.1`, `npx playwright install chromium` e `npm run test:browser`. Consulte o CI para resultados. A edição pública não exige dependências de runtime.
+
 A aplicação continua sem dependências JavaScript de runtime. Node.js 20+ é necessário apenas para executar as verificações de desenvolvimento; não é preciso instalar pacotes.
 
 ```bash

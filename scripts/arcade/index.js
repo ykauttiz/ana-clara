@@ -11,10 +11,11 @@ function markComplete(i){completed.add(i);save()}
 function el(tag,txt,parent,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;if(parent)parent.append(n);return n}
 function link(txt,hash,parent,cls){const a=el("a",txt,parent,cls);a.href="#"+hash;return a}
 function button(txt,parent,action){const b=el("button",txt,parent);b.type="button";b.onclick=action;return b}
+let dispose = () => {};
 function route(){
-const id=location.hash.slice(1);main.replaceChildren();
+const id=location.hash.slice(1);dispose();dispose=()=>{};main.replaceChildren();
 if(Object.hasOwn(stamps,id)){if(!visits.includes(id)){visits.push(id);save()}link("← Jogos","menu",main,"back");const sheet=el("article","",main,"story-sheet");el("p","Entre páginas · Coleção de selos",sheet,"eyebrow");el("h1",stamps[id][0],sheet);el("p",stamps[id][1],sheet);const img=el("img","",sheet);img.src={historia:"assets/book-cover.svg",album:"enseada.svg",jardim:"assets/garden-paper.svg"}[id];img.alt={historia:"Capa de livro rosa",album:"Gravura da enseada",jardim:"Ramo de flores em papel"}[id];img.loading="lazy";return}
-if(/^g(?:[0-9]|1[0-5])$/.test(id)){const i=Number(id.slice(1));link("← Jogos","menu",main,"back");el("h1",names[i],main);if(completed.has(i))el("p","✓ Concluído anteriormente",main,"eyebrow");const area=el("section","",main,"panel game-sheet");area.tabIndex=-1;el("p",games[i]?.[1]||"Recolha seis lanternas com o barco.",area);button("Começar",area,()=>{if(i===15)startVoyage(area,()=>markComplete(i));else {playGame(i,area,{visits},()=>markComplete(i));area.focus({preventScroll:true})}});return}
+if(/^g(?:[0-9]|1[0-5])$/.test(id)){const i=Number(id.slice(1));link("← Jogos","menu",main,"back");el("h1",names[i],main);if(completed.has(i))el("p","✓ Concluído anteriormente",main,"eyebrow");const area=el("section","",main,"panel game-sheet");area.tabIndex=-1;el("p",games[i]?.[1]||"Recolha seis lanternas com o barco.",area);button("Começar",area,()=>{if(i===15)dispose=startVoyage(area,()=>markComplete(i));else {playGame(i,area,{visits},()=>markComplete(i));area.focus({preventScroll:true})}});return}
 const cover=el("section","",main,"arcade-cover");const intro=el("div","",cover);el("p","Uma coleção de pequenas aventuras",intro,"eyebrow");el("h1","Arcade da enseada",intro);el("p","Escolha uma pequena aventura. Explore no seu ritmo, sem prazo.",intro,"lead");const illustration=el("img","",cover);illustration.src="assets/arcade-paper.svg";illustration.alt="Cartas e peças de jogos em tons de rosa";illustration.width=480;illustration.height=260;
 const panel=el("section","",main,"arc-progress");panel.setAttribute("aria-label","Progresso");
 el("strong",completed.size+" de "+names.length+" jogos concluídos",panel);const meter=el("progress","",panel);meter.max=names.length;meter.value=completed.size;meter.setAttribute("aria-label","Jogos concluídos");
@@ -28,4 +29,5 @@ function applyFilter(){let visible=0;tiles.forEach((tile,i)=>{tile.hidden=(onlyU
 filter.addEventListener("input",applyFilter);
 el("h2","Paradas da caça ao tesouro",main);const stops=el("div","",main,"row");Object.entries(stamps).forEach(([id,[title]])=>link((visits.includes(id)?"✓ ":"")+title,id,stops,"action"))
 }
+document.querySelector(".skip-link").addEventListener("click",event=>{event.preventDefault();main.focus();});
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);main.focus({preventScroll:true})});route();

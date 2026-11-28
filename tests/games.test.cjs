@@ -64,3 +64,12 @@ for(const [name,id,actions,visits=[]] of cases){
     assert.equal(completions,1);
   });
 }
+
+test("selecionar a mesma peça cancela sem concluir",()=>{
+  const {playGame,Element}=setup(),host=new Element("section");let done=0;
+  playGame(2,host,{visits:[]},()=>done++);
+  host.querySelectorAll("button")[0].onclick();
+  host.querySelectorAll("button")[0].onclick();
+  assert.equal(done,0);
+  assert.equal(host.querySelectorAll("button")[0].attributes["aria-pressed"],"false");
+});

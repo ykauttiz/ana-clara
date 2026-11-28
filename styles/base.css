@@ -114,3 +114,9 @@ progress { width:100%; height:12px; accent-color:var(--accent); }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+/* Prevent narrow grid columns and native controls from forcing overflow. */
+.site-brand,.site-brand>span:last-child,main,.row,.controls,.actions { min-width:0; }
+button,select,input[type="search"] { max-width:100%; }
+.site-brand>span:last-child { overflow-wrap:anywhere; }
+@media(max-width:360px) { .site-header { gap:6px; } .site-brand { gap:6px; font-size:18px; } .site-theme { padding:8px; font-size:11px; } .site-nav a { padding:8px; } }

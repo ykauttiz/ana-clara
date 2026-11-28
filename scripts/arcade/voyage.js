@@ -7,9 +7,10 @@ function startVoyage(host, onWin) {
     frame = 0,
     previous = 0,
     ended = false;
-  let manual =
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.classList.contains("low");
+  const media = matchMedia("(prefers-reduced-motion: reduce)");
+  let manual = media.matches;
+  let disposed = false;
+  let replacement = null;
   const track = [0, 2, 1, 2, 0, 1];
   let turn = 0;
   host.innerHTML =
@@ -45,6 +46,7 @@ function startVoyage(host, onWin) {
       host.classList.add("arrived");
       host.querySelectorAll("[data-dir], .advance, .mode").forEach(button => { button.disabled = true; });
       onWin();
+      host.querySelector(".reset-voyage").focus();
     }
     turn++;
     target = track[turn % track.length];
@@ -53,7 +55,7 @@ function startVoyage(host, onWin) {
     paint();
   }
   function tick(time) {
-    if (!host.isConnected || ended || manual) { frame = 0; return; }
+    if (disposed || !host.isConnected || ended || manual || document.hidden) { frame = 0; return; }
     const delta = previous ? Math.min(time - previous, 85) : 0;
     previous = time;
     if (!document.hidden) {
@@ -68,7 +70,8 @@ function startVoyage(host, onWin) {
     previous = 0;
     mode.textContent = manual ? "Jogar em movimento" : "Jogar por turnos";
     advance.hidden = !manual;
-    if (!manual && !ended) frame = requestAnimationFrame(tick);
+    mode.disabled = ended || media.matches;
+    if (!disposed && !manual && !ended && !document.hidden) frame = requestAnimationFrame(tick);
     paint();
   }
   function steer(d) {
@@ -87,7 +90,7 @@ function startVoyage(host, onWin) {
     }
   };
   mode.onclick = () => {
-    if (!ended) {
+    if (!ended && !media.matches) {
       manual = !manual;
       modeChanged();
     }
@@ -95,12 +98,26 @@ function startVoyage(host, onWin) {
   advance.onclick = () => {
     if (manual && !ended) arrive();
   };
-  host.querySelector(".reset-voyage").onclick = () => {
+  function dispose() {
+    disposed = true;
     cancelAnimationFrame(frame);
+    document.removeEventListener("visibilitychange", modeChanged);
+    media.removeEventListener?.("change", motionChanged);
+    if (replacement) replacement();
+  }
+  function motionChanged() {
+    if (media.matches) manual = true;
+    modeChanged();
+  }
+  document.addEventListener("visibilitychange", modeChanged);
+  media.addEventListener?.("change", motionChanged);
+  host.querySelector(".reset-voyage").onclick = () => {
+    dispose();
     host.classList.remove("arrived");
-    startVoyage(host, onWin);
+    replacement = startVoyage(host, onWin);
   };
   modeChanged();
   describe();
   screen.focus({ preventScroll: true });
+  return dispose;
 }

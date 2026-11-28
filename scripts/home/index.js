@@ -1,4 +1,5 @@
 "use strict";
+(() => {
 const $ = (id) => document.getElementById(id);
     let hits = 0,
       target = 0, readGeneration = 0;
@@ -8,10 +9,11 @@ const $ = (id) => document.getElementById(id);
     }
     function localLinks() {
       document.addEventListener("click", (e) => {
-        const a = e.target.closest('a[href^="#"]');
+        const a = e.target.closest?.('a[href]');
         if (!a || e.defaultPrevented) return;
         e.preventDefault();
-        window.location.hash = a.getAttribute("href");
+        const href = a.getAttribute("href");
+        if (href.startsWith("#")) window.location.hash = href;
       });
     }
     function board() {
@@ -22,6 +24,7 @@ const $ = (id) => document.getElementById(id);
       if (hits === 7) return;
       for (let i = 0; i < 12; i++) {
         const b = document.createElement("button");
+        b.type = "button";
         b.textContent = i === target ? "✴" : "·";
         b.classList.toggle("lit", i === target);
         b.setAttribute(
@@ -39,34 +42,47 @@ const $ = (id) => document.getElementById(id);
         grid.append(b);
       }
     }
-    function start() {
+    function showGame() {
       hits = 0;
       target = Math.floor(Math.random() * 12);
       $("cover").hidden = true;
       $("library").hidden = true;
       $("reader").hidden = true;
       clearBook();
+      $("notice").textContent = "";
+      $("file").value = "";
       $("jogo").hidden = false;
       board();
       $("field").children[target].focus();
     }
-    $("jump").onclick = (e) => {
-      e.preventDefault();
-      start();
-    };
+    function start() {
+      if (location.hash !== "#jogo") location.hash = "jogo";
+      else showGame();
+    }
+    $("jump").onclick = (e) => { e.preventDefault(); start(); };
     $("play").onclick = start;
-    $("restart").onclick = start;
-    function home() {
+    $("restart").onclick = showGame;
+    function showHome() {
       $("cover").hidden = false;
       $("library").hidden = false;
       $("reader").hidden = true;
       $("jogo").hidden = true;
       clearBook();
       $("file").value = "";
+      $("notice").textContent = "";
       $("play").focus();
+    }
+    function home() {
+      if (location.hash === "#jogo") location.hash = "";
+      else showHome();
     }
     $("close").onclick = home;
     $("back").onclick = home;
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#jogo") showGame();
+      else if (!$("jogo").hidden) showHome();
+    });
+    if (location.hash === "#jogo") showGame();
     $("file").onchange = async () => {
       const f = $("file").files[0];
       if (!f) return;
@@ -93,7 +109,8 @@ const $ = (id) => document.getElementById(id);
       } catch {
         if (generation !== readGeneration) return;
         $("notice").textContent =
-          "Selecione o arquivo HTML da edição Entre páginas.";
+          "Selecione o arquivo HTML da edição Entre páginas (até 10 MB).";
+        $("file").value = "";
       }
     };
 
@@ -107,6 +124,6 @@ const $ = (id) => document.getElementById(id);
  if(matchMedia("(hover:hover) and (pointer:fine)").matches){scene.addEventListener("pointermove",e=>{if(reduced())return;const r=scene.getBoundingClientRect();art.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*5)+"deg");art.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*7)+"deg")});scene.addEventListener("pointerleave",()=>{art.style.removeProperty("--rx");art.style.removeProperty("--ry")})}
  if("IntersectionObserver" in window){new IntersectionObserver(([entry])=>scene.classList.toggle("scene-paused",!entry.isIntersecting)).observe(scene)}
  document.addEventListener("visibilitychange",()=>root.classList.toggle("tab-hidden",document.hidden));
- function transition(fn){return !reduced()&&typeof document.startViewTransition==="function"?document.startViewTransition(fn):fn()}
- for(const id of ["jump","play","back","close","restart"]){const b=document.getElementById(id), original=b.onclick;if(original)b.onclick=e=>{e.preventDefault();transition(()=>original.call(b,e))}}
+})();
+
 })();
