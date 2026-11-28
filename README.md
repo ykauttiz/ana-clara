@@ -154,11 +154,11 @@ A interface pública utiliza uma camada editorial compartilhada (`styles/base.cs
 
 | Elemento | Token |
 | --- | --- |
-| Papel | `#FFF8F5` |
-| Tinta | `#442D38` |
-| Rosa de destaque | `#A43E60` |
-| Rosa suave | `#F7E7E9` |
-| Noite | `#261D25` |
+| Papel | `#FAF6F1` |
+| Tinta | `#31242C` |
+| Rosa de destaque | `#873A55` |
+| Rosa suave | `#F1E4E7` |
+| Noite | `#1D1721` |
 
 Referências: [Obys Design Books](https://tympanus.net/codrops/2026/01/12/obys-design-books-turning-a-reading-list-into-a-tactile-web-library/), [MERSI](https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/) e [movimento acessível](https://web.dev/learn/accessibility/motion). A direção visual é uma interpretação própria. Edições particulares permanecem fora do Git.
 
@@ -168,7 +168,7 @@ Todas as rotas públicas utilizam o mesmo cabeçalho, navegação, rodapé, tipo
 
 ## Movimento editorial
 
-A edição utiliza moldura de livro, selo ilustrado, barra de leitura, entrada escalonada, cartões animados, partículas breves em interações, celebração de conquistas, perspectiva suave no desktop e órbitas no Atlas. O controle de efeitos é global e persistente, respeita o sistema operacional e não condiciona a navegação. Os efeitos são decorativos e não substituem mensagens de estado.
+A edição usa perspectiva discreta na capa, partículas breves apenas em conquistas e movimento suave no céu do Atlas. O controle de efeitos é global e persistente, respeita o sistema operacional e não condiciona a navegação. Os efeitos são decorativos e não substituem mensagens de estado.
 
 ## Engenharia
 
@@ -212,7 +212,9 @@ ana-clara/
 ├── assets/                 # Ilustrações SVG
 ├── enseada.svg              # Gravura usada pelo quebra-cabeça
 ├── styles/
-│   ├── base.css            # Tokens, cabeçalho, rodapé, controles
+│   ├── tokens.css          # Fontes, paleta e escalas
+│   ├── base.css            # Camadas, tipografia e acessibilidade
+│   ├── components.css      # Componentes compartilhados
 │   ├── home.css            # Capa, leitor e luzes
 │   ├── arcade.css          # Biblioteca e tabuleiros
 │   └── atlas.css           # Cena celeste

@@ -1,0 +1,73 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("../assets/fonts/fraunces-latin-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font-display: Fraunces, Georgia, serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --text-small: .8125rem;
+  --text-body: clamp(1rem, .98rem + .12vw, 1.0625rem);
+  --text-lead: clamp(1.0625rem, .99rem + .32vw, 1.25rem);
+  --text-card: clamp(1.25rem, 1.15rem + .55vw, 1.6875rem);
+  --text-section: clamp(1.875rem, 1.45rem + 1.8vw, 3.125rem);
+  --text-display: clamp(2.625rem, 1.5rem + 5vw, 6rem);
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --space-5: clamp(3rem, 2rem + 4vw, 6rem);
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --measure: 73rem;
+  --target: 2.75rem;
+  --radius-control: .625rem;
+  --radius-card: 1rem;
+  --radius-scene: 1.5rem;
+  --duration: 180ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+body {
+  --paper: #faf6f1;
+  --surface: #fffaf6;
+  --tint: #f1e4e7;
+  --ink: #31242c;
+  --muted: #67505e;
+  --accent: #873a55;
+  --on-accent: #fffaf6;
+  --rule: #dfcdd3;
+  --control-edge: #947082;
+  --shadow-scene: 0 1rem 3rem #49273e20;
+}
+
+body.evening {
+  color-scheme: dark;
+  --paper: #1d1721;
+  --surface: #2a222f;
+  --tint: #382c3d;
+  --ink: #faece7;
+  --muted: #cdb9c6;
+  --accent: #f4afbf;
+  --on-accent: #291a26;
+  --rule: #503d51;
+  --control-edge: #a58699;
+  --shadow-scene: 0 1rem 3rem #10081270;
+}

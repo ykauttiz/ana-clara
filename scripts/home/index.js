@@ -6,6 +6,8 @@ const $ = (id) => document.getElementById(id);
     function clearBook() {
       readGeneration++;
       $("book").removeAttribute("srcdoc");
+      $("file").value = "";
+      $("notice").textContent = "";
     }
     function localLinks() {
       document.addEventListener("click", (e) => {
@@ -49,8 +51,6 @@ const $ = (id) => document.getElementById(id);
       $("library").hidden = true;
       $("reader").hidden = true;
       clearBook();
-      $("notice").textContent = "";
-      $("file").value = "";
       $("jogo").hidden = false;
       board();
       $("field").children[target].focus();
@@ -68,8 +68,6 @@ const $ = (id) => document.getElementById(id);
       $("reader").hidden = true;
       $("jogo").hidden = true;
       clearBook();
-      $("file").value = "";
-      $("notice").textContent = "";
       $("play").focus();
     }
     function home() {
@@ -100,7 +98,6 @@ const $ = (id) => document.getElementById(id);
         const shim = "<script>(" + localLinks.toString() + ")()<" + "/script>";
         clearBook();
         $("book").srcdoc = prefix + shim + page;
-        $("notice").textContent = "";
         $("cover").hidden = true;
         $("library").hidden = true;
         $("jogo").hidden = true;

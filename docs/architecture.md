@@ -4,7 +4,9 @@
 
 ## Responsabilidades
 
-- `styles/base.css`: única fonte de tokens visuais, temas, controles, tipografia e componentes compartilhados.
+- `styles/tokens.css`: fontes locais, temas e escalas visuais.
+- `styles/base.css`: ordem de camadas, reset, tipografia e acessibilidade.
+- `styles/components.css`: navegação, controles, cartões e superfícies compartilhadas.
 - `styles/{home,arcade,atlas}.css`: apenas layouts e interações de cada ambiente.
 - `scripts/shared/`: armazenamento, regras puras, preferências de aparência.
 - `scripts/home/`: capa, leitor e desafio de luzes.
@@ -16,7 +18,7 @@ As páginas HTML permanecem na raiz para preservar URLs e GitHub Pages. Scripts 
 ## Como modificar
 
 1. Identifique o ambiente e altere a folha ou script correspondente.
-2. Se a mudança é comum a todos, altere somente o componente em base.css ou o núcleo compartilhado.
+2. Se a mudança é comum a todos, altere o token em `tokens.css`, o componente em `components.css` ou o núcleo compartilhado.
 3. Rode `npm run check` e `npm test` com Node.js 20+.
 4. Teste o navegador e verifique o resultado do CI antes da integração.
 
@@ -30,4 +32,4 @@ Nenhuma edição particular deve entrar no repositório público.
 
 ## Movimento compartilhado
 
-`styles/base.css` define os efeitos comuns e `scripts/shared/motion.js` controla a preferência global, barra de leitura, partículas temporárias e revelação de cartões. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia inicia por turnos e permite ativar movimento quando a preferência de acessibilidade permite.
+`styles/base.css` aplica a redução de movimento e `scripts/shared/motion.js` controla a preferência global, a perspectiva da capa e as partículas de conquista. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia começa por turnos e oferece modo em movimento conforme a preferência de acessibilidade.

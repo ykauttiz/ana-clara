@@ -1,5 +1,5 @@
 "use strict";
-function startVoyage(host, onWin) {
+function startVoyage(host, onWin, untimed = true) {
   let lane = 1,
     stars = 0,
     target = 0,
@@ -8,7 +8,7 @@ function startVoyage(host, onWin) {
     previous = 0,
     ended = false;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
-  let manual = true; // Start in the predictable, untimed mode.
+  let manual = untimed || media.matches || !!window.ObservatoryMotion?.reduced();
   let disposed = false;
   let replacement = null;
   const track = [0, 2, 1, 2, 0, 1];
@@ -116,7 +116,7 @@ function startVoyage(host, onWin) {
   host.querySelector(".reset-voyage").onclick = () => {
     dispose();
     host.classList.remove("arrived");
-    replacement = startVoyage(host, onWin);
+    replacement = startVoyage(host, onWin, manual);
   };
   modeChanged();
   describe();

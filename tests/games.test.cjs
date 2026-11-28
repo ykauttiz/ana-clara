@@ -30,7 +30,7 @@ function setup() {
   const math=Object.create(Math);math.random=()=>0;
   let clock=0;
   const {games,playGame}=new Function("document","ObservatoryCore","artImages","Math","performance",source+"\nreturn {games,playGame};")(document,core,["enseada.svg"],math,{now:()=>clock+=1000});
-  return {games,playGame,Element};
+  return {games,playGame,Element,document};
 }
 const cases=[
   ["Quiz",0,["O farol","Um mapa","No cais"]],
@@ -72,4 +72,31 @@ test("selecionar a mesma peça cancela sem concluir",()=>{
   host.querySelectorAll("button")[0].onclick();
   assert.equal(done,0);
   assert.equal(host.querySelectorAll("button")[0].attributes["aria-pressed"],"false");
+});
+
+test("Pulso do farol mostra o placar depois do botão sem deslocar o alvo", () => {
+  const {playGame, Element} = setup(), host = new Element("section");
+  playGame(11, host, {visits: []}, () => {});
+  for (const message of ["", "1 de 4", "2 de 4"]) {
+    const row = host.children.find(child => child.className === "row");
+    const feedback = host.children.find(child => child.className === "feedback");
+    assert.ok(host.children.indexOf(row) < host.children.indexOf(feedback));
+    assert.equal(feedback.attributes.role, "status");
+    assert.equal(feedback.textContent, message);
+    row.querySelector("button").onclick();
+  }
+});
+
+test("Labirinto transfere o foco para Recomeçar ao terminar com as setas", () => {
+  const { playGame, Element, document } = setup(), host = new Element("section");
+  let completions = 0;
+  playGame(8, host, { visits: [] }, () => completions++);
+  const move = key => host.onkeydown({ key, preventDefault() {} });
+  move("ArrowRight");
+  assert.equal(document.activeElement, host);
+  assert.equal(host.children.find(child => child.className === "feedback").textContent, "Caminho fechado.");
+  for (const key of ["ArrowDown", "ArrowDown", "ArrowDown", "ArrowRight", "ArrowRight", "ArrowRight"]) move(key);
+  assert.equal(completions, 1);
+  assert.equal(document.activeElement.textContent, "Recomeçar");
+  assert.equal(host.onkeydown, null);
 });
