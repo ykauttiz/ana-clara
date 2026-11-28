@@ -1,5 +1,5 @@
 "use strict";
-function startVoyage(host, onWin, untimed = true) {
+function startVoyage(host, onWin) {
   let lane = 1,
     stars = 0,
     target = 0,
@@ -8,9 +8,8 @@ function startVoyage(host, onWin, untimed = true) {
     previous = 0,
     ended = false;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
-  let manual = untimed || media.matches || !!window.ObservatoryMotion?.reduced();
+  let manual = true;
   let disposed = false;
-  let replacement = null;
   const track = [0, 2, 1, 2, 0, 1];
   let turn = 0;
   host.innerHTML =
@@ -104,7 +103,6 @@ function startVoyage(host, onWin, untimed = true) {
     document.removeEventListener("visibilitychange", modeChanged);
     document.removeEventListener("observatory:motion", motionChanged);
     media.removeEventListener?.("change", motionChanged);
-    if (replacement) replacement();
   }
   function motionChanged() {
     if (media.matches || window.ObservatoryMotion?.reduced()) manual = true;
@@ -114,9 +112,14 @@ function startVoyage(host, onWin, untimed = true) {
   document.addEventListener("observatory:motion", motionChanged);
   media.addEventListener?.("change", motionChanged);
   host.querySelector(".reset-voyage").onclick = () => {
-    dispose();
+    cancelAnimationFrame(frame);
+    lane = 1; stars = 0; target = 0; progress = 0; turn = 0; previous = 0; ended = false;
+    light.hidden = false;
     host.classList.remove("arrived");
-    replacement = startVoyage(host, onWin, manual);
+    host.querySelectorAll("[data-dir], .advance").forEach(button => { button.disabled = false; });
+    describe();
+    modeChanged();
+    screen.focus({ preventScroll: true });
   };
   modeChanged();
   describe();

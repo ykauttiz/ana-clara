@@ -33,3 +33,11 @@ Nenhuma edição particular deve entrar no repositório público.
 ## Movimento compartilhado
 
 `styles/base.css` aplica a redução de movimento e `scripts/shared/motion.js` controla a preferência global, a perspectiva da capa e as partículas de conquista. Os ambientes preservam suas animações específicas, sem dependências de runtime. A travessia começa por turnos e oferece modo em movimento conforme a preferência de acessibilidade.
+
+## Auditoria de compatibilidade
+
+O CI usa Chromium, Firefox e WebKit, com capturas e relatórios axe. A preferência global cancela também animações programáticas ativas; o modo local do Atlas não pode contradizê-la. A Travessia reinicia o estado sem criar outro controlador.
+
+## Constelação simbólica de Anápolis
+
+`scripts/atlas/config.js` define os textos, seis estrelas e conexões. O controlador cria botões acessíveis e linhas SVG independentes do canvas decorativo. A chave `atlas-celeste-v2:anapolis-first-night` preserva as descobertas dessa edição por índice; as preferências gráficas da edição anterior são reaproveitadas. As linhas aparecem quando as duas pontas são descobertas. A revelação final não se repete ao recarregar e é instantânea com movimento reduzido. A constelação é artística, não um mapa astronômico.

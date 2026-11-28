@@ -1,28 +1,45 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
   align-items: center;
   gap: var(--space-3) var(--space-5);
 }
 
 .hero h1 i { display: block; }
 .hero label { color: var(--muted); font-size: var(--text-small); }
-.hero .controls { margin-top: var(--space-3); }
+.hero .controls { margin-top: var(--space-2); }
+.hero .lead { max-width: 34ch; }
 .quality-control { display: inline-flex; gap: var(--space-1); align-items: center; flex-wrap: wrap; }
+.atlas-place { display: flex; flex-wrap: wrap; gap: .25rem var(--space-2); font-size: var(--text-small); letter-spacing: .07em; font-variant-caps: all-small-caps; }
+#atlas-location { color: var(--accent); font-weight: 650; }
+#atlas-coordinates, #count { font-variant-numeric: tabular-nums; }
+.sky-figure { margin: 0; min-width: 0; }
+.sky-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem var(--space-1); padding-top: var(--space-1); color: var(--muted); font-size: var(--text-small); }
+#atlas-name { color: var(--ink); font-weight: 650; }
 .sky {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.13;
+  aspect-ratio: 1.3;
   border-radius: var(--radius-scene);
-  background: radial-gradient(ellipse at 53% 78%, #704d67, #3a304b 50%, #201f33 84%);
+  background: radial-gradient(ellipse at 52% 82%, #4c3049, #292438 57%, #181929 100%);
   box-shadow: var(--shadow-scene);
 }
 
-.sky canvas { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
-.orbit { position: absolute; inset: 16%; border: 1px solid #ffe0b536; border-radius: 50%; transform: rotateX(55deg) rotateZ(15deg); pointer-events: none; }
-.orbit.two { inset: 6.5%; transform: rotateX(56deg) rotateZ(-32deg); }
-.moon { position: absolute; width: 25%; aspect-ratio: 1; left: 37.5%; top: 36%; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ffebc6, #e9b7a8 49%, #9b738a 78%); box-shadow: 0 0 3rem #f8c5ad4c; animation: float 8s ease-in-out infinite alternate; }
+.sky :is(canvas, svg) { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+.constellation-line {
+  stroke: #f5c5b6;
+  stroke-linecap: round;
+  stroke-width: .32;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 420ms var(--ease), opacity var(--duration);
+}
+.constellation-line.revealed { stroke-dashoffset: 0; opacity: .82; }
+.complete .constellation-line { stroke: #ffe0ae; opacity: 1; filter: drop-shadow(0 0 3px #ffc68890); }
+.revealing .constellation-line { animation: trace-edge 850ms var(--ease) calc(var(--line-order) * 52ms) both; }
+@keyframes trace-edge { from { stroke-dashoffset: 1; opacity: 0; } }
 
 .sky .star {
   position: absolute;
@@ -34,25 +51,40 @@
   padding: 0;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid #e7b6c3;
-  background: #30243a;
+  border: 1px solid transparent;
+  background: transparent;
   color: #f8d8c5;
   font-size: 1.125rem;
 }
 
 .sky .star:hover { background: #574359; }
 .sky .star:focus-visible { outline-color: #ffe2a5; }
-.sky .star[aria-pressed="true"] { background: #f6d1ad; color: #40202d; box-shadow: 0 0 1.25rem #ffe5b065; }
-.sky .caption { position: absolute; bottom: var(--space-1); left: 0; width: 100%; text-align: center; font-size: .6875rem; letter-spacing: .08em; color: #f4d9c9; }
-.paused .moon, .offscreen .moon { animation-play-state: paused; }
-@keyframes float { to { transform: translateY(-5px); } }
+.sky .star[aria-pressed="true"] { color: #ffe0ae; text-shadow: 0 0 .65rem #ffc688; }
+.sky .star:not([aria-pressed="true"]) { color: #f4d9cb; }
+.paused .constellation-line { transition: none; animation: none; }
+.offscreen .constellation-line { transition: none; }
 
-.atlas-journal { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: var(--space-2) var(--space-5); }
-.atlas-journal h2, .atlas-journal p:last-child { margin-bottom: 0; }
-.atlas-journal progress { margin-bottom: var(--space-1); }
+.atlas-journal { max-width: 48rem; margin-inline: auto; }
+.journal-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--space-2); margin-bottom: var(--space-2); }
+.journal-heading h2 { margin: 0; }
+#count { color: var(--accent); font: 470 var(--text-card)/1.2 var(--font-display); white-space: nowrap; }
+.atlas-journal progress { height: .375rem; margin-bottom: var(--space-2); }
+#message { min-height: 2lh; margin-bottom: var(--space-1); }
+.star-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem var(--space-1); margin-bottom: var(--space-2); }
+.star-entry { display: flex; align-items: center; gap: var(--space-1); text-align: start; }
+.entry-mark { color: var(--accent); }
+.atlas-completion { display: flex; gap: var(--space-2); margin-block: var(--space-2); padding-block: var(--space-2); border-block: 1px solid var(--rule); }
+.atlas-completion > span { color: var(--accent); }
+.atlas-completion h3 { margin-bottom: .25rem; }
+.atlas-completion p, .atlas-note { margin-bottom: 0; }
+.revealing .atlas-completion { animation: completion-in 300ms var(--ease) 1000ms both; }
+@keyframes completion-in { from { opacity: 0; } }
+.atlas-note { font-size: var(--text-small); }
 .atlas-page .chapter-art[src="enseada.svg"] { object-fit: cover; }
 
 @media (max-width: 46rem) {
-  .hero, .atlas-journal { grid-template-columns: minmax(0, 1fr); }
-  .sky { width: min(100%, 34rem); justify-self: center; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .sky-figure { width: min(100%, 36rem); justify-self: center; }
+  .sky { aspect-ratio: 1.14; }
 }
+@media (max-width: 34rem) { .star-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

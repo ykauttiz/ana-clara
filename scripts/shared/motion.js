@@ -7,8 +7,24 @@
   const art = document.querySelector(".scene .art");
   let manual = ObservatoryCore.read(key, 0) === 1;
   let effect;
+  const running = new Set();
   const reduced = () => manual || media.matches;
-  window.ObservatoryMotion = Object.freeze({ reduced });
+  window.ObservatoryMotion = Object.freeze({ reduced, animate });
+
+  function animate(element, frames, options) {
+    if (reduced() || document.hidden || !element?.animate) return;
+    const animation = element.animate(frames, options);
+    running.add(animation);
+    const release = () => running.delete(animation);
+    animation.addEventListener("finish", release, { once: true });
+    animation.addEventListener("cancel", release, { once: true });
+    return animation;
+  }
+
+  function stopAnimations() {
+    for (const animation of running) animation.cancel();
+    running.clear();
+  }
 
   function clearEffect() {
     effect?.remove();
@@ -29,6 +45,7 @@
       button.title = media.matches ? "Preferência de movimento do sistema" : "";
     }
     if (reduced()) {
+      stopAnimations();
       clearEffect();
       resetArt();
     }
@@ -50,7 +67,7 @@
 
   document.addEventListener("observatory:achievement", () => {
     if (reduced() || document.hidden) return;
-    const target = document.querySelector(".game-sheet:not([hidden]), #jogo:not([hidden]), #sky");
+    const target = document.querySelector(".game-sheet:not([hidden]), #jogo:not([hidden])");
     if (!target) return;
     clearEffect();
     const box = target.getBoundingClientRect();
@@ -86,6 +103,7 @@
 
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) return;
+    stopAnimations();
     clearEffect();
     resetArt();
   });

@@ -1,6 +1,7 @@
 "use strict";
 const main = document.querySelector("main"), visits = [], artImages = ["enseada.svg"];
 const names = [...games.map(game => game[0]), "Travessia das lanternas"];
+const categories = ["História", "Memória", "Lógica", "Exploração", "Lógica", "Atenção", "Lógica", "História", "Exploração", "Exploração", "Lógica", "Atenção", "História", "Lógica", "História", "Exploração"];
 const stamps = {
   historia: ["História", "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.", "assets/book-cover.svg", "Capa de livro rosa"],
   album: ["Álbum", "Uma gravura do cais no fim da tarde.", "enseada.svg", "Gravura da enseada"],
@@ -64,7 +65,7 @@ function showStamp(id) {
 
 function showGame(id) {
   const game = el("article", "", main, "game-route");
-  link("← Todos os jogos", "menu", game, "back");
+  link("← Jogos", "menu", game, "back");
   el("p", "Arcade da enseada · Jogo " + String(id + 1).padStart(2, "0"), game, "eyebrow");
   const heading = el("h1", names[id], game);
   heading.id = "game-title";
@@ -102,10 +103,14 @@ function showLibrary() {
   meter.setAttribute("aria-label", "Jogos concluídos");
 
   const tools = el("div", "", panel, "arc-tools");
-  const label = el("label", "Encontrar jogo", tools);
+  const fields = el("div", "", tools, "arc-fields");
+  const label = el("label", "Encontrar jogo", fields);
   const filter = el("input", "", label);
   filter.type = "search";
   filter.placeholder = "Digite um nome";
+  const categoryLabel = el("label", "Categoria", fields);
+  const category = el("select", "", categoryLabel);
+  for (const name of ["Todas", ...new Set(categories)]) el("option", name, category).value = name;
   const row = el("div", "", tools, "row");
   let onlyUnfinished = false;
   const toggle = button("Só não concluídos", row, () => {
@@ -135,7 +140,7 @@ function showLibrary() {
     el("span", String(id + 1).padStart(2, "0"), tile, "game-number").setAttribute("aria-hidden", "true");
     const words = el("div", "", tile, "game-words");
     el("strong", name, words);
-    el("small", done ? "Concluído" : "Jogar", words);
+    el("small", categories[id] + (done ? " · Concluído" : ""), words);
     el("span", done ? "✓" : "→", tile, "game-arrow").setAttribute("aria-hidden", "true");
     return tile;
   });
@@ -144,13 +149,16 @@ function showLibrary() {
     const query = ObservatoryCore.normalize(filter.value.trim());
     let visible = 0;
     tiles.forEach((tile, id) => {
-      tile.hidden = (onlyUnfinished && completed.has(id)) || !ObservatoryCore.normalize(names[id]).includes(query);
+      tile.hidden = (onlyUnfinished && completed.has(id)) ||
+        (category.value !== "Todas" && categories[id] !== category.value) ||
+        !ObservatoryCore.normalize(names[id]).includes(query);
       if (!tile.hidden) visible++;
     });
     empty.hidden = visible !== 0;
   }
 
   filter.addEventListener("input", applyFilter);
+  category.addEventListener("change", applyFilter);
   const treasure = el("section", "", main, "section-rule");
   el("p", "Coleção de selos", treasure, "eyebrow");
   el("h2", "Paradas da caça ao tesouro", treasure);

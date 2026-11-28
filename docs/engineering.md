@@ -42,7 +42,8 @@ O movimento é utilizado para orientar a exploração, indicar mudanças e const
 | --- | --- |
 | CSS keyframes | Faíscas breves em conquistas, ondas no modo em movimento e flutuação leve da lua |
 | CSS transforms | Perspectiva discreta da capa com ponteiro preciso |
-| Canvas 2D | Partículas procedurais e conexões da constelação |
+| Canvas 2D | Partículas procedurais de fundo do Atlas |
+| SVG | Conexões da constelação e revelação final |
 | Web Animations API | Pulso visual na primeira descoberta de cada estrela |
 | IntersectionObserver | Pausa do Atlas fora da tela |
 | ResizeObserver | Redimensionamento da superfície Canvas |
