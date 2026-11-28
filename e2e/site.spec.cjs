@@ -117,10 +117,15 @@ test("decorative effects do not block game navigation",async ({page})=>{
 test("Anápolis symbolic constellation reveals six links and persists",async({page})=>{
  await page.goto("/atlas.html");
  await expect(page.locator("#atlas-location")).toHaveText("Anápolis, Goiás");
+ await expect(page.locator("#atlas-coordinates")).toHaveText("16.328° S · 48.953° W");
+ await expect(page.locator("#atlas-eyebrow")).toHaveText("EXPEDIÇÃO II · A NOITE EM ANÁPOLIS");
+ await expect(page.locator("h1")).toHaveText("Atlas celeste.");
  await expect(page.locator("#completion")).toBeHidden();
  for(const entry of await page.locator(".star-entry").all())await entry.click();
  await expect(page.locator(".constellation-line.revealed")).toHaveCount(6);
  await expect(page.locator("#completion")).toBeVisible();
+ await expect(page.locator("#completion-text")).toHaveText("As estrelas agora desenham a memória da noite em que tudo começou.");
+ await expect(page.locator("#completion-location")).toHaveText("Anápolis, Goiás · Onde tudo começou");
  await page.reload();
  await expect(page.locator(".constellation-line.revealed")).toHaveCount(6);
  await page.locator("#reset").click();

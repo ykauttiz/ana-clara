@@ -14,6 +14,13 @@
   let visible = true, raf = 0, last = 0, w = 0, h = 0, particles = [];
   const globalReduced = () => media.matches || !!window.ObservatoryMotion?.reduced();
   const reduced = () => manual || globalReduced();
+  let completionAnimation;
+  $("atlas-eyebrow").textContent = config.eyebrow;
+  $("atlas-heading").textContent = config.heading;
+  $("atlas-coordinates").textContent = config.coordinates;
+  $("sky-location").textContent = config.location;
+  $("sky-tagline").textContent = config.tagline;
+  $("completion-location").textContent = config.location + " · " + config.tagline;
   $("atlas-name").textContent = config.title;
   $("atlas-location").textContent = config.location;
   $("atlas-description").textContent = config.description;
@@ -52,6 +59,7 @@
     $("count").textContent=selected.size+" / "+config.stars.length;
     $("message").textContent=message || (done?config.completionTitle:selected.size+" de "+config.stars.length+" estrelas descobertas.");
     $("completion").hidden=!done;
+    if(!done && completionAnimation){completionAnimation.cancel();completionAnimation=null;}
     sky.classList.toggle("complete",done);
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(selected.has(i))));
     entries.forEach((b,i)=>{
@@ -67,8 +75,12 @@
     const fresh=!selected.has(i);
     selected.add(i);save();
     const star=config.stars[i];
-    render(star.label+" — "+star.note);
-    if(fresh && selected.size===config.stars.length)document.dispatchEvent(new Event("observatory:achievement"));
+    const done = selected.size===config.stars.length;
+    render(star.label+" — "+star.note+(done?" · "+config.completionTitle+".":""));
+    if(fresh && done){
+      document.dispatchEvent(new Event("observatory:achievement"));
+      if(!reduced())completionAnimation=window.ObservatoryMotion?.animate($("completion"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:550,easing:"ease-out"});
+    }
     if(fresh&&!reduced())window.ObservatoryMotion?.animate(buttons[i],[{opacity:.6},{opacity:1}],{duration:260,easing:"ease-out"});
   }
   function draw(t){
@@ -95,6 +107,7 @@
     raf=requestAnimationFrame(tick);
   }
   function sync(){
+    if(reduced() && completionAnimation){completionAnimation.cancel();completionAnimation=null;}
     document.documentElement.classList.toggle("paused",reduced());
     sky.classList.toggle("offscreen",!visible||document.hidden);
     $("pause").disabled=globalReduced();

@@ -11,11 +11,11 @@
 <main id="content" tabindex="-1">
 <section class="hero">
   <div class="atlas-intro">
-    <p class="eyebrow">Atlas celeste · 01</p>
-    <h1>A primeira <i>noite.</i></h1>
-    <p class="place-label" id="atlas-location">Anápolis, Goiás</p>
-    <p class="lead" id="atlas-description">Um céu imaginado para lembrar o começo de uma história, em Anápolis.</p>
-    <p>Toque nas seis estrelas, em qualquer ordem, e descubra o desenho.</p>
+    <p class="eyebrow" id="atlas-eyebrow">EXPEDIÇÃO II · A NOITE EM ANÁPOLIS</p>
+    <h1 id="atlas-heading">Atlas celeste.</h1>
+    <div class="place-details"><p class="place-label" id="atlas-location">Anápolis, Goiás</p><p class="coordinates" id="atlas-coordinates">16.328° S · 48.953° W</p></div>
+    <p class="lead" id="atlas-description">Um mapa inspirado na noite em que nossos caminhos se cruzaram, em Anápolis. Toque nas estrelas para revelar a constelação que guarda o início de tudo.</p>
+    <p>Seis estrelas. Descubra-as na ordem que preferir.</p>
     <div class="controls atlas-controls"><button id="pause" type="button" aria-pressed="false">Pausar movimento</button><label for="quality">Qualidade</label><select id="quality"><option value="auto">Automática</option><option value="low">Leve</option><option value="high">Alta</option></select></div>
     <p class="atlas-note">Constelação simbólica · não é um mapa astronômico de uma data real.</p>
   </div>
@@ -24,8 +24,8 @@
       <canvas id="canvas" aria-hidden="true"></canvas>
       <svg id="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div id="stars"></div>
-      <div class="sky-label" aria-hidden="true">ANÁPOLIS <span>·</span> GOIÁS</div>
-      <div class="sky-caption" aria-hidden="true">Onde tudo começou</div>
+      <div class="sky-label" id="sky-location" aria-hidden="true">Anápolis, Goiás</div>
+      <div class="sky-caption" id="sky-tagline" aria-hidden="true">Onde tudo começou</div>
     </div>
     <figcaption id="atlas-name">Constelação da primeira noite</figcaption>
   </figure>
@@ -35,7 +35,7 @@
   <progress id="meter" max="6" value="0" aria-label="Estrelas descobertas"></progress>
   <p id="message" role="status">Nenhuma estrela descoberta.</p>
   <div id="star-list" class="star-list" aria-label="Estrelas da constelação"></div>
-  <div id="completion" class="atlas-completion" hidden><span aria-hidden="true">✧</span><h3 id="completion-title">Constelação revelada</h3><p id="completion-text">Seis estrelas, uma lembrança.</p></div>
+  <div id="completion" class="atlas-completion" hidden><span aria-hidden="true">✧</span><h3 id="completion-title">Constelação revelada</h3><p id="completion-text">As estrelas agora desenham a memória da noite em que tudo começou.</p><p class="completion-location" id="completion-location">Anápolis, Goiás · Onde tudo começou</p></div>
   <div class="controls"><button id="reset" type="button">Recomeçar constelação</button><button id="clear" type="button">Apagar progresso local</button></div>
 </section>
 <section><div class="eyebrow">Continue explorando</div><h2>Continue a história.</h2><div class="chapters">

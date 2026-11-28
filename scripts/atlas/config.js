@@ -4,10 +4,14 @@
   const config = {
     id: "anapolis-first-night",
     title: "Constelação da primeira noite",
+    eyebrow: "EXPEDIÇÃO II · A NOITE EM ANÁPOLIS",
+    heading: "Atlas celeste.",
     location: "Anápolis, Goiás",
-    description: "Um céu imaginado para lembrar o começo de uma história, em Anápolis.",
+    coordinates: "16.328° S · 48.953° W",
+    tagline: "Onde tudo começou",
+    description: "Um mapa inspirado na noite em que nossos caminhos se cruzaram, em Anápolis. Toque nas estrelas para revelar a constelação que guarda o início de tudo.",
     completionTitle: "Constelação revelada",
-    completionText: "Seis estrelas, uma lembrança. Onde tudo começou.",
+    completionText: "As estrelas agora desenham a memória da noite em que tudo começou.",
     stars: [
       {x:50,y:32,label:"Encontro",note:"O ponto onde dois caminhos se encontram."},
       {x:28,y:19,label:"Começo",note:"Toda história começa com uma pequena página."},

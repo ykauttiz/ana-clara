@@ -1,7 +1,7 @@
 /* Atlas — a quiet, interactive night-sky print. */
 .hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,6vw,80px);padding:16px 0 44px}
-.atlas-intro h1{max-width:9ch}
-.place-label{color:var(--accent);font-weight:600;font-size:15px}
+.atlas-intro h1{max-width:10ch;font-size:clamp(46px,6vw,84px);line-height:1.02}
+.place-details{margin:22px 0 20px}.place-label{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 3px}.coordinates{font-size:12px;letter-spacing:.06em;margin:0;color:var(--muted);font-variant-numeric:tabular-nums}
 .atlas-controls{margin-top:24px}
 .atlas-controls label,.atlas-note{font-size:13px;color:var(--muted)}
 .atlas-note{max-width:44ch}
@@ -19,7 +19,7 @@
 .sky .star:active{transform:translate(-50%,-50%)}
 .sky .star:focus-visible{outline:3px solid #fff8f5;outline-offset:3px}
 .sky-label,.sky-caption{position:absolute;left:0;width:100%;text-align:center;color:#f3d1d6;font-size:11px;letter-spacing:.16em;pointer-events:none}
-.sky-label{top:5%}.sky-caption{bottom:5%;letter-spacing:.08em}
+.sky-label{top:5%;text-transform:uppercase}.sky-caption{bottom:5%;letter-spacing:.08em}
 .atlas-journal{margin:0 0 64px;padding:28px 0 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .journal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .journal-heading h2{margin-bottom:12px}
@@ -30,7 +30,7 @@
 .atlas-completion{background:var(--tint);border-radius:18px;padding:24px;text-align:center;margin:20px 0}
 .atlas-completion>span{font-size:26px;color:var(--accent)}
 .atlas-completion h3{font-size:30px;margin:6px 0}
-.atlas-completion p{margin:4px 0}
+.atlas-completion p{margin:4px 0}.atlas-completion .completion-location{margin-top:16px;font-size:12px;color:var(--accent);letter-spacing:.035em}.atlas-intro .lead{line-height:1.7}
 .atlas-page .chapter-art{height:clamp(125px,15vw,185px)}
 .atlas-page .chapter a{margin-top:auto;padding-top:12px;min-height:44px}
 html.paused .constellation-line{transition:none}

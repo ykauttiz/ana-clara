@@ -39,3 +39,5 @@ O CI usa matriz Chromium/Firefox/WebKit, com capturas e relatórios axe. A prefe
 ## Constelação simbólica de Anápolis
 
 `config.js` contém metadados, seis pontos e conexões. O controlador cria botões acessíveis e linhas SVG independentes do canvas decorativo. A chave `atlas-celeste-v2:anapolis-first-night` evita misturar descobertas da edição anterior; as preferências gráficas antigas são reaproveitadas. A constelação é artística, não um mapa astronômico.
+
+A configuração é a fonte dos textos exibidos, inclusive localização e coordenadas de referência da cidade. A conclusão é anunciada pelo status acessível e recebe uma transição breve apenas quando a última estrela é descoberta; o efeito é cancelado ao reduzir o movimento ou reiniciar.

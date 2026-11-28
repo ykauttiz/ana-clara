@@ -172,7 +172,7 @@ A edição utiliza moldura de livro, selo ilustrado, barra de leitura, entrada e
 
 ## Edição editorial · A primeira noite
 
-O Atlas apresenta uma constelação simbólica de Anápolis, Goiás: seis estrelas formam um coração que se revela por etapas. Não é uma reconstrução astronômica. A configuração fica em `scripts/atlas/config.js`; o progresso tem chave própria, independente do mapa anterior, e as preferências gráficas são reaproveitadas. A capa, os jogos e o Atlas utilizam uma paleta editorial mais neutra, superfícies com menos contornos e filtros de categoria no Arcade.
+O Atlas apresenta uma constelação simbólica de Anápolis, Goiás: seis estrelas formam um coração que se revela por etapas. Não é uma reconstrução astronômica. A configuração central fica em `scripts/atlas/config.js` e inclui título, subtítulo, localização, coordenadas de referência da cidade (16.328° S · 48.953° W), descrição, estrelas, conexões e mensagem final. As linhas são reveladas progressivamente e a conclusão tem uma transição opcional; o progresso tem chave própria, independente do mapa anterior, e as preferências gráficas são reaproveitadas. A capa, os jogos e o Atlas utilizam uma paleta editorial mais neutra, superfícies com menos contornos e filtros de categoria no Arcade.
 
 [Abrir site](https://ykauttiz.github.io/ana-clara/) · [Constelação](https://ykauttiz.github.io/ana-clara/atlas.html)
 
