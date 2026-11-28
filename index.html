@@ -9,13 +9,13 @@
     content="no-referrer"
   /><title>Entre páginas · Observatório</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="editorial.css">
-<link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/home.css">
 </head>
 <body class="home-page">
   <a class="skip-link" href="#content">Ir ao conteúdo</a>
-  <header class="site-header"><a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✧</span><span>Entre páginas<span class="brand-edition">Rosa &amp; Papel</span></span></a><nav class="site-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="arcade.html">Arcade</a><a href="atlas.html">Atlas celeste</a></nav><button class="site-theme" id="theme" type="button" aria-pressed="false">Tema noturno</button></header>
+  <header class="site-header"><a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✧</span><span>Entre páginas<span class="brand-edition">Rosa &amp; Papel</span></span></a>
+<nav class="site-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="arcade.html">Arcade</a><a href="atlas.html">Atlas celeste</a></nav><button class="site-theme" id="theme" type="button" aria-pressed="false">Tema noturno</button></header>
   <main id="content" tabindex="-1">
     <section class="cover" id="cover">
       <div>
@@ -37,7 +37,7 @@
         <div class="home-tools"><a href="#jogo" id="jump">Luzes da enseada</a><button id="motion" type="button" aria-pressed="false">Reduzir efeitos</button></div>
 <p id="notice" role="status" aria-live="polite"></p>
       </div>
-      <div class="scene"><div class="sky-dust" id="dust" aria-hidden="true"></div><img class="art book-cover" src="assets/book-cover.svg" width="420" height="525" alt="Livro rosa com flores, fita e envelope" fetchpriority="high"><div class="scene-caption"><span>Fig. 01 — O livro</span><span>Rosa &amp; papel</span></div></div>
+      <div class="scene"><img class="art book-cover" src="assets/book-cover.svg" width="420" height="525" alt="Livro rosa com flores, fita e envelope" fetchpriority="high"><div class="scene-caption"><span>Fig. 01 — O livro</span><span>Rosa &amp; papel</span></div></div>
     </section>
     <section class="library" id="library" aria-label="Explore o observatório"><p class="eyebrow">Escolha seu caminho</p><h2>Escolha a próxima página.</h2><div class="chapters"><a class="chapter observe" href="arcade.html"><img class="chapter-art" src="assets/arcade-paper.svg" alt="" width="480" height="260" loading="lazy"><small>01 / Arcade</small><span class="symbol" aria-hidden="true">✧</span><strong>Dezesseis aventuras</strong><p>Jogos de memória, quebra-cabeças, constelações e muito mais.</p></a><a class="chapter observe" href="arcade.html#historia"><img class="chapter-art" src="assets/book-cover.svg" alt="" width="480" height="260" loading="lazy"><small>02 / História</small><span class="symbol" aria-hidden="true">☾</span><strong>O mapa da enseada</strong><p>Conheça os pequenos capítulos que dão vida ao observatório.</p></a><a class="chapter observe" href="arcade.html#jardim"><img class="chapter-art" src="assets/garden-paper.svg" alt="" width="480" height="260" loading="lazy"><small>03 / Jardim</small><span class="symbol" aria-hidden="true">✿</span><strong>Flores ao anoitecer</strong><p>Visite o jardim e descubra uma parada da caça ao tesouro.</p></a><a class="chapter observe" href="atlas.html"><img class="chapter-art" src="assets/atlas-paper.svg" alt="" width="480" height="260" loading="lazy"><small>04 / Atlas</small><span class="symbol" aria-hidden="true">✦</span><strong>O céu em movimento</strong><p>Descubra seis estrelas, desenhe uma constelação e explore a cena animada.</p></a></div></section>
     <section class="game" id="jogo" hidden>
@@ -63,9 +63,8 @@
     </section>
   </main>
   <footer class="site-footer"><span>Entre páginas · Rosa &amp; Papel</span><span>Uma pequena descoberta de cada vez.</span><a href="index.html">Voltar ao início ↑</a></footer>
-  <script src="core.js"></script>
-<script src="appearance.js"></script>
-<script src="home.js"></script>
-
+    <script src="scripts/shared/core.js"></script>
+  <script src="scripts/shared/appearance.js"></script>
+  <script src="scripts/home/index.js"></script>
 </body>
 </html>

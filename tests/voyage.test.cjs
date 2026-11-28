@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-const source = readFileSync(join(__dirname, "../voyage.js"), "utf8");
+const source = readFileSync(join(__dirname, "../scripts/arcade/voyage.js"), "utf8");
 
 function voyage(reduced = false) {
   let controls, completions = 0;

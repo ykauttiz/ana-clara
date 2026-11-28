@@ -26,7 +26,7 @@ if(/^g(?:[0-9]|1[0-5])$/.test(id)){
   button("Começar",area,()=>{
     if(i===15)startVoyage(area,()=>markComplete(i));
     else {playGame(i,area,{visits},()=>markComplete(i));area.focus({preventScroll:true})}
-  }).className="start-game";
+  }).className="primary";
   return;
 }
 const cover=el("section","",main,"arcade-cover");const intro=el("div","",cover);el("p","Uma coleção de pequenas aventuras",intro,"eyebrow");el("h1","Arcade da enseada",intro);el("p","Escolha uma pequena aventura. Explore no seu ritmo, sem prazo.",intro,"lead");const illustration=el("img","",cover);illustration.src="assets/arcade-paper.svg";illustration.alt="Cartas e peças de jogos em tons de rosa";illustration.width=480;illustration.height=260;

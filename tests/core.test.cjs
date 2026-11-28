@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const core = require("../core.js");
+const core = require("../scripts/shared/core.js");
 test("storage handles invalid JSON and denied access", () => {
   assert.equal(core.read("x", 4, {getItem: () => "broken"}), 4);
   assert.equal(core.write("x", 1, {setItem: () => {throw Error("denied")}}), false);

@@ -1,3 +1,4 @@
+"use strict";
 const $ = (id) => document.getElementById(id);
     let hits = 0,
       target = 0, readGeneration = 0;
@@ -102,7 +103,6 @@ const $ = (id) => document.getElementById(id);
  const reduced=()=>manual||media.matches;
  function sync(){toggle.disabled=media.matches;toggle.title=media.matches?"Movimento reduzido pelo sistema":"";root.classList.toggle("still",reduced());toggle.setAttribute("aria-pressed",String(reduced()));toggle.textContent=reduced()?"Efeitos reduzidos":"Reduzir efeitos";if(reduced()){art.style.removeProperty("--rx");art.style.removeProperty("--ry")}}
  toggle.onclick=()=>{if(media.matches){toggle.title="O sistema está configurado para reduzir movimento.";return}manual=!manual;ObservatoryCore.write("observatorio-reduced",manual?1:0);sync()};if(media.addEventListener)media.addEventListener("change",sync);sync();
- const dust=document.getElementById("dust");for(let i=0;i<24;i++){const p=document.createElement("span");p.className="dust";p.style.cssText="--x:"+(i*37%99)+"%;--y:"+(i*19%78)+"%;--t:"+(3+i%6)+"s;--d:-"+(i%7)+"s";dust.append(p)}
  if("IntersectionObserver" in window){root.classList.add("motion-ready");const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".observe").forEach(e=>observer.observe(e))}
  if(matchMedia("(hover:hover) and (pointer:fine)").matches){scene.addEventListener("pointermove",e=>{if(reduced())return;const r=scene.getBoundingClientRect();art.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*5)+"deg");art.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*7)+"deg")});scene.addEventListener("pointerleave",()=>{art.style.removeProperty("--rx");art.style.removeProperty("--ry")})}
  if("IntersectionObserver" in window){new IntersectionObserver(([entry])=>scene.classList.toggle("scene-paused",!entry.isIntersecting)).observe(scene)}

@@ -5,7 +5,7 @@
   "description": "Static interactive observatory; Node only for development checks",
   "scripts": {
     "test": "node --test",
-    "check": "node --check core.js && node --check home.js && node --check arcade-ui.js && node --check games.js && node --check voyage.js && node --check atlas.js && node --check appearance.js"
+    "check": "node --check scripts/shared/core.js && node --check scripts/shared/appearance.js && node --check scripts/home/index.js && node --check scripts/arcade/index.js && node --check scripts/arcade/games.js && node --check scripts/arcade/voyage.js && node --check scripts/atlas/index.js"
   },
   "engines": {
     "node": ">=20"

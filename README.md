@@ -150,7 +150,7 @@ Consulte [o guia de publicação](docs/guide.md#publicação). Não publique edi
 
 A capa, as cartas do arcade, o mapa celeste e o jardim foram redesenhados em SVG e estão disponíveis em `assets/`. As quatro ilustrações são servidas localmente, sem dependências externas. A capa utiliza carregamento prioritário e os cartões usam carregamento sob demanda. A experiência pública mantém o conteúdo pessoal separado.
 
-A interface pública utiliza uma camada editorial compartilhada (`editorial.css`) em creme, rosa antigo e vinho. Os ambientes preservam as mecânicas originais, com tipografia serifada, superfícies discretas, navegação responsiva e efeitos contidos. O tema claro e noturno é compartilhado por todas as páginas e preservado ao navegar.
+A interface pública utiliza uma camada editorial compartilhada (`styles/base.css`) em creme, rosa antigo e vinho. Os ambientes preservam as mecânicas originais, com tipografia serifada, superfícies discretas, navegação responsiva e efeitos contidos. O tema claro e noturno é compartilhado por todas as páginas e preservado ao navegar.
 
 | Elemento | Token |
 | --- | --- |
@@ -167,6 +167,11 @@ Referências: [Obys Design Books](https://tympanus.net/codrops/2026/01/12/obys-d
 Todas as rotas públicas utilizam o mesmo cabeçalho, navegação, rodapé, tipografia, superfícies, botões, indicadores de foco e espaçamentos. O tema é armazenado na chave `entre-paginas-appearance-v1`; os jogos mantêm o progresso em chave separada. A cena do Atlas conserva o fundo celeste como parte da ilustração, não como um tema de interface diferente. O leitor hospeda a edição local em um iframe isolado, sem modificar o estilo interno do arquivo importado.
 
 ## Engenharia
+
+### Organização do código
+
+A aplicação carrega uma folha comum (`styles/base.css`) e uma folha específica por página. Os scripts ficam em diretórios por responsabilidade. O código continua usando scripts clássicos com ordem explícita para preservar a execução direta por arquivo local; não é uma migração para ES modules. Quatro testes estruturais verificam os links locais, as folhas de estilo, a ordem do núcleo e a ausência de scripts/estilos antigos na raiz.
+
 
 ```mermaid
 flowchart LR
@@ -199,22 +204,23 @@ O Atlas adapta sua quantidade de partículas e resolução de renderização. A 
 
 ```text
 ana-clara/
-├── index.html / home.css / home.js      # Capa e leitor
-├── arcade.html / arcade.css             # Biblioteca e estilos
-├── arcade-ui.css / arcade-ui.js         # Interface do arcade
-├── games.js / voyage.js                 # Mecânicas e travessia
-├── atlas.html / atlas.css / atlas.js    # Constelação
-├── editorial.css                      # Composição das ilustrações
-├── design-system.css                  # Tokens e componentes compartilhados
-├── appearance.js                      # Tema persistente entre páginas
-├── core.js                             # Estado, busca, regras e perfis
-├── enseada.svg                         # Ilustração
-├── tests/                              # Núcleo e jogos (23 casos)
-├── package.json                        # Comandos de desenvolvimento
-├── .github/workflows/quality.yml        # CI
-├── assets/                             # 4 ilustrações SVG da edição Rosa & Papel
-├── docs/                               # Guias e artes
-├── .gitignore
+├── index.html, arcade.html, atlas.html
+├── assets/                 # Ilustrações SVG
+├── enseada.svg              # Gravura usada pelo quebra-cabeça
+├── styles/
+│   ├── base.css            # Tokens, cabeçalho, rodapé, controles
+│   ├── home.css            # Capa, leitor e luzes
+│   ├── arcade.css          # Biblioteca e tabuleiros
+│   └── atlas.css           # Cena celeste
+├── scripts/
+│   ├── shared/             # Núcleo e aparência
+│   ├── home/index.js       # Capa e leitor
+│   ├── arcade/             # Interface, jogos e travessia
+│   └── atlas/index.js      # Constelação
+├── tests/                  # Lógica, jogos e estrutura
+├── docs/                   # Guias e ilustrações
+├── .github/workflows/      # CI
+├── package.json
 └── README.md
 ```
 
@@ -247,6 +253,8 @@ Os testes unitários cobrem oito cenários: armazenamento indisponível e JSON i
 A refatoração não implica cobertura de testes E2E de todos os jogos. O leitor continua destinado exclusivamente a edições confiáveis.
 
 ## Documentação
+
+[Mapa da arquitetura e guia de manutenção](docs/architecture.md)
 
 | Guia | Conteúdo |
 | --- | --- |

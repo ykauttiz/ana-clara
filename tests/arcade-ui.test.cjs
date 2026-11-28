@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const vm = require("node:vm");
-const ObservatoryCore = require("../core.js");
+const ObservatoryCore = require("../scripts/shared/core.js");
 
-const source = readFileSync(join(__dirname, "../arcade-ui.js"), "utf8");
+const source = readFileSync(join(__dirname, "../scripts/arcade/index.js"), "utf8");
 
 test("O atalho para o conteúdo mantém a rota do jogo", () => {
   let focused, scrolled, skip;
