@@ -1,5 +1,10 @@
 "use strict";
-function startVoyage(host, onWin) {
+function startVoyage(
+  host,
+  onWin,
+  manual = matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.classList.contains("low"),
+) {
   let lane = 1,
     stars = 0,
     target = 0,
@@ -7,9 +12,6 @@ function startVoyage(host, onWin) {
     frame = 0,
     previous = 0,
     ended = false;
-  let manual =
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.classList.contains("low");
   const track = [0, 2, 1, 2, 0, 1];
   let turn = 0;
   host.innerHTML =
@@ -98,7 +100,7 @@ function startVoyage(host, onWin) {
   host.querySelector(".reset-voyage").onclick = () => {
     cancelAnimationFrame(frame);
     host.classList.remove("arrived");
-    startVoyage(host, onWin);
+    startVoyage(host, onWin, manual);
   };
   modeChanged();
   describe();
