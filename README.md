@@ -154,11 +154,11 @@ A interface pública utiliza uma camada editorial compartilhada (`styles/base.cs
 
 | Elemento | Token |
 | --- | --- |
-| Papel | `#FFF8F5` |
-| Tinta | `#442D38` |
-| Rosa de destaque | `#A43E60` |
-| Rosa suave | `#F7E7E9` |
-| Noite | `#261D25` |
+| Papel | `#FAF5F0` |
+| Tinta | `#33252E` |
+| Rosa de destaque | `#863853` |
+| Rosa suave | `#F1E4E7` |
+| Noite | `#1D1721` |
 
 Referências: [Obys Design Books](https://tympanus.net/codrops/2026/01/12/obys-design-books-turning-a-reading-list-into-a-tactile-web-library/), [MERSI](https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/) e [movimento acessível](https://web.dev/learn/accessibility/motion). A direção visual é uma interpretação própria. Edições particulares permanecem fora do Git.
 

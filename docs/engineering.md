@@ -6,15 +6,19 @@ Referência de arquitetura, design, movimento, validação e limites da implemen
 
 ## Direção artística
 
-Rosa & Papel utiliza a estética de um livro ilustrado, com superfícies claras, tipografia serifada e detalhes de papelaria. A folha `styles/base.css` organiza as ilustrações e `styles/base.css` define tokens e componentes de todas as rotas públicas. `scripts/shared/appearance.js` mantém o tema claro/noturno entre páginas e abas. O Atlas preserva uma cena celeste escura para dar contraste às estrelas.
+Rosa & Papel segue a estética de um livro ilustrado. Capas e títulos têm mais espaço; o índice usa numeração editorial e as superfícies se distinguem pelo tom em vez de molduras. `styles/base.css` define os tokens e componentes compartilhados. `scripts/shared/appearance.js` mantém os temas entre páginas e abas. O Atlas preserva a cena celeste escura nos dois temas.
 
-| Cor | Token | Uso |
+| Token | Claro | Noturno |
 | --- | --- | --- |
-| Creme | `#FFF8F5` | Fundo |
-| Rosa suave | `#F7E7E9` | Superfícies |
-| Rosa antigo | `#AD5571` | Detalhes |
-| Vinho | `#A43E60` | Ações |
-| Tinta | `#442D38` | Texto |
+| `--paper` | `#FAF5F0` | `#1D1721` |
+| `--surface` | `#FFF9F5` | `#2A222F` |
+| `--tint` | `#F1E4E7` | `#382C3D` |
+| `--ink` | `#33252E` | `#FAECE7` |
+| `--muted` | `#65505C` | `#CDB9C6` |
+| `--accent` | `#863853` | `#F4AFBF` |
+| `--on-accent` | `#FFF9F5` | `#291A26` |
+
+Referências para o sistema: [Letterform Archive](https://letterformarchive.org/news/the-new-face-of-letterform-archive/) para organizar a descoberta; [Utopia](https://utopia.fyi/) para escalas fluidas; [Material 3](https://m3.material.io/blog/tone-based-surface-color-m3) para superfícies tonais; e [WCAG 2.2](https://www.w3.org/TR/WCAG22/) para contraste e foco.
 
 As ilustrações `assets/book-cover.svg`, `assets/arcade-paper.svg`, `assets/atlas-paper.svg` e `assets/garden-paper.svg` são arquivos vetoriais locais. A capa tem dimensões declaradas e os cartões carregam imagens sob demanda. A tipografia usa Georgia e fontes de sistema. Não há fontes externas necessárias.
 
