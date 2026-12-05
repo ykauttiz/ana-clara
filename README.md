@@ -2,13 +2,16 @@
 
 # Entre páginas — Rosa & Papel
 
-Uma pequena biblioteca interativa em português. Na capa, sete janelas acesas guiam um barco até o cais. No Arcade, cada jogo concluído deixa uma marca no livro. No Atlas, seis estrelas desenham a constelação da primeira noite em Anápolis.
+Uma pequena biblioteca interativa em português. Na capa, abra a carta com lacre e escolha entre 24 perguntas, desafios e ideias de encontros. Na enseada, sete janelas acesas guiam um barco até o cais. No Arcade, cada jogo concluído deixa uma marca no livro. No Atlas, seis estrelas desenham a constelação da primeira noite em Anápolis.
 
 **[Abrir o presente](https://ykauttiz.github.io/ana-clara/)** · [Catálogo dos 16 jogos](docs/guide.md) · [Atlas celeste](https://ykauttiz.github.io/ana-clara/atlas.html)
 
 <img src="docs/capa.png" alt="Capa da edição em uma tela de celular" width="240"> <img src="docs/atlas.png" alt="Seis estrelas conectadas no Atlas em uma tela de celular" width="240">
 
 ## Explorar
+
+- **Entre nós** — três montes de oito cartas, embaralhados sem repetição até o fim de cada rodada. As respostas ficam na conversa de vocês.
+- **Edição pessoal** — selecione um arquivo local na capa. Vire as páginas com as setas, amplie a letra ou pressione Escape para fechar.
 
 - **Arcade** — encontre um jogo por nome ou categoria. Visite História, Álbum e Jardim para reunir os selos da Trilha do leitor.
 - **Atlas celeste** — descubra as estrelas com toque, mouse ou teclado. O coração é uma ilustração simbólica inspirada em Anápolis. O progresso fica no navegador.

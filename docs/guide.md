@@ -38,7 +38,7 @@ Os 16 jogos são contabilizados no progresso do arcade. Os dois desafios adicion
 
 ## Leitor de edições
 
-Selecione **Abrir edição JSON** na capa. O arquivo permanece em memória até fechar o livro. Cada entrada de `pages` é um texto e conserva suas quebras de linha. Salve este exemplo como `livro.private.json`.
+Selecione **Abrir edição pessoal** na capa. Use Anterior e Próxima ou as setas do teclado. Letra maior amplia o texto. Fechar livro ou Escape descarta a leitura da aba. O arquivo original continua no dispositivo e pode ser lido por quem tiver acesso a ele. Cada entrada de `pages` é um texto e conserva suas quebras de linha. Salve este exemplo como `livro.private.json`.
 
 ```json
 {"format":"entre-paginas-v1","title":"Meu livro","pages":["Primeiro capítulo.","Segunda página."]}

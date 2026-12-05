@@ -3,8 +3,34 @@
 const $ = (id) => document.getElementById(id);
     let hits = 0,
       target = 0, readGeneration = 0;
+    let pages = [], current = 0;
+    function turn(index) {
+      if (index < 0 || index >= pages.length) return;
+      current = index;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = pages[index];
+      $("book").replaceChildren($("book").children[0], paragraph);
+      $("position").textContent = (index + 1) + " de " + pages.length;
+      $("prev").disabled = index === 0;
+      $("next").disabled = index === pages.length - 1;
+      if (!$("reader").hidden) $("book").scrollIntoView?.({block: "start"});
+    }
+    $("prev").onclick = () => turn(current - 1);
+    $("next").onclick = () => turn(current + 1);
+    $("size").onclick = () => {
+      const enlarged = $("reader").classList.toggle("enlarged");
+      $("size").setAttribute("aria-pressed", String(enlarged));
+    };
+    window.addEventListener("keydown", event => {
+      if ($("reader").hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowRight") turn(current + 1);
+      if (event.key === "ArrowLeft") turn(current - 1);
+      if (event.key === "Escape") $("close").onclick();
+    });
     function clearBook() {
       readGeneration++;
+      pages = [];
+      $("position").textContent = "";
       $("book").replaceChildren();
       $("file").value = "";
       $("notice").textContent = "";
@@ -21,11 +47,8 @@ const $ = (id) => document.getElementById(id);
       const title = document.createElement("h2");
       title.textContent = edition.title;
       $("book").append(title);
-      for (const page of edition.pages) {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = page;
-        $("book").append(paragraph);
-      }
+      pages = edition.pages;
+      turn(0);
     }
     function board() {
       const grid = $("field");
@@ -82,7 +105,14 @@ const $ = (id) => document.getElementById(id);
       if (location.hash === "#jogo") location.hash = "";
       else showHome();
     }
-    $("close").onclick = home;
+    $("close").onclick = () => {
+      home();
+      $("file").focus();
+    };
+    window.addEventListener("pagehide", () => {
+      if (!$("reader").hidden) showHome();
+      else clearBook();
+    });
     $("back").onclick = home;
     window.addEventListener("hashchange", () => {
       if (location.hash === "#jogo") showGame();
