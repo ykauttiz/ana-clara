@@ -2,15 +2,19 @@
 
 # Entre páginas — Rosa & Papel
 
-Uma pequena biblioteca interativa em português. Na capa, abra a carta com lacre e escolha entre 24 perguntas, desafios e ideias de encontros. Na enseada, sete janelas acesas guiam um barco até o cais. No Arcade, cada jogo concluído deixa uma marca no livro. No Atlas, seis estrelas desenham a constelação da primeira noite em Anápolis.
+Uma pequena biblioteca interativa em português. Na capa, abra a carta e leia seis páginas e escolha entre 24 perguntas, desafios e ideias de encontros. Na enseada, sete janelas acesas guiam um barco até o cais. No Arcade, cada jogo concluído deixa uma marca no livro. No Atlas, seis estrelas desenham a constelação da primeira noite em Anápolis.
 
 **[Abrir o presente](https://ykauttiz.github.io/ana-clara/)** · [Catálogo dos 16 jogos](docs/guide.md) · [Atlas celeste](https://ykauttiz.github.io/ana-clara/atlas.html)
 
 <img src="docs/capa.png" alt="Capa da edição em uma tela de celular" width="240"> <img src="docs/atlas.png" alt="Seis estrelas conectadas no Atlas em uma tela de celular" width="240">
 
-## Volume III · Cinema de bolso
+## Volume IV · Olha o céu comigo?
 
-Toque na capa para alternar entre o livro, a rosa e o envelope. O curta de 10 segundos abre um cenário de papel em miniatura, com reprodução sob demanda e controles de som. As oito artes e o vídeo foram criados no Canva e são servidos pelo próprio site. As transições de página, cartas e fotografias usam a preferência de movimento do navegador.
+A capa alterna entre o caderno, a flor e o bilhete. Em **Abrir a carta**, escolha **Ler o primeiro capítulo** para abrir a edição pública. Arquivos de edições pessoais continuam separados.
+
+O curta de 12 segundos usa a mesma projeção em perspectiva do Atlas, com uma trilha instrumental original. No Atlas, escolha **Voar entre as estrelas** ou descubra os seis pontos para iniciar o voo. A pausa e a preferência de movimento reduzido mantêm a figura fixa. O desenho é simbólico.
+
+Oito composições do Canva e os 16 [ícones Lucide](assets/icons/LICENSE) são servidos localmente. O vídeo usa MP4 ou WebM conforme o navegador. Consulte o [guia](docs/guide.md) para os comandos de leitura e jogos.
 
 ## Explorar
 

@@ -71,6 +71,7 @@
 .map-tiles .traveler { background: var(--accent); color: var(--on-accent); }
 
 .sailing {
+  width:100%;max-width:100%;
   position: relative;
   overflow: hidden;
   min-height: 9rem;
@@ -103,3 +104,37 @@
 @media (min-width: 52rem) {
   .arcade-cover { grid-template-columns: 1fr minmax(16rem, 36%); }
 }
+
+/* Uma gravura por jogo */
+.tile { grid-template-columns: 3.1rem minmax(0,1fr) auto; gap: .9rem; min-height: 6rem; }
+.motif { background: #f4e6e1; width: 3rem; height: 3rem; padding: .73rem; border-radius: 50%; transition: transform .4s var(--ease); }
+.tile:nth-child(3n+2) .motif { background: #e2e8df; }
+.tile:nth-child(3n) .motif { background: #ece6f2; }
+.tile:is(:hover,:focus-visible) .motif { transform: rotate(-10deg) scale(1.08); }
+.game-route > .motif { float: right; width: 4.2rem; height: 4.2rem; padding: 1rem; margin-left: .8rem; }
+.game-sheet { clear: both; border: 1px solid var(--rule); box-shadow: 0 1rem 2rem #4a302009; }
+.game-sheet > .text-link { margin-left: 1rem; }
+.game-sheet .board:not(.map-tiles) button { min-height: 3.35rem; }
+[data-game="1"] .board button { aspect-ratio: 1.08; font: 450 1.9rem var(--font-display); }
+[data-game="1"] .board button[aria-pressed="false"] { background: var(--tint); outline: 1px solid var(--control-edge); outline-offset: -6px; }
+[data-game="2"] .board { gap: .3rem; }
+[data-game="2"] .board button { border-radius: .25rem; }
+[data-game="4"] .board, [data-game="5"] .board { padding: .7rem; background: #101831 url("../assets/paper/observatorio.webp") center/cover; border-radius: 1.1rem; }
+[data-game="4"] .board button, [data-game="5"] .board button { background: #131728cc; color: #fff1cd; border-color: #b6a19a; }
+[data-game="4"] .board button:focus-visible, [data-game="5"] .board button:focus-visible { outline-color: white; }
+.traveler { position:relative; z-index:1; }
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .game-route, html:not(.motion-off) .story-sheet { animation: game-arrive .45s var(--ease); }
+  html:not(.motion-off) .game-sheet .feedback:not(:empty) { animation: ink-in .32s var(--ease); }
+  html:not(.motion-off) [data-game="11"] .game-sheet .row button { animation: beat 1s ease-out 4; }
+}
+@keyframes game-arrive { from {transform:translateY(15px)} }
+@keyframes ink-in { from {transform:translateX(-6px)} }
+@keyframes beat { from {box-shadow:0 0 0 0 var(--rule)} to {box-shadow:0 0 0 13px transparent} }
+@media (max-width: 37rem) {
+  .game-grid { grid-template-columns: minmax(0,1fr); }
+  .tile { min-height: 4.8rem; }
+  .tile .game-words strong { font-size:1.15rem; }
+}
+.story-sheet .tale { font: 400 var(--text-lead)/1.65 var(--font-display); max-width: 52ch; margin-inline: auto; color: var(--ink); }
+[data-game="3"] .row { gap: 1rem; }

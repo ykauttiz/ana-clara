@@ -4,11 +4,11 @@ const games = [
   ["Pares de impressão", "Vire duas cartas por vez para reunir os três pares."],
   [
     "Gravura partida",
-    "Troque dois quadrantes de lugar até recompor a gravura do farol.",
+    "Troque dois quadrantes de lugar até recompor a foto do cais.",
   ],
   [
     "Trilha do leitor",
-    "Visite História, Álbum e Jardim pelo índice. Depois volte e confira os três selos.",
+    "Visite História, Álbum e Jardim no fim da lista de jogos. Depois volte e confira os três selos.",
   ],
   [
     "Constelação",
@@ -110,7 +110,15 @@ function playGame(id, area, progress, complete) {
       return b;
     }
     button("Recomeçar", () => playGame(id, area, progress, complete), area);
-    if (won) { area.querySelector("button")?.focus({preventScroll:true}); return; }
+    if (won) {
+      const next = document.createElement("a");
+      next.className = "text-link";
+      next.textContent = "Próximo jogo →";
+      next.href = "#g" + (id + 1);
+      area.append(next);
+      area.querySelector("button")?.focus({preventScroll:true});
+      return;
+    }
     function finish(text) {
       if (won) return;
       won = true;
@@ -201,7 +209,7 @@ function playGame(id, area, progress, complete) {
       [...pad.children].forEach((b, i) => {
         b.setAttribute("aria-label", "Quadrante " + (i+1) + ", peça " + (tiles[i]+1));
         b.style.cssText +=
-          ";aspect-ratio:1;background-image:url(" +
+          ";aspect-ratio:1.78;background-image:url(" +
           artImages[0] +
           ");background-size:200% 200%;background-position:" +
           (tiles[i] % 2) * 100 +
@@ -214,6 +222,13 @@ function playGame(id, area, progress, complete) {
       const missing = ["historia", "album", "jardim"].filter(
         (v) => !progress.visits.includes(v),
       );
+      for (const slug of missing) {
+        const stop = document.createElement("a");
+        stop.href = "#" + slug;
+        stop.className = "text-link";
+        stop.textContent = {historia:"História", album:"Álbum", jardim:"Jardim"}[slug];
+        pad.append(stop);
+      }
       button("Conferir selos", () =>
         missing.length
           ? draw("Ainda falta visitar: " + missing.join(", "))

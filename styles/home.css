@@ -165,7 +165,7 @@ dialog p:not(.eyebrow), #book p { font: 380 1.24rem/1.65 var(--font-display); co
   background: var(--surface);
 }
 .folio .art { border-radius: .15rem; transform-origin: left center; }
-.folio span {
+.folio > span[aria-hidden] {
   position: absolute;
   bottom: 1.2rem;
   right: 1.2rem;
@@ -211,3 +211,25 @@ dialog p:not(.eyebrow), #book p { font: 380 1.24rem/1.65 var(--font-display); co
   .cover #notice:empty { display: none; }
   .library { margin-top: 2rem; }
 }
+
+/* Caderno e luz de fim de tarde */
+.home-page { background:var(--paper); }
+.cover h1 { font-weight:390; }
+.cover h1 i { font-weight:350; }
+.folio { transform: rotate(1.4deg); padding: .5rem; box-shadow:0 14px 25px -12px #32221f45; }
+.folio::before { transform:rotate(-3deg); }
+.folio .art { aspect-ratio:4/5; object-fit:cover; }
+.folio .art[src$="livro.webp"] { object-position:right center; }
+#letter { border-radius: 2rem; box-shadow:none; background:var(--accent); color:var(--on-accent); padding:.85rem 1.45rem; }
+#letter:hover { color:var(--paper); background:var(--ink); }
+#letter span { display:none; }
+.stack::before { background:var(--tint); transform:rotate(-3deg); }
+.stack::after { outline:none; }
+.film-frame { background:#081020; }
+#book p { white-space:pre-wrap; font-family:var(--font-display); }
+.reader article { padding:clamp(1.35rem,4.5vw,3.5rem); }
+.reader article h2 { font-weight:390; }
+#read-notes { width:100%; }
+.photo-window { display:block; aspect-ratio:4/5; overflow:hidden; }
+.photo-window .art[src$="livro.webp"] { width:148%; max-width:none; margin:-33% 0 0 -48%; }
+.photo-window .art[src$="rosa.webp"] { width:165%; max-width:none; margin:-74% 0 0 -49%; }

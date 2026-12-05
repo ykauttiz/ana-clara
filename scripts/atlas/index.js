@@ -11,7 +11,7 @@
   let quality = validQuality(saved.quality) ? saved.quality : validQuality(previous.quality) ? previous.quality : "auto";
   let manual = typeof saved.manual === "boolean" ? saved.manual : previous.manual === true;
   let selected = new Set(ObservatoryCore.validIds(saved.selected, config.stars.length));
-  let visible = true, raf = 0, last = 0, w = 0, h = 0, particles = [], pulse;
+  let visible = true, raf = 0, last = 0, w = 0, h = 0, budget = 0, pulse;
   const journal = $("journal");
   const globalReduced = () => media.matches || !!window.ObservatoryMotion?.reduced();
   const reduced = () => manual || globalReduced();
@@ -81,23 +81,45 @@
     const star=config.stars[i];
     const finished=fresh&&selected.size===config.stars.length;
     render(finished ? config.completionTitle+"." : star.label+" — "+star.note);
+    $("sky-note").textContent = finished ? "Seis estrelas. Um coração." : star.label + " · " + star.note;
     if(!fresh||!canAnimate())return;
     stopReveal();
     if(finished){
+      fly();
       sky.classList.add("revealing");
       journal.classList.add("revealing");
     }else if(visible){
       pulse=window.ObservatoryMotion?.animate(buttons[i],[{opacity:.65},{opacity:1}],{duration:230,easing:"ease-out"});
     }
   }
+  const flight = ctx && window.NightFlight(ctx);
+  let clock = 0, start = -1, tx = 0, ty = 0, dx = 0, dy = 0;
+  function fly() {
+    if (!canAnimate()) return;
+    start = clock;
+    $("fly").textContent = "Reiniciar voo";
+    sky.scrollIntoView?.({block:"nearest",behavior:"smooth"});
+  }
+  $("fly").onclick = fly;
+  sky.addEventListener("pointermove", e => {
+    if (reduced() || e.pointerType === "touch") return;
+    const box = sky.getBoundingClientRect();
+    tx = (e.clientX - box.left) / box.width - .5;
+    ty = (e.clientY - box.top) / box.height - .5;
+  });
+  sky.addEventListener("pointerleave", () => { tx = ty = 0; });
   function draw(t){
-    if(!ctx||!w||!h)return;
-    ctx.clearRect(0,0,w,h);
-    for(const p of particles){
-      ctx.globalAlpha=.28+.42*(1+Math.sin(t/1600+p.phase))/2;
-      ctx.fillStyle="#fce6d1";ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ctx.fill();
+    if(!flight||!w||!h)return;
+    if (reduced() || (start >= 0 && clock - start >= 4600)) {
+      start = -1;
+      $("fly").textContent = "Voar entre as estrelas";
     }
-    ctx.globalAlpha=1;
+    const p = start < 0 ? 0 : (clock - start) / 4600;
+    dx += (tx-dx)*.085; dy += (ty-dy)*.085;
+    flight(w,h,clock/1000,p,reduced()?0:dx,reduced()?0:dy,budget);
+    const depth = Math.sin(Math.PI*p)**2;
+    const transform = depth ? "perspective(900px) rotateX("+depth*36+"deg) rotateZ("+depth*(-12)+"deg) scale("+(1-depth*.21)+")" : "";
+    $("stars").style.transform = $("connections").style.transform = transform;
   }
   function resize(){
     if(!ctx)return;
@@ -105,12 +127,12 @@
     const profile=ObservatoryCore.atlasQuality(quality,w,devicePixelRatio||1);
     canvas.width=Math.round(w*profile.dpr);canvas.height=Math.round(h*profile.dpr);
     ctx.setTransform(profile.dpr,0,0,profile.dpr,0,0);
-    particles=Array.from({length:profile.particles},(_,i)=>({x:((i*73+17)%997)/997,y:((i*137+41)%991)/991,r:.5+(i%4)*.27,phase:i*1.7}));
+    budget=profile.particles;
     draw(0);
   }
   function tick(t){
     raf=0;if(reduced()||!visible||document.hidden)return;
-    if(t-last>32){draw(t);last=t;}
+    if(t-last>(quality==="low"?48:24)){if(last)clock+=Math.min(66,t-last);draw(t);last=t;}
     raf=requestAnimationFrame(tick);
   }
   function sync(){
@@ -118,9 +140,10 @@
     sky.classList.toggle("offscreen",!visible||document.hidden);
     if(!canAnimate())stopReveal();
     else if(!visible){pulse?.cancel();pulse=undefined;}
+    $("fly").disabled=reduced();
     $("pause").disabled=globalReduced();
     $("pause").title=globalReduced()?"Efeitos reduzidos pela preferência global":"";
-    $("pause").textContent=reduced()?"Movimento reduzido":"Pausar movimento";
+    $("pause").textContent=reduced()?(globalReduced()?"Movimento reduzido":"Retomar movimento"):"Pausar movimento";
     $("pause").setAttribute("aria-pressed",String(reduced()));
     if(raf)cancelAnimationFrame(raf);raf=0;last=0;draw(0);
     if(canAnimate()&&visible&&ctx)raf=requestAnimationFrame(tick);
@@ -128,10 +151,10 @@
   $("pause").onclick=()=>{if(globalReduced())return;manual=!manual;save();sync();};
   $("quality").value=quality;
   $("quality").onchange=()=>{quality=$("quality").value;save();resize();};
-  $("reset").onclick=()=>{stopReveal();selected.clear();save();render();};
+  $("reset").onclick=()=>{stopReveal();start=-1;$("sky-note").textContent="";draw(0);selected.clear();save();render();};
   $("clear").onclick=()=>{
     if(!confirm("Apagar as descobertas e preferências do Atlas neste aparelho?"))return;
-    stopReveal();selected.clear();quality="auto";manual=false;$("quality").value=quality;
+    stopReveal();start=-1;$("sky-note").textContent="";draw(0);selected.clear();quality="auto";manual=false;$("quality").value=quality;
     ObservatoryCore.remove("atlas-celeste-v1");ObservatoryCore.remove(key);
     render();resize();sync();
   };

@@ -27,6 +27,7 @@
     <noscript><p>Ative o JavaScript para explorar a Constelação da primeira noite.</p></noscript>
     <div class="controls">
       <button class="quiet" id="pause" type="button" aria-pressed="false">Pausar movimento</button>
+      <button id="fly" type="button" class="primary">Voar entre as estrelas</button>
       <div class="quality-control">
         <label for="quality">Qualidade</label>
         <select id="quality"><option value="auto">Automática</option><option value="low">Leve</option><option value="high">Alta</option></select>
@@ -38,6 +39,7 @@
       <canvas id="canvas" aria-hidden="true"></canvas>
       <svg id="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div id="stars"></div>
+      <span id="sky-note" aria-hidden="true"></span>
     </div>
     <figcaption><span id="atlas-name"></span><span id="atlas-subtext"></span></figcaption>
   </figure>
@@ -66,6 +68,7 @@
   <script src="scripts/shared/appearance.js"></script>
   <script src="scripts/shared/motion.js"></script>
   <script src="scripts/atlas/config.js"></script>
+  <script src="scripts/atlas/flight.js"></script>
   <script src="scripts/atlas/index.js"></script>
 </body>
 </html>

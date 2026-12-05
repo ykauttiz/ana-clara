@@ -96,3 +96,22 @@
   opacity: .54;
   pointer-events: none;
 }
+
+/* Profundidade e céu noturno */
+.sky { background: linear-gradient(170deg,#040919,#101935 63%,#352638); }
+.sky::before { background: url("../assets/paper/observatorio.webp") bottom center/cover; opacity: .36; }
+#stars { position: absolute; inset: 0; pointer-events: none; }
+#stars button { pointer-events:auto; }
+#sky-note {
+  position:absolute; inset:auto 3% 3%; color:#fff4ee; font-size:clamp(.75rem,1.1vw,.9rem);
+  text-shadow:0 1px 4px #000; text-align:center; pointer-events:none; line-height:1.35;
+}
+.sky .star { font-size:1.42rem; text-shadow:0 0 8px #ffe6cc,0 0 20px #ffc58d; }
+.sky .star[aria-pressed="true"] { background:radial-gradient(#ffe9c524,transparent 70%); }
+.star[aria-pressed="true"]::after {
+  content:""; position:absolute; inset:7px; border-radius:50%; border:1px solid #ffe6c790;
+  animation: ripple 1.1s ease-out both;
+}
+@keyframes ripple { from { scale:.4; } to { scale:2.5; opacity:0; } }
+.paused .star::after { display:none; }
+@media(max-width:38rem){ .sky {aspect-ratio:1/1.1} }

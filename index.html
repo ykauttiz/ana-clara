@@ -29,9 +29,9 @@
   <main id="content" tabindex="-1">
     <section class="cover" id="cover">
       <div>
-        <p class="eyebrow">Rosa &amp; Papel · Volume III</p>
+        <p class="eyebrow">Rosa &amp; Papel · Volume IV</p>
         <h1>Entre <i>páginas.</i></h1>
-        <p class="lead">Deixei uma carta no meio do livro. Depois de ler, escolhe um jogo ou me leva pra ver as estrelas?</p>
+        <p class="lead">Amor, dessa vez vc pode ler até o final kkkkk. Deixei o primeiro capítulo e mais uns bilhetes aqui pra vc.</p>
         <div class="actions">
           <button type="button" class="primary" id="letter">Abrir a carta<span aria-hidden="true">✧</span></button>
           <a class="text-link" href="#duo">Brincar a dois ↓</a>
@@ -44,7 +44,7 @@
       </div>
       <figure class="scene">
         <button class="folio" type="button" aria-label="Virar a fotografia da capa" aria-describedby="caption">
-          <img class="art" src="assets/paper/livro.webp" width="480" height="600" alt="Livro rosa com uma carta lacrada entre flores" fetchpriority="high">
+          <span class="photo-window"><img class="art" src="assets/paper/livro.webp" width="480" height="600" alt="Caderno rosa na luz da janela" fetchpriority="high"></span>
           <span aria-hidden="true">↻</span>
         </button>
         <figcaption class="scene-caption"><span id="caption" aria-live="polite">01 / 03 · O livro</span><span>Toque para virar</span></figcaption>
@@ -72,15 +72,15 @@
       </section>
       <section class="screening" aria-labelledby="film-title">
         <div class="film-frame">
-          <video id="film" playsinline controls preload="none" poster="assets/paper/cais.webp" aria-label="A enseada de papel, curta sem fala" aria-describedby="film-description">
+          <video id="film" playsinline controls preload="none" poster="assets/paper/ceu.webp" aria-label="Olha o céu comigo? Filme com música, sem fala" aria-describedby="film-description">
             <source src="assets/paper/enseada.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
             <source src="assets/paper/enseada.webm" type="video/webm">
           </video>
         </div>
         <div class="film-copy">
-          <p class="eyebrow">Cinema de bolso · 10 s</p>
-          <h2 id="film-title">A enseada <i>de papel.</i></h2>
-          <p id="film-description">Um livro se abre e uma pequena cidade de papel ganha vida entre as páginas.</p>
+          <p class="eyebrow">Cinema de bolso · 12 s</p>
+          <h2 id="film-title">Olha o céu <i>comigo?</i></h2>
+          <p id="film-description">No meio das estrelas, seis pontos se ligam e desenham um coração. No fim aparece “Achei a gente.”</p>
           <button type="button" id="watch">Assistir ao curta</button>
         </div>
       </section>
@@ -106,7 +106,7 @@
     </section>
     <section hidden id="reader" class="reader">
       <button type="button" id="close">Fechar livro</button
-      ><article id="book"></article>
+      ><article id="book" aria-live="polite"></article>
       <div class="pager">
         <button id="prev">Anterior</button>
         <span role="status" id="position"></span>
@@ -117,14 +117,15 @@
     <dialog id="envelope" aria-labelledby="greeting">
       <form method="dialog"><button>Fechar carta</button></form>
       <img class="letter-art" src="assets/paper/envelope.webp" alt="" width="480" height="600">
-      <p class="eyebrow">Carta aberta · 01</p>
-      <h2 id="greeting">Oi, meu bem.</h2>
-      <p>Queria te entregar um livro daqueles que a gente abre e cai alguma coisa de dentro. Uma flor seca, um ingresso dobrado, um bilhetinho escrito às pressas.</p>
-      <p>Como é difícil guardar uma flor dentro da tela, escondi aqui umas coisas pra gente fazer junto. Você escolhe a primeira. Eu escolho a segunda.</p>
-      <p><i>Com carinho, de quem guardou seu lugar.</i></p>
+      <p class="eyebrow">Pra ler sem pressa</p>
+      <h2 id="greeting">Oii, amor</h2>
+      <p>Eu pensei em te mandar só um “olha oq eu fiz” e ficar esperando vc achar tudo sozinha kkkkk</p>
+      <p>Mas eu me conheço. Ia passar dois minutos e eu já ia perguntar se vc viu a parte que eu mais gostei.</p>
+      <p>Então começa pelo livro. Dps eu te conto qual é.</p>
+      <button id="read-notes" class="primary" type="button">Ler o primeiro capítulo</button>
     </dialog>
   </main>
-  <footer class="site-footer"><span>Entre páginas · Rosa &amp; Papel</span><span>Uma pequena descoberta de cada vez.</span><a href="index.html">Voltar ao início ↑</a></footer>
+  <footer class="site-footer"><span>Entre páginas · Rosa &amp; Papel</span><span>Se chegar no fim, me conta sua parte favorita.</span><a href="index.html">Voltar ao início ↑</a></footer>
     <script src="scripts/shared/core.js"></script>
   <script src="scripts/shared/appearance.js"></script>
   <script src="scripts/shared/motion.js"></script>

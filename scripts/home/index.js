@@ -3,7 +3,26 @@
 const $ = (id) => document.getElementById(id);
     let hits = 0,
       target = 0, readGeneration = 0;
-    let pages = [], current = 0;
+    let pages = [], current = 0, opener = $("file");
+    const notes = [
+      "Capítulo 1 · Só mais um pouquinho\n\nEu queria saber em que momento eu comecei a demorar pra te dar boa noite. Pq antes era só falar que ia dormir e pronto. Aí um dia eu já tava deitado, com o olho fechando, e inventei de te perguntar uma coisa que dava tranquilamente pra perguntar no outro dia.\n\nA verdade é que eu nem queria saber a resposta naquela hora kkkkk. Queria que vc ficasse mais um pouquinho.",
+      "E aí vc respondia.\n\nEu lia, começava a digitar, apagava e ia lá em cima ler de novo. Às vezes nem tinha nada demais. Era só vc falando do seu dia, do jeito que vc fala msm.\n\nFoi aí que eu percebi uma coisa muito besta. Se acontecesse alguma coisa engraçada cmg amanhã, eu já sabia pra quem eu ia querer contar primeiro.",
+      "No outro dia\n\nO pior é que quando chegava o outro dia eu podia finalmente fazer aquela pergunta. E cadê que eu lembrava qual era? kkkkk\n\nEu lembrava de vc. Da pergunta eu não faço ideia até hj.",
+      "Capítulo 2 · A parte que eu queria ver\n\nEnquanto eu fazia isso aqui eu fiquei imaginando vc abrindo o livro. Será que vc ia ler tudo certinho ou ia apertar todos os botões primeiro?\n\nEu ia falar pra vc ir na ordem. Mas se fosse eu já tinha apertado tudo faz tempo.",
+      "Um bilhete no meio\n\nSe eu tiver aí do seu lado agr, olha pra mim um pouquinho.\n\nSe eu tiver com aquela cara de quem tá esperando vc terminar de ler pra perguntar se gostou, pode rir kkkkk. Eu sabia.",
+      "Última página, por enquanto\n\nA parte que eu mais gostei foi a da pergunta que eu esqueci. Pq eu ainda faço isso. Até pra terminar esse bilhete eu tô arrumando assunto.\n\nEnfim, amor. Quando vc puder, me conta como foi seu dia? Quero saber até da parte que vc acha que não tem nada demais."
+    ];
+    function openBook(edition, source) {
+      renderEdition(edition);
+      opener = source;
+      $("cover").hidden = $("library").hidden = $("jogo").hidden = true;
+      $("reader").hidden = false;
+      $("close").focus();
+    }
+    $("read-notes").onclick = () => {
+      $("envelope").close();
+      openBook({format:"entre-paginas-v1",title:"Só mais cinco minutinhos",pages:notes}, $("letter"));
+    };
     function turn(index) {
       if (index < 0 || index >= pages.length) return;
       const direction = Math.sign(index - current);
@@ -114,7 +133,7 @@ const $ = (id) => document.getElementById(id);
     }
     $("close").onclick = () => {
       home();
-      $("file").focus();
+      opener.focus();
     };
     window.addEventListener("pagehide", () => {
       if (!$("reader").hidden) showHome();
@@ -135,12 +154,7 @@ const $ = (id) => document.getElementById(id);
         if (f.size > 1000000) throw Error();
         const page = await f.text();
         if (generation !== readGeneration) return;
-        renderEdition(JSON.parse(page));
-        $("cover").hidden = true;
-        $("library").hidden = true;
-        $("jogo").hidden = true;
-        $("reader").hidden = false;
-        $("close").focus();
+        openBook(JSON.parse(page), $("file"));
       } catch {
         if (generation !== readGeneration) return;
         $("notice").textContent =

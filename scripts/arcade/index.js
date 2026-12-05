@@ -1,11 +1,17 @@
 "use strict";
-const main = document.querySelector("main"), visits = [], artImages = ["enseada.svg"];
+const main = document.querySelector("main"), visits = [], artImages = ["assets/paper/cais.webp"];
+const motifs = "book-open copy puzzle footprints orbit lightbulb whole-word search map mail sprout audio-lines book-copy shapes clapperboard sailboat".split(" ");
+function motif(parent, id) {
+  const img = el("img", "", parent, "motif");
+  Object.assign(img, { src:"assets/icons/" + motifs[id] + ".svg", alt:"", width:32, height:32 });
+  return img;
+}
 const names = [...games.map(game => game[0]), "Travessia das lanternas"];
 const categories = ["História", "Memória", "Lógica", "Exploração", "Lógica", "Atenção", "Lógica", "História", "Exploração", "Exploração", "Lógica", "Atenção", "História", "Lógica", "História", "Exploração"];
 const stamps = {
-  historia: ["História", "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.", "assets/paper/biblioteca.webp", "Biblioteca em miniatura entre flores de papel"],
-  album: ["Álbum", "Uma gravura do cais no fim da tarde.", "assets/paper/cais.webp", "Gravura da enseada"],
-  jardim: ["Jardim", "Entre os canteiros da enseada crescem flores que abrem ao anoitecer.", "assets/paper/jardim.webp", "Rosas de papel com borboletas douradas"],
+  historia: ["História", "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.", "assets/paper/biblioteca.webp", "Prateleira de livros junto à janela"],
+  album: ["Álbum", "O barco ficou no cais até a última luz do dia.", "assets/paper/cais.webp", "Barco no cais ao entardecer"],
+  jardim: ["Jardim", "Entre os canteiros da enseada crescem flores que abrem ao anoitecer.", "assets/paper/jardim.webp", "Uma flor rosa junto ao muro"],
 };
 const key = "entre-paginas-arcade-v2";
 const saved = ObservatoryCore.read(key, {}) || {};
@@ -61,17 +67,60 @@ function showStamp(id) {
   el("p", description, sheet);
   const image = el("img", "", sheet);
   Object.assign(image, { src, alt, loading: "lazy" });
+  const tales = {
+    historia: ["No verso do mapa, uma pergunta a lápis. “Se o farol apagar, como é que eu volto?” Ela olhou pela janela da biblioteca. Na outra margem, alguém tinha acabado de acender a luz de casa.", "album", "Seguir até o cais"],
+    album: ["A foto estava torta. Quem tirou devia estar correndo. No canto esquerdo apareciam seis pontinhos claros. Ela virou o papel. “Conta as janelas, não as ondas.” A última janela ficava atrás do jardim.", "jardim", "Entrar no jardim"],
+    jardim: ["Do outro lado do muro, um rapaz segurava uma lanterna. “Demorou, hein?” Ela entregou o mapa. “É que alguém esqueceu de desenhar o caminho de volta.” Ele estendeu a mão. “Na volta eu vou com vc.”", "g3", "Conferir meus selos"]
+  };
+  const [text, next, label] = tales[id];
+  el("p", text, sheet, "tale");
+  link(label + " →", next, sheet, "text-link");
 }
 
 function showGame(id) {
   const game = el("article", "", main, "game-route");
   link("← Jogos", "menu", game, "back");
   el("p", "Arcade da enseada · Jogo " + String(id + 1).padStart(2, "0"), game, "eyebrow");
+  const icon = motif(game,id);
+  game.setAttribute("data-game", String(id));
   const heading = el("h1", names[id], game);
   heading.id = "game-title";
   if (completed.has(id)) el("p", "✓ Concluído anteriormente", game);
   const area = el("section", "", game, "panel game-sheet");
   area.tabIndex = -1;
+  let lastEffect;
+  const react = event => {
+    if (event.type === "keydown" && !event.key.startsWith("Arrow")) return;
+    if (event.type === "click" && !event.target.closest("button")) return;
+    const active = event.target.closest("button");
+    const slot = Array.from(area.querySelectorAll("button")).indexOf(active);
+    const before = area.querySelector(".traveler")?.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      if (!area.isConnected || !window.ObservatoryMotion || window.ObservatoryMotion.reduced()) return;
+      const play = window.ObservatoryMotion.animate;
+      lastEffect?.cancel();
+      const poses = [
+        "rotateY(70deg)", "rotateY(170deg)", "rotate(90deg)", "translate(6px,-8px)",
+        "rotate(150deg)", "scale(1.45)", "translateX(12px)", "rotate(-30deg) scale(1.3)",
+        "translateY(-7px)", "rotate(-24deg) translateX(10px)", "scale(1.4) translateY(-4px)",
+        "scale(1.55)", "rotateY(-120deg)", "rotate(-90deg)", "rotate(-20deg)", "rotate(18deg)"
+      ];
+      lastEffect=play(icon,[{transform:"none"},{transform:poses[id]},{transform:"none"}],{duration:510,easing:"ease-in-out"});
+      const traveler = area.querySelector(".traveler");
+      if (before && traveler) {
+        const after = traveler.getBoundingClientRect();
+        play(traveler,[{transform:"translate("+(before.x-after.x)+"px,"+(before.y-after.y)+"px)"},{transform:"none"}],{duration:210});
+      }
+      const heading = area.querySelector("h2");
+      const target = heading || area.querySelectorAll("button")[slot];
+      if(target) play(target,[
+        {transform:heading?"translateY(14px)":id===1?"rotateY(80deg)":"scale(.92)"},
+        {transform:"none"}
+      ],{duration:heading?530:220,easing:"ease-out"});
+    });
+  };
+  area.addEventListener?.("click", react, true);
+  area.addEventListener?.("keydown", react, true);
   area.setAttribute("aria-labelledby", heading.id);
   el("p", games[id]?.[1] || "Recolha seis lanternas com o barco.", area);
   button("Começar", area, () => {
@@ -137,7 +186,7 @@ function showLibrary() {
     const done = completed.has(id);
     const tile = link("", "g" + id, grid, "tile");
     tile.dataset.done = String(done);
-    el("span", String(id + 1).padStart(2, "0"), tile, "game-number").setAttribute("aria-hidden", "true");
+    motif(tile,id);
     const words = el("div", "", tile, "game-words");
     el("strong", name, words);
     el("small", categories[id] + (done ? " · Concluído" : ""), words);
