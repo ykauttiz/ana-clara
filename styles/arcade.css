@@ -98,3 +98,8 @@
   .arc-progress { grid-template-columns: minmax(0, 1fr); }
   .tile { grid-template-columns: 1.15rem minmax(0, 1fr) auto; padding-inline: .25rem; gap: .33rem; }
 }
+.arcade-cover img, .story-sheet img { border-radius: 1rem; box-shadow: var(--shadow-scene); }
+.story-sheet img { width: min(100%, 38rem); margin: 2rem auto; }
+@media (min-width: 52rem) {
+  .arcade-cover { grid-template-columns: 1fr minmax(16rem, 36%); }
+}

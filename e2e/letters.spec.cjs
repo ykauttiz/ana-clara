@@ -35,3 +35,17 @@ test("leitura local, navegação e descarte", async ({ page }) => {
   await expect(page.locator("#book")).toBeEmpty();
   expect(requests.filter(url => !url.includes("/assets/"))).toEqual([]);
 });
+
+test("fotos da capa, filme sob demanda e pausa ao sair", async ({ page }) => {
+  await page.goto("/index.html");
+  for (const caption of ["A rosa", "O bilhete", "O livro"]) {
+    await page.locator(".folio").click();
+    await expect(page.locator("#caption")).toContainText(caption);
+  }
+  const film = page.locator("#film");
+  await expect(film).toHaveJSProperty("paused", true);
+  await page.locator("#watch").click();
+  await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(0);
+  await page.locator("#play").click();
+  await expect(film).toHaveJSProperty("paused", true);
+});

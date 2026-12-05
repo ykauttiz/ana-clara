@@ -88,3 +88,11 @@
   .sky { aspect-ratio: 1.14; }
 }
 @media (max-width: 34rem) { .star-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#15162bbd, #18172950), url("../assets/paper/observatorio.webp") center / cover;
+  opacity: .54;
+  pointer-events: none;
+}

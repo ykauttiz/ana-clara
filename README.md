@@ -1,4 +1,4 @@
-<img src="assets/book-cover.svg" alt="Capa ilustrada de Entre páginas" width="180">
+<img src="assets/paper/livro.webp" alt="Capa ilustrada de Entre páginas" width="180">
 
 # Entre páginas — Rosa & Papel
 
@@ -7,6 +7,10 @@ Uma pequena biblioteca interativa em português. Na capa, abra a carta com lacre
 **[Abrir o presente](https://ykauttiz.github.io/ana-clara/)** · [Catálogo dos 16 jogos](docs/guide.md) · [Atlas celeste](https://ykauttiz.github.io/ana-clara/atlas.html)
 
 <img src="docs/capa.png" alt="Capa da edição em uma tela de celular" width="240"> <img src="docs/atlas.png" alt="Seis estrelas conectadas no Atlas em uma tela de celular" width="240">
+
+## Volume III · Cinema de bolso
+
+Toque na capa para alternar entre o livro, a rosa e o envelope. O curta de 10 segundos abre um cenário de papel em miniatura, com reprodução sob demanda e controles de som. As oito artes e o vídeo foram criados no Canva e são servidos pelo próprio site. As transições de página, cartas e fotografias usam a preferência de movimento do navegador.
 
 ## Explorar
 

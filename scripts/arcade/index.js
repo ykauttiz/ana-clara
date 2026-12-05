@@ -3,9 +3,9 @@ const main = document.querySelector("main"), visits = [], artImages = ["enseada.
 const names = [...games.map(game => game[0]), "Travessia das lanternas"];
 const categories = ["História", "Memória", "Lógica", "Exploração", "Lógica", "Atenção", "Lógica", "História", "Exploração", "Exploração", "Lógica", "Atenção", "História", "Lógica", "História", "Exploração"];
 const stamps = {
-  historia: ["História", "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.", "assets/book-cover.svg", "Capa de livro rosa"],
-  album: ["Álbum", "Uma gravura do cais no fim da tarde.", "enseada.svg", "Gravura da enseada"],
-  jardim: ["Jardim", "Entre os canteiros da enseada crescem flores que abrem ao anoitecer.", "assets/garden-paper.svg", "Ramo de flores em papel"],
+  historia: ["História", "A lanterna do cais se apaga. Uma leitora encontra o mapa que leva às seis luzes da enseada.", "assets/paper/biblioteca.webp", "Biblioteca em miniatura entre flores de papel"],
+  album: ["Álbum", "Uma gravura do cais no fim da tarde.", "assets/paper/cais.webp", "Gravura da enseada"],
+  jardim: ["Jardim", "Entre os canteiros da enseada crescem flores que abrem ao anoitecer.", "assets/paper/jardim.webp", "Rosas de papel com borboletas douradas"],
 };
 const key = "entre-paginas-arcade-v2";
 const saved = ObservatoryCore.read(key, {}) || {};
@@ -90,7 +90,7 @@ function showLibrary() {
   el("h1", "Arcade da enseada", intro);
   el("p", "Escolha uma pequena aventura. Explore no seu ritmo, sem prazo.", intro, "lead");
   const illustration = el("img", "", cover);
-  Object.assign(illustration, { src: "assets/arcade-paper.svg", alt: "", width: 480, height: 260 });
+  Object.assign(illustration, { src: "assets/paper/cartas.webp", alt: "", width: 480, height: 260 });
 
   const panel = el("section", "", main, "panel arc-progress");
   panel.setAttribute("aria-label", "Progresso e busca");

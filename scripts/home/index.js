@@ -6,6 +6,7 @@ const $ = (id) => document.getElementById(id);
     let pages = [], current = 0;
     function turn(index) {
       if (index < 0 || index >= pages.length) return;
+      const direction = Math.sign(index - current);
       current = index;
       const paragraph = document.createElement("p");
       paragraph.textContent = pages[index];
@@ -13,7 +14,13 @@ const $ = (id) => document.getElementById(id);
       $("position").textContent = (index + 1) + " de " + pages.length;
       $("prev").disabled = index === 0;
       $("next").disabled = index === pages.length - 1;
-      if (!$("reader").hidden) $("book").scrollIntoView?.({block: "start"});
+      if (!$("reader").hidden) {
+        $("book").scrollIntoView?.({block: "start"});
+        window.ObservatoryMotion?.animate(paragraph, [
+          { opacity: .2, transform: "perspective(800px) rotateY(" + direction * 20 + "deg)" },
+          { opacity: 1, transform: "none" }
+        ], { duration: 400, easing: "ease-out" });
+      }
     }
     $("prev").onclick = () => turn(current - 1);
     $("next").onclick = () => turn(current + 1);

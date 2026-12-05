@@ -101,3 +101,26 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
   .site-nav a:first-child, .site-preferences button:first-child { padding-inline-start: 0; }
   .chapters { --chapter-columns: 1; }
 }
+
+/* Volume III */
+.site-preferences :is(.site-theme,.site-motion) {
+  border-radius: 2rem;
+  border-color: transparent;
+  background: transparent;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.site-preferences button:disabled { opacity: 1; }
+.chapter .chapter-art { object-fit: cover; }
+.chapter { transition: transform .36s var(--ease); }
+@media (hover:hover) {
+  .chapter:hover { transform: translateY(-5px); }
+}
+@media (max-width: 32rem) {
+  .site-header { grid-template-columns: minmax(0, 1fr) auto; padding-block: .7rem .25rem; column-gap: .35rem; }
+  .site-preferences { grid-column: 2; grid-row: 1; flex-direction: column; gap: 0; align-items: end; }
+  .site-preferences :is(.site-theme,.site-motion) { padding: .25rem; min-height: 2.25rem; font-size: .71rem; }
+  .site-nav { justify-content: space-between; }
+  .site-nav a { padding-inline: .25rem; }
+  .site-brand { font-size: 1.13rem; }
+}
