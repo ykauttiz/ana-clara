@@ -31,7 +31,7 @@ As composições do Canva e os 16 [ícones Lucide](assets/icons/LICENSE) são se
 
 - **Arcade** — encontre um jogo por nome ou categoria. Visite História, Álbum e Jardim para reunir os selos da Trilha do leitor.
 - **Atlas celeste** — descubra as estrelas com toque, mouse ou teclado. O coração é uma ilustração simbólica inspirada em Anápolis. O progresso fica no navegador.
-- **Leitor local** — abra uma edição JSON com título e páginas de texto. O conteúdo fica na memória da aba. O [guia](docs/guide.md#leitor-de-edições) inclui um exemplo e instruções para edições antigas.
+- **Leitor local** — abra uma edição JSON ou um livro HTML compatível com título e páginas de texto. O conteúdo fica na memória da aba. O [guia](docs/guide.md#leitor-de-edições) inclui um exemplo e instruções para edições antigas.
 - **Aparência** — alterne entre papel e noite e ajuste o movimento. As fontes Fraunces e Inter são servidas localmente. As licenças acompanham os arquivos em [assets/fonts](assets/fonts).
 
 ## Executar e verificar

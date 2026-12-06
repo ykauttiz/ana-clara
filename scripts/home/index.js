@@ -18,7 +18,8 @@ const $ = (id) => document.getElementById(id);
       $("cover").hidden = $("library").hidden = $("jogo").hidden = true;
       $("reader").hidden = false;
       $("close").focus();
-      window.Binding?.open(pages);
+      window.Binding?.open(pages, edition.since);
+      $("reader").scrollIntoView({block:"start"});
     }
     $("read-notes").onclick = () => {
       $("envelope").close();
@@ -49,7 +50,7 @@ const $ = (id) => document.getElementById(id);
     };
     window.addEventListener("keydown", event => {
       if ($("reader").hidden || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.target === $("jump")) return;
+      if (event.target === $("jump") && event.key !== "Escape") return;
       if (event.key === "ArrowRight") turn(current + 1);
       if (event.key === "ArrowLeft") turn(current - 1);
       if (event.key === "Escape") $("close").onclick();
@@ -82,6 +83,7 @@ const $ = (id) => document.getElementById(id);
     function board() {
       const grid = $("field");
       grid.replaceChildren();
+      $("inlet").style.setProperty("--distance", (hits / 7 * 82) + "%");
       $("score").textContent =
         hits === 7 ? "O barco chegou ao cais." : hits + " de 7 luzes";
       if (hits === 7) { document.dispatchEvent(new Event("observatory:achievement")); return; }
@@ -128,7 +130,7 @@ const $ = (id) => document.getElementById(id);
       $("reader").hidden = true;
       $("jogo").hidden = true;
       clearBook();
-      $("play").focus();
+      $("play").focus({preventScroll:true});
     }
     function home() {
       if (location.hash === "#jogo") location.hash = "";
@@ -148,20 +150,34 @@ const $ = (id) => document.getElementById(id);
       else if (!$("jogo").hidden) showHome();
     });
     if (location.hash === "#jogo") showGame();
+    // Read the data section as plain text. Never insert imported markup into the DOM.
+    function parseBook(raw) {
+      const text = raw.replace(/^\uFEFF/, "").trimStart();
+      if (!text.startsWith("<")) return JSON.parse(text);
+      const marker = "<script>const edition=";
+      const at = text.indexOf(marker);
+      const end = text.indexOf(";const pictures=", at + marker.length);
+      if (at < 0 || end < 0) throw Error();
+      return JSON.parse(text.slice(at + marker.length, end));
+    }
     $("file").onchange = async () => {
       const f = $("file").files[0];
       if (!f) return;
       const generation = ++readGeneration;
       $("notice").textContent = "Lendo a edição…";
       try {
-        if (f.size > 1000000) throw Error();
+        if (f.size > 5000000) {
+          $("notice").textContent = "Selecione um livro HTML ou JSON de até 5 MB.";
+          $("file").value = "";
+          return;
+        }
         const page = await f.text();
         if (generation !== readGeneration) return;
-        openBook(JSON.parse(page), $("file"));
+        openBook(parseBook(page), $("file"));
       } catch {
         if (generation !== readGeneration) return;
         $("notice").textContent =
-          "Selecione o arquivo JSON da edição Entre páginas (até 1 MB).";
+          "Selecione o arquivo JSON ou o livro HTML original de Entre páginas (até 5 MB).";
         $("file").value = "";
       }
     };

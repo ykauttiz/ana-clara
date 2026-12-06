@@ -37,8 +37,8 @@
           <a class="text-link" href="#duo">Brincar a dois ↓</a>
         </div>
         <div class="personal">
-          <label class="open">Abrir edição pessoal<input type="file" id="file" accept=".json,application/json" aria-describedby="local-note"></label>
-          <small id="local-note">Escolha o arquivo JSON. A leitura acontece só nesta aba.</small>
+          <label class="open">Abrir edição pessoal<input type="file" id="file" accept=".json,.html,.htm,application/json,text/html" aria-describedby="local-note"></label>
+          <small id="local-note">Escolha o JSON ou o livro HTML. A leitura fica nesta aba.</small>
         </div>
         <p id="notice" role="status" aria-live="polite"></p>
       </div>
@@ -113,6 +113,7 @@
         Toque na janela acesa. Encontre sete luzes para guiar o barco até o
         cais.
       </p>
+      <div id="inlet" aria-hidden="true"><span>⛵︎</span></div>
       <p id="score" role="status"></p>
       <div id="field"></div>
       <p>
@@ -127,6 +128,8 @@
         <button id="size" aria-pressed="false">Letra maior</button>
         <button id="print-font" aria-pressed="false">Letra de forma</button>
       </div>
+      <div id="together" hidden><span id="since"></span><strong id="elapsed"></strong></div>
+      <nav id="chapters" aria-label="Índice do livro" hidden></nav>
       <div class="binding">
         <div id="verso" aria-hidden="true"><img id="memory-art" src="assets/volume5/book2.webp" alt=""><i id="margin-note"></i></div>
         <article id="book" aria-live="polite"></article>

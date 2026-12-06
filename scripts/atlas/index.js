@@ -140,7 +140,7 @@
     sky.classList.toggle("offscreen",!visible||document.hidden);
     if(!canAnimate())stopReveal();
     else if(!visible){pulse?.cancel();pulse=undefined;}
-    $("fly").disabled=reduced();
+    $("fly").disabled=reduced() || !flight;
     $("pause").disabled=globalReduced();
     $("pause").title=globalReduced()?"Efeitos reduzidos pela preferência global":"";
     $("pause").textContent=reduced()?(globalReduced()?"Movimento reduzido":"Retomar movimento"):"Pausar movimento";
@@ -151,10 +151,10 @@
   $("pause").onclick=()=>{if(globalReduced())return;manual=!manual;save();sync();};
   $("quality").value=quality;
   $("quality").onchange=()=>{quality=$("quality").value;save();resize();};
-  $("reset").onclick=()=>{stopReveal();start=-1;$("sky-note").textContent="";draw(0);selected.clear();save();render();};
+  $("reset").onclick=()=>{stopReveal();start=-1;$("fly").textContent="Voar entre as estrelas";$("sky-note").textContent="";draw(0);selected.clear();save();render();};
   $("clear").onclick=()=>{
     if(!confirm("Apagar as descobertas e preferências do Atlas neste aparelho?"))return;
-    stopReveal();start=-1;$("sky-note").textContent="";draw(0);selected.clear();quality="auto";manual=false;$("quality").value=quality;
+    stopReveal();start=-1;$("fly").textContent="Voar entre as estrelas";$("sky-note").textContent="";draw(0);selected.clear();quality="auto";manual=false;$("quality").value=quality;
     ObservatoryCore.remove("atlas-celeste-v1");ObservatoryCore.remove(key);
     render();resize();sync();
   };

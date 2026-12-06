@@ -44,7 +44,7 @@ Selecione **Abrir edição pessoal** na capa. Use Anterior e Próxima ou as seta
 {"format":"entre-paginas-v1","title":"Meu livro","pages":["Primeiro capítulo.","Segunda página."]}
 ```
 
-O leitor aceita até 1 MB, título de até 200 caracteres e 1 a 100 textos de até 20.000 caracteres cada. Para migrar uma edição HTML, copie seu título e os textos para esse formato. Jogos, scripts e estilos do HTML antigo ficam fora do leitor público.
+O leitor aceita até 5 MB, título de até 200 caracteres e 1 a 100 textos de até 20.000 caracteres cada. O livro HTML do Volume V em diante abre diretamente. O leitor extrai apenas os dados da edição. Para outros arquivos HTML, copie o título e os textos para o formato JSON. Jogos, scripts e estilos do HTML antigo ficam fora do leitor público.
 
 ## Aparência
 

@@ -14,6 +14,7 @@ function setup() {
     if (!elements.has(id)) elements.set(id, {
       value: "", textContent: "", files: [], children: [],
       classList: { toggle() {} },
+      style: { setProperty(key, value) { this[key] = value; } }, scrollIntoView() {},
       setAttribute() {}, removeAttribute() {}, focus() {}, replaceChildren() { this.children = []; },
       append(child) { this.children.push(child); },
     });

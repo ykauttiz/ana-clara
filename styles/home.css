@@ -279,3 +279,26 @@ dialog p:not(.eyebrow), #book p { font: 380 1.24rem/1.65 var(--font-display); co
 @media(max-width:51rem){.duet{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#keyboard button.playing{transform:none}}
 .motion-off #keyboard button.playing{transform:none}
+
+/* Índice e relógio da edição local */
+.personal .open:focus-within {outline:2px solid var(--accent);outline-offset:5px}
+#reader {scroll-margin-top:1rem}
+#together:not([hidden]) {display:grid;gap:.25rem;text-align:center;margin:1.25rem 0 .5rem;font-size:.85rem}
+#elapsed {color:var(--accent);font:500 1.8rem var(--font-display);font-variant-numeric:tabular-nums}
+#chapters:not([hidden]) {display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:1rem auto}
+#chapters::before {content:"Capítulos";align-self:center;font-size:.85rem;margin-inline:.35rem}
+#chapters button {min-width:2.75rem;padding:.25rem;border-radius:50%}
+#chapters button[aria-current] {background:var(--accent);color:var(--paper)}
+#inlet {position:relative;overflow:hidden;border-radius:.65rem;height:clamp(8rem,24vw,15rem);background:url("../assets/volume5/scene1.webp") center 60%/cover}
+#inlet span {position:absolute;bottom:8%;left:calc(3% + var(--distance,0%));color:#fff9e5;font-size:clamp(1.5rem,5vw,3.2rem);line-height:1;text-shadow:0 2px 5px #162436}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) #inlet span {transition:left .65s ease;animation:inlet-roll 3s ease-in-out infinite alternate}
+}
+@keyframes inlet-roll {from{transform:rotate(-6deg)}to{transform:translateY(-5px) rotate(6deg)}}
+@media(max-width:45rem){
+  #reader #verso {display:flex;min-height:0;padding:.85rem 1rem;gap:1rem;justify-content:center;align-items:center;flex-direction:row;border-bottom:1px solid var(--rule)}
+  #reader #memory-art {width:4rem;height:4rem;object-fit:cover}
+  #reader #margin-note {font-size:1.18rem}
+  #reader #margin-note:empty {display:none}
+  #reader #jump {min-width:0}
+}
