@@ -4,7 +4,7 @@
   const find = selector => document.querySelector(selector);
   const ease = "cubic-bezier(.22,.75,.23,1)";
   const letter = find("#envelope");
-  const stack = find(".stack");
+  const stack = find(".stack > div");
   let deal;
   function turnCard() {
     deal?.cancel();

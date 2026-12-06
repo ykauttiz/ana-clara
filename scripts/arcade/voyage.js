@@ -13,13 +13,14 @@ function startVoyage(host, onWin) {
   const track = [0, 2, 1, 2, 0, 1];
   let turn = 0;
   host.innerHTML =
-    '<p>Guie o barco até a faixa da lanterna. Recolha seis luzes para acender o farol. Use os botões ou as setas para cima e para baixo.</p><div class="sailing" tabindex="0" aria-label="Travessia em três faixas"><div class="horizon"></div><div class="waterlines"></div><div class="lantern">✧</div><div class="sailboat"><svg viewBox="0 0 70 60" aria-hidden="true"><path fill="#ffdcac" d="M34 3v38H5z"/><path fill="#df9a8c" d="M37 10v31h24z"/><path fill="#f7dbc4" d="M4 44h62l-11 12H15z"/></svg></div></div><p class="voyage-status" role="status"></p><div class="row"><button data-dir="-1">↑ Subir</button><button data-dir="1">↓ Descer</button><button class="mode"></button><button class="advance">Avançar onda</button></div><button class="reset-voyage">Recomeçar</button>';
+    '<p>Guie o barco até a faixa da lanterna. Recolha seis luzes para acender o farol. Toque em uma faixa da água ou use as setas. Avance a onda quando estiver alinhado.</p><div class="sailing" role="group" tabindex="0" aria-label="Travessia em três faixas"><div class="horizon"><span class="beam"></span><div class="beacons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="channel"><canvas width="940" height="320" aria-hidden="true"></canvas><div class="lantern" aria-hidden="true">✦</div><div class="sailboat"><svg viewBox="0 0 126 108" aria-hidden="true"><defs><linearGradient id="linen"><stop stop-color="#fffbee"/><stop offset=".58" stop-color="#f2ddb2"/><stop offset="1" stop-color="#b99977"/></linearGradient></defs><path d="M56 5v84M15 78L56 8l56 70" stroke="#45312c" stroke-width="2" fill="none"/><path fill="url(#linen)" d="M53 11Q21 40 12 74L53 78ZM60 16Q89 43 109 77L60 73Q71 41 60 16"/><path fill="#ad493f" d="M56 4L32 9l24 6z"/><path fill="#faf0d5" d="M35 81l10-9h23l9 9z"/><path fill="#433231" d="M7 80Q63 87 120 77L98 96H26Z"/><path fill="#bf7251" d="M9 83Q64 91 116 80L111 85Q66 97 15 88Z"/><path d="M15 99Q40 95 62 99T115 98" stroke="#fff4de" stroke-width="3" fill="none"/></svg></div></div></div><p class="voyage-status" role="status"></p><div class="row"><button data-dir="-1">↑ Subir</button><button data-dir="1">↓ Descer</button><button class="mode"></button><button class="advance">Avançar onda</button></div><button class="reset-voyage">Recomeçar</button>';
   const boat = host.querySelector(".sailboat"),
     light = host.querySelector(".lantern"),
     screen = host.querySelector(".sailing"),
     status = host.querySelector(".voyage-status"),
     mode = host.querySelector(".mode"),
     advance = host.querySelector(".advance");
+  const sea=window.Sea?.(screen);
   function paint() {
     boat.style.top = lane * 31 + 3 + "%";
     light.style.top = target * 31 + 6 + "%";
@@ -39,6 +40,7 @@ function startVoyage(host, onWin) {
   function arrive() {
     const hit = lane === target;
     if (hit) stars++;
+    sea?.update(stars,hit);
     if (stars === 6) {
       ended = true;
       light.hidden = true;
@@ -82,6 +84,11 @@ function startVoyage(host, onWin) {
   host
     .querySelectorAll("[data-dir]")
     .forEach((b) => (b.onclick = () => steer(Number(b.dataset.dir))));
+  screen.onclick = e => {
+    const water=screen.querySelector(".channel");
+    const rect=water.getBoundingClientRect();
+    if(e.clientY>=rect.top && e.clientY<=rect.bottom)steer(Math.floor((e.clientY-rect.top)/rect.height*3)-lane);
+  };
   screen.onkeydown = (e) => {
     if (["ArrowUp", "ArrowDown"].includes(e.key)) {
       e.preventDefault();
@@ -99,6 +106,7 @@ function startVoyage(host, onWin) {
   };
   function dispose() {
     disposed = true;
+    sea?.stop();
     cancelAnimationFrame(frame);
     document.removeEventListener("visibilitychange", modeChanged);
     document.removeEventListener("observatory:motion", motionChanged);
@@ -115,6 +123,7 @@ function startVoyage(host, onWin) {
     cancelAnimationFrame(frame);
     lane = 1; stars = 0; target = 0; progress = 0; turn = 0; previous = 0; ended = false;
     light.hidden = false;
+    sea?.update(0,false);
     host.classList.remove("arrived");
     host.querySelectorAll("[data-dir], .advance").forEach(button => { button.disabled = false; });
     describe();

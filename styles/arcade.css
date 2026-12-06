@@ -138,3 +138,54 @@
 }
 .story-sheet .tale { font: 400 var(--text-lead)/1.65 var(--font-display); max-width: 52ch; margin-inline: auto; color: var(--ink); }
 [data-game="3"] .row { gap: 1rem; }
+
+/* Cenários e placares */
+.game-panorama {position:relative;isolation:isolate;overflow:hidden;height:clamp(8.5rem,19vw,12rem);background-color:#241e30;background-position:center;background-size:cover;border-radius:.85rem;margin:0 auto 1.2rem}
+.game-panorama.pan-right {background-size:160% auto;background-position:right center}
+.game-panorama::before {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f0c1bbf,transparent 75%);z-index:-1}
+.scene-score {display:inline-block;margin:.8rem;background:#181625ec;color:white;border-radius:2rem;font-weight:600;font-size:.8rem;padding:.4rem .85rem}
+.scene-track {position:absolute;bottom:12%;left:5%;display:flex;align-items:center;gap:clamp(.4rem,1vw,.9rem);color:#fff}
+.scene-track i {display:grid;place-items:center;width:clamp(1.95rem,6vw,3rem);aspect-ratio:1;border-radius:50%;border:1px solid #fff9;background:#141325cf;font:500 1.3rem var(--font-display)}
+.scene-track .lit {background:#ffebc6;color:#58353b;box-shadow:0 0 13px #ffe8bb6b}
+[data-game="10"] .scene-track i {width:3.8rem}
+[data-game="14"] .game-panorama {background-position:center 53%}
+.game-sheet .row {justify-content:center;gap:.65rem}
+.game-sheet .board {margin-inline:auto}
+.game-sheet .row button {flex:1 1 8rem;min-height:3.2rem}
+.game-sheet > button:last-of-type {display:block;margin:1.2rem auto 0}
+.game-sheet > .primary {min-width:min(100%,13rem)}
+.game-sheet > .text-link {display:flex;width:fit-content;margin:1rem auto 0}
+[data-game="8"] .row button,[data-game="9"] .row button {flex:1 1 18%;font-size:1.25rem}
+.sailing {aspect-ratio:1.85;min-height:16rem;background:#21465b;isolation:isolate}
+.horizon {position:absolute;inset:0 0 57%;background:url("../assets/volume5/scene1.webp") center 30%/cover}
+.beacons {position:absolute;top:.65rem;left:.75rem;display:flex;gap:.46rem;background:#11192bbd;border-radius:99px;padding:.55rem .75rem}
+.beacons i {width:.67rem;aspect-ratio:1;border-radius:50%;border:1px solid #fff4d6}
+.beacons .lit {background:#ffda75;box-shadow:0 0 9px #ffe47b}
+.channel {position:absolute;inset:43% 0 0;overflow:hidden;cursor:pointer;background:linear-gradient(#94867b00,#132f43ae),url("../assets/volume5/scene1.webp") center bottom/100% 285%}
+.channel canvas,.channel::after {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.channel::after {content:"";height:33.333%;top:33.333%;border-block:1px dashed #fff7}
+.sailing .sailboat {width:17%;left:5%;z-index:1;filter:drop-shadow(1px 4px 2px #0a1d34a3);transition:top .42s cubic-bezier(.2,.8,.25,1),left 2.8s ease-in-out}
+.sailing .lantern {display:grid;place-items:center;width:7%;height:23%;text-shadow:0 0 7px #e7841e,0 0 12px #ffdf97;color:#fff6bf;z-index:1;filter:drop-shadow(0 0 .35rem #ffb02c)}
+.arrived .sailboat {left:76%}
+.beam {position:absolute;right:14%;top:48%;width:62%;height:28%;background:linear-gradient(90deg,transparent,#fffac590);clip-path:polygon(0 0,100% 47%,100% 53%,0 100%);transform-origin:100% 50%;opacity:.65}
+.arrived .beam {opacity:1;background:linear-gradient(90deg,#fff7d20c,#fffbd1)}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .scene-track i.lit {animation:stamp-in .54s var(--ease) backwards}
+  html:not(.motion-off) .sailing .beam {animation:light-sweep 6s ease-in-out infinite alternate}
+  html:not(.motion-off) .sailing .sailboat svg {animation:gentle-rock 3.4s ease-in-out infinite alternate;transform-origin:50% 85%}
+  html:not(.motion-off) .sailing .lantern {animation:shine 1.6s ease-in-out infinite alternate}
+  html:not(.motion-off) [data-game="14"] .game-panorama::after {content:"";position:absolute;inset:0;pointer-events:none;animation:screen-open .7s ease-out}
+}
+@keyframes screen-open {from{box-shadow:inset 0 0 0 8rem #270e1e}to{box-shadow:inset 0 0 0 0 transparent}}
+@keyframes light-sweep {from{transform:rotate(-12deg)}to{transform:rotate(13deg)}}
+@keyframes shine {to{scale:1.16;filter:drop-shadow(0 0 10px #ffe4a4)}}
+@keyframes gentle-rock {from{transform:rotate(-4deg) translateY(1px)}to{transform:rotate(4deg) translateY(-3px)}}
+@keyframes stamp-in {from{transform:translateY(10px) rotate(-22deg) scale(.5)}65%{transform:translateY(-4px) scale(1.1)}}
+@media(max-width:40rem){
+ .game-sheet {padding:1rem}
+ .game-sheet .row button {flex-basis:40%}
+ [data-game="8"] .row button,[data-game="9"] .row button {flex-basis:18%;padding-inline:.35rem}
+ .sailing .sailboat {width:20%}
+ .sailing .lantern {width:10%;margin-left:-1%}
+ .game-route h1 {font-size:clamp(1.85rem,8vw,2.5rem)}
+}

@@ -83,6 +83,7 @@ function playGame(id, area, progress, complete) {
   function draw(msg = "") {
     const focusIndex = Array.from(area.querySelectorAll("button")).indexOf(document.activeElement);
     area.replaceChildren();
+    globalThis.GameScene?.(id,area,{stage,matched,tiles,visits:progress.visits,pos,key,story,selected,won});
     if (won) {
       const title = document.createElement("h2");
       title.textContent = "Página concluída";

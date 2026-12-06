@@ -9,7 +9,11 @@
       "Qual foi a última coisa que você viu e pensou em me mostrar?",
       "Qual música você colocaria nos créditos do nosso dia?",
       "Qual detalhe pequeno faz você se sentir bem recebido?",
-      "O que você adoraria me ensinar numa tarde livre?"
+      "O que você adoraria me ensinar numa tarde livre?",
+      "Qual detalhe de uma manhã comum você acha que eu ainda não reparei?",
+      "Que música faria a gente cantar a parte errada com toda a certeza do mundo?",
+      "Se uma carta chegasse daqui a um ano, qual seria a primeira frase?",
+      "Qual lembrança merece virar uma página dobrada no cantinho?"
     ],
     [
       "Desenha o outro sem olhar pro papel. Agora assina a obra.",
@@ -19,7 +23,11 @@
       "Façam uma foto de duas sombras formando um desenho.",
       "Tentem falar a mesma cor no três. Depois tentem uma fruta.",
       "Invente um título de filme. A outra pessoa improvisa o trailer.",
-      "Em trinta segundos, encontrem três coisas que tenham a mesma cor."
+      "Em trinta segundos, encontrem três coisas que tenham a mesma cor.",
+      "Desenhem a mesma estrela com a mão que vocês menos usam. Troquem os desenhos.",
+      "Cada um inventa um nome de esmalte pra cor da roupa do outro.",
+      "Contem uma história em inglês usando só cinco palavras cada um.",
+      "Batam um ritmo na mesa. Quem acertar escolhe a próxima música."
     ],
     [
       "Façam uma caminhada curta. A cada esquina, alternem quem escolhe o caminho.",
@@ -29,7 +37,11 @@
       "Façam um piquenique em casa com o que tiver na cozinha.",
       "Vejam o pôr do sol e deem nomes às cores antes que elas mudem.",
       "Cada um escolhe um vídeo curto que sempre faz rir. Sessão dupla!",
-      "Escrevam um bilhete pro próximo mês e guardem dentro de um livro."
+      "Escrevam um bilhete pro próximo mês e guardem dentro de um livro.",
+      "Escolham dois sabores de sorvete um pro outro. Vale trocar no meio.",
+      "Tomem café juntos vendo a cidade acordar. Cada um traz uma coisa pra dividir.",
+      "Tentem manter uma bola no ar por dez toques sem deixar cair.",
+      "Separem duas folhas, escrevam por cinco minutos e troquem as cartas."
     ]
   ];
   const byId = id => document.getElementById(id);

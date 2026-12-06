@@ -9,11 +9,11 @@ test("carta e três montes sem repetição", async ({ page }) => {
   for (const button of await page.locator("#decks button").all()) {
     if (await button.getAttribute("aria-pressed") !== "true") await button.click();
     const seen = new Set();
-    for (let n = 0; n < 8; n++) {
+    for (let n = 0; n < 12; n++) {
       seen.add(await page.locator("#prompt").innerText());
       await page.locator("#draw").click();
     }
-    expect(seen.size).toBe(8);
+    expect(seen.size).toBe(12);
   }
 });
 

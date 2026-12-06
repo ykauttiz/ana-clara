@@ -18,6 +18,7 @@ const $ = (id) => document.getElementById(id);
       $("cover").hidden = $("library").hidden = $("jogo").hidden = true;
       $("reader").hidden = false;
       $("close").focus();
+      window.Binding?.open(pages);
     }
     $("read-notes").onclick = () => {
       $("envelope").close();
@@ -26,6 +27,7 @@ const $ = (id) => document.getElementById(id);
     function turn(index) {
       if (index < 0 || index >= pages.length) return;
       const direction = Math.sign(index - current);
+      const previous = pages[current];
       current = index;
       const paragraph = document.createElement("p");
       paragraph.textContent = pages[index];
@@ -35,12 +37,10 @@ const $ = (id) => document.getElementById(id);
       $("next").disabled = index === pages.length - 1;
       if (!$("reader").hidden) {
         $("book").scrollIntoView?.({block: "start"});
-        window.ObservatoryMotion?.animate(paragraph, [
-          { opacity: .2, transform: "perspective(800px) rotateY(" + direction * 20 + "deg)" },
-          { opacity: 1, transform: "none" }
-        ], { duration: 400, easing: "ease-out" });
+        window.Binding?.turn(index, direction, previous);
       }
     }
+    $("jump").onchange = () => turn(Number($("jump").value));
     $("prev").onclick = () => turn(current - 1);
     $("next").onclick = () => turn(current + 1);
     $("size").onclick = () => {
@@ -49,12 +49,14 @@ const $ = (id) => document.getElementById(id);
     };
     window.addEventListener("keydown", event => {
       if ($("reader").hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target === $("jump")) return;
       if (event.key === "ArrowRight") turn(current + 1);
       if (event.key === "ArrowLeft") turn(current - 1);
       if (event.key === "Escape") $("close").onclick();
     });
     function clearBook() {
       readGeneration++;
+      window.Binding?.clear();
       pages = [];
       $("position").textContent = "";
       $("book").replaceChildren();
@@ -73,6 +75,7 @@ const $ = (id) => document.getElementById(id);
       const title = document.createElement("h2");
       title.textContent = edition.title;
       $("book").append(title);
+      current = 0;
       pages = edition.pages;
       turn(0);
     }

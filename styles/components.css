@@ -124,3 +124,14 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
   .site-nav a { padding-inline: .25rem; }
   .site-brand { font-size: 1.13rem; }
 }
+
+/* Resposta tátil e foco de teclado */
+@media(prefers-reduced-motion:no-preference){
+ html:not(.motion-off) :is(button:not(.star,.folio),.open,.tile,.stamp,.site-nav a,.text-link) {transition:background-color .22s,color .22s,box-shadow .28s,scale .22s var(--ease),translate .25s var(--ease)}
+ html:not(.motion-off) :is(button:not(.star),.open,.tile,.stamp):active {scale:.965}
+ @media(hover:hover){
+  html:not(.motion-off) :is(button:not(.star,.quiet,.folio,.site-theme,.site-motion):enabled,.stamp,.tile):hover {box-shadow:0 5px 12px #39142a12}
+  html:not(.motion-off) .site-nav a:hover,html:not(.motion-off) .text-link:hover {translate:0 -2px}
+ }
+}
+.site-preferences button {min-height:44px}

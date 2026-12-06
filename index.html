@@ -29,7 +29,7 @@
   <main id="content" tabindex="-1">
     <section class="cover" id="cover">
       <div>
-        <p class="eyebrow">Rosa &amp; Papel · Volume IV</p>
+        <p class="eyebrow">Rosa &amp; Papel · Volume V</p>
         <h1>Entre <i>páginas.</i></h1>
         <p class="lead">Amor, dessa vez vc pode ler até o final kkkkk. Deixei o primeiro capítulo e mais uns bilhetes aqui pra vc.</p>
         <div class="actions">
@@ -53,7 +53,7 @@
     <section class="library section-rule" id="library" aria-label="Explore o observatório">
       <section id="duo" aria-labelledby="duo-title">
         <div>
-          <p class="eyebrow">Entre nós · 24 cartas</p>
+          <p class="eyebrow">Entre nós · 36 cartas</p>
           <h2 id="duo-title">Só mais <i>uma?</i></h2>
           <p>Escolham um monte e leiam em voz alta. Um começa, o outro responde. Vale passar a vez.</p>
           <div id="decks" class="actions" role="group" aria-label="Escolher um monte">
@@ -68,6 +68,22 @@
             <p id="prompt"></p>
           </div>
           <button id="draw">Outra carta ↻</button>
+        </div>
+      </section>
+      <section class="duet" aria-labelledby="duet-title">
+        <div><p class="eyebrow">Bônus · Piano de estrelas</p>
+          <h2 id="duet-title">Sua vez de tocar.</h2>
+          <p>Veja a sequência e repita nas teclas. A cada acerto, entra uma nota. Vocês também podem inventar uma música juntos.</p>
+          <div class="actions"><button id="listen" class="primary">Começar melodia</button>
+          <button id="free">Tocar livremente</button>
+          <button id="sound" aria-pressed="false">Ativar som</button></div>
+        </div>
+        <div class="instrument">
+          <p role="status" id="tune-status">Toque nas estrelas ou use as teclas de 1 a 5.</p>
+          <div id="keyboard" role="group" aria-label="Notas do piano">
+            <button>Dó</button><button>Ré</button><button>Mi</button><button>Sol</button><button>Lá</button>
+          </div>
+          <p id="melody" role="status" aria-label="Notas tocadas"></p>
         </div>
       </section>
       <section class="screening" aria-labelledby="film-title">
@@ -105,14 +121,23 @@
       </p>
     </section>
     <section hidden id="reader" class="reader">
-      <button type="button" id="close">Fechar livro</button
-      ><article id="book" aria-live="polite"></article>
+      <div class="desk-tools">
+        <button type="button" id="close">Fechar livro</button>
+        <label>Ir à página <select id="jump"></select></label>
+        <button id="size" aria-pressed="false">Letra maior</button>
+        <button id="print-font" aria-pressed="false">Letra de forma</button>
+      </div>
+      <div class="binding">
+        <div id="verso" aria-hidden="true"><img id="memory-art" src="assets/volume5/book2.webp" alt=""><i id="margin-note"></i></div>
+        <article id="book" aria-live="polite"></article>
+        <div id="turning" aria-hidden="true" hidden><div class="leaf-face"></div><div class="leaf-back"></div></div>
+      </div>
       <div class="pager">
         <button id="prev">Anterior</button>
         <span role="status" id="position"></span>
         <button id="next">Próxima</button>
       </div>
-      <button id="size" aria-pressed="false">Letra maior</button>
+      <small class="reader-help">Use as setas ou deslize a página para os lados.</small>
     </section>
     <dialog id="envelope" aria-labelledby="greeting">
       <form method="dialog"><button>Fechar carta</button></form>
@@ -129,8 +154,10 @@
     <script src="scripts/shared/core.js"></script>
   <script src="scripts/shared/appearance.js"></script>
   <script src="scripts/shared/motion.js"></script>
+  <script src="scripts/home/binding.js"></script>
   <script src="scripts/home/index.js"></script>
   <script src="scripts/home/cards.js"></script>
   <script src="scripts/home/paper.js"></script>
+  <script src="scripts/home/duet.js"></script>
 </body>
 </html>
