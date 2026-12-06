@@ -302,3 +302,27 @@ dialog p:not(.eyebrow), #book p { font: 380 1.24rem/1.65 var(--font-display); co
   #reader #margin-note:empty {display:none}
   #reader #jump {min-width:0}
 }
+
+/* Caderno de lembranças */
+#keepsakes {width:min(100%,46rem);margin:1rem auto;border-block:1px solid var(--rule);overflow-wrap:anywhere}
+#keepsakes summary {cursor:pointer;padding:.85rem .5rem;color:var(--accent);font-weight:600}
+#keepsakes details+details {border-top:1px solid var(--rule)}
+#timeline {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:.4rem;padding:.5rem;max-height:45vh;overflow:auto}
+#timeline button {display:flex;justify-content:flex-start;gap:.8rem;text-align:left;white-space:normal;border:0;border-radius:.35rem}
+#timeline strong {color:var(--accent);flex-shrink:0;font-variant-numeric:tabular-nums}
+.quiz-card {text-align:center;background:var(--surface);padding:1rem;border-radius:.65rem;margin:.25rem 0 .75rem}
+.quiz-card .open:focus-within {outline:2px solid var(--accent)}
+#question {font:500 clamp(1.2rem,3vw,1.6rem)/1.28 var(--font-display)}
+#answers,#photo-controls:not([hidden]) {display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+#answers .correct {opacity:1;border:2px solid var(--accent);background:var(--tint);color:var(--ink)}
+#print :is(img,video) {display:block;max-width:100%;max-height:48vh;border:.45rem solid var(--paper);margin:1rem auto;box-shadow:0 .4rem 1rem #34232926}
+.race {display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:center;margin-block:3rem}
+.track {border:1px solid var(--rule);border-radius:1rem;padding:clamp(1rem,4vw,2rem);background:var(--surface);text-align:center}
+.track [id^=points] {text-align:left;font-weight:600;font-size:.9rem}
+.lane {border-bottom:1px dashed var(--accent);margin-bottom:.75rem;position:relative;height:2.2rem}
+.lane span {position:absolute;font-size:1.8rem;color:var(--accent);line-height:1;left:var(--goal,0%)}
+#sum {font:500 1.65rem var(--font-display);margin:.5rem auto}
+#choices {display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+#choices button {padding-inline:1rem;min-width:3rem;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){html:not(.motion-off) .lane span{transition:left .55s cubic-bezier(.2,.8,.2,1)}}
+@media(max-width:46rem){.race{grid-template-columns:1fr;gap:1rem}}

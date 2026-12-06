@@ -36,6 +36,16 @@ Instruções para explorar a demonstração pública, entender a biblioteca de j
 
 Os 16 jogos são contabilizados no progresso do arcade. Os dois desafios adicionais possuem escopos separados; a constelação do Atlas não aumenta o contador do arcade.
 
+## Dentro do livro
+
+O **Álbum a dois** usa até 24 fotos e vídeos locais, de acordo com os formatos do navegador. Fechar o livro ou esvaziar o álbum solta as referências aos arquivos. Os originais continuam no aparelho. Para guardar uma edição pessoal, mantenha o arquivo fora do repositório.
+
+Dois campos opcionais complementam a edição. Cada item de `timeline` contém uma data curta, um título e a página de destino, contando a partir de 1. Cada item de `quiz` contém a pergunta, três alternativas, o índice da correta (0, 1 ou 2) e o comentário após a resposta. O limite é de 100 datas e 25 perguntas.
+
+```json
+{"format":"entre-paginas-v1","title":"Ilha","pages":["O cais"],"timeline":[["01/01","Chegada",1]],"quiz":[["Onde chegamos?","Cais","Jardim","Bosque",0,"Primeira página."]]}
+```
+
 ## Leitor de edições
 
 Selecione **Abrir edição pessoal** na capa. Use Anterior e Próxima ou as setas do teclado. Letra maior amplia o texto. Fechar livro ou Escape descarta a leitura da aba. O arquivo original continua no dispositivo e pode ser lido por quem tiver acesso a ele. Cada entrada de `pages` é um texto e conserva suas quebras de linha. Salve este exemplo como `livro.private.json`.

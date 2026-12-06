@@ -8,6 +8,12 @@ Uma pequena biblioteca interativa em português. Na capa, abra a carta e leia se
 
 <img src="docs/capa.png" alt="Capa da edição em uma tela de celular" width="240"> <img src="docs/atlas.png" alt="Seis estrelas conectadas no Atlas em uma tela de celular" width="240">
 
+## Volume VI · Dias de guardar
+
+Na capa, **[Valendo um sorvete?](https://ykauttiz.github.io/ana-clara/#race-title)** é uma partida de matemática em cinco rodadas no mesmo aparelho. Cada participante tem uma tentativa por rodada. A trilha registra os acertos e o placar aceita empate.
+
+O leitor permite escolher fotos e vídeos da sessão. Edições com datas ou perguntas também ganham uma linha do tempo e um jogo de memória sobre a história. O Atlas inclui seis pontos luminosos em órbita durante o voo.
+
 ## Volume V · A época das cartas
 
 A capa de linho se abre em perspectiva. No celular, deslize a folha para virar. No computador, use as setas ou o seletor de página. O leitor oferece letra de forma e manuscrita, tamanho maior e tema noturno. A fonte [Caveat](assets/fonts/caveat-OFL.txt) acompanha o site.

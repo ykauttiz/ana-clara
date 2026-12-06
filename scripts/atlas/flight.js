@@ -65,6 +65,26 @@ window.NightFlight = function (ctx) {
         ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x*(1+.047*lift/depth),y*(1+.047*lift/depth));ctx.stroke();
       }
     }
+    // Six orbiting lights cross the plane of the galaxy only during flight.
+    if (lift > .01) {
+      const radius = span * (.24 + .26 * (1-lift));
+      function project(angle) {
+        const z = Math.sin(angle);
+        const k = 1 / (1.5 + .55*z);
+        return [k*radius*Math.cos(angle), k*radius*z*.51, k];
+      }
+      ctx.rotate(-.42);
+      for(let n=0;n<6;n++){
+        const a = n*tau/6 + travel*tau;
+        for(let j=17;j>=0;j--){
+          const [x,y,k] = project(a-j*.022);
+          ctx.globalAlpha = lift * (1-j/18) ** 2;
+          ctx.fillStyle = n%2 ? "#ffe2b9" : "#ffc3da";
+          ctx.beginPath();ctx.arc(x,y,k*(j===0?4:1.7),0,tau);ctx.fill();
+          if(j===0) glow(x,y,k*26,"#ffbda998");
+        }
+      }
+    }
     ctx.restore();
   };
 };

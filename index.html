@@ -86,6 +86,19 @@
           <p id="melody" role="status" aria-label="Notas tocadas"></p>
         </div>
       </section>
+      <section class="race" aria-labelledby="race-title">
+        <div><p class="eyebrow">Duelo a dois · 5 rodadas</p>
+          <h2 id="race-title">Valendo um sorvete?</h2>
+          <p>Escolham Rosa ou Lua e alternem as contas no mesmo aparelho. Cada acerto move uma casinha.</p>
+          <button id="new-race">Começar duelo</button>
+        </div>
+        <div class="track">
+          <div id="points0">Rosa · 0</div><div class="lane"><span id="runner0" aria-hidden="true">❀</span></div>
+          <div id="points1">Lua · 0</div><div class="lane"><span id="runner1" aria-hidden="true">☾</span></div>
+          <div role="status"><p id="race-label">Rosa começa. Lua vem logo depois.</p><div id="sum"></div></div>
+          <div id="choices"></div><button id="handover" hidden>Passar a vez</button>
+        </div>
+      </section>
       <section class="screening" aria-labelledby="film-title">
         <div class="film-frame">
           <video id="film" playsinline controls preload="none" poster="assets/paper/ceu.webp" aria-label="Olha o céu comigo? Filme com música, sem fala" aria-describedby="film-description">
@@ -130,9 +143,28 @@
       </div>
       <div id="together" hidden><span id="since"></span><strong id="elapsed"></strong></div>
       <nav id="chapters" aria-label="Índice do livro" hidden></nav>
+      <div id="keepsakes" hidden>
+        <details id="dates" hidden><summary>Linha do tempo</summary>
+          <div id="timeline"></div>
+        </details>
+        <details id="remember" hidden><summary>Quem lembra mais?</summary>
+          <div class="quiz-card">
+            <p id="question" role="status"></p><div id="answers"></div>
+            <p id="explain" role="status"></p><button id="continue-quiz" hidden>Próxima pergunta</button>
+          </div>
+        </details>
+        <details id="album"><summary>Álbum a dois</summary>
+          <div class="quiz-card">
+            <label class="open">Escolher fotos e vídeos<input id="media-pick" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime"></label>
+            <p>Até 24 itens, só nesta aba. Ao fechar o livro, o álbum esvazia.</p>
+            <div id="print"></div><p id="media-position" role="status"></p>
+            <div id="photo-controls" hidden><button id="older">Voltar</button><button id="newer">Avançar</button><button id="forget">Esvaziar álbum</button></div>
+          </div>
+        </details>
+      </div>
       <div class="binding">
         <div id="verso" aria-hidden="true"><img id="memory-art" src="assets/volume5/book2.webp" alt=""><i id="margin-note"></i></div>
-        <article id="book" aria-live="polite"></article>
+        <article tabindex="-1" id="book" aria-live="polite"></article>
         <div id="turning" aria-hidden="true" hidden><div class="leaf-face"></div><div class="leaf-back"></div></div>
       </div>
       <div class="pager">
@@ -157,10 +189,12 @@
     <script src="scripts/shared/core.js"></script>
   <script src="scripts/shared/appearance.js"></script>
   <script src="scripts/shared/motion.js"></script>
+  <script src="scripts/home/journal.js"></script>
   <script src="scripts/home/binding.js"></script>
   <script src="scripts/home/index.js"></script>
   <script src="scripts/home/cards.js"></script>
   <script src="scripts/home/paper.js"></script>
   <script src="scripts/home/duet.js"></script>
+  <script src="scripts/home/race.js"></script>
 </body>
 </html>

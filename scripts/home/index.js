@@ -18,6 +18,7 @@ const $ = (id) => document.getElementById(id);
       $("cover").hidden = $("library").hidden = $("jogo").hidden = true;
       $("reader").hidden = false;
       $("close").focus();
+      window.Journal?.open(edition);
       window.Binding?.open(pages, edition.since);
       $("reader").scrollIntoView({block:"start"});
     }
@@ -50,13 +51,14 @@ const $ = (id) => document.getElementById(id);
     };
     window.addEventListener("keydown", event => {
       if ($("reader").hidden || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.target === $("jump") && event.key !== "Escape") return;
+      if (event.key !== "Escape" && (event.target === $("jump") || event.target.closest?.("#keepsakes"))) return;
       if (event.key === "ArrowRight") turn(current + 1);
       if (event.key === "ArrowLeft") turn(current - 1);
       if (event.key === "Escape") $("close").onclick();
     });
     function clearBook() {
       readGeneration++;
+      window.Journal?.clear();
       window.Binding?.clear();
       pages = [];
       $("position").textContent = "";
