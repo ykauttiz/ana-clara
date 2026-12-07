@@ -33,35 +33,14 @@ function setup() {
   return { get, changeRoute: () => { location.hash = "#" + location.hash; changeRoute(); } };
 }
 
-test("O leitor não muda de página sem arquivo e permite tentar outra vez após erro", async () => {
-  const { get } = setup();
-  const input = get("file");
-  await input.onchange();
-  assert.equal(get("notice").textContent, "");
-  input.value = "edicao.html";
-  input.files = [{ size: 10, text: async () => "Arquivo inválido" }];
-  await input.onchange();
-  assert.equal(input.value, "");
-  assert.match(get("notice").textContent, /Selecione o arquivo/);
-  input.value = "edicao.html";
-  input.files = [{ size: 20, text: async () => JSON.stringify({format:"entre-paginas-v1", title:"Edição", pages:["Texto"]}) }];
-  await input.onchange();
-  assert.equal(input.value, "");
-  assert.equal(get("notice").textContent, "");
-  assert.equal(get("reader").hidden, false);
-});
-
-test("Começar a procurar luzes cancela uma leitura pendente e limpa o aviso", async () => {
-  const { get, changeRoute } = setup();
-  let finish;
-  get("file").files = [{ size: 20, text: () => new Promise(resolve => { finish = resolve; }) }];
-  const pending = get("file").onchange();
-  assert.match(get("notice").textContent, /Lendo/);
-  get("play").onclick({ preventDefault() {} });
+test("A enseada abre sem depender do leitor", () => {
+  const {get,changeRoute}=setup();
+  get("play").onclick();
   changeRoute();
-  finish("entre-paginas-v1");
-  await pending;
-  assert.equal(get("notice").textContent, "");
-  assert.equal(get("reader").hidden, true);
-  assert.equal(get("jogo").hidden, false);
+  assert.equal(get("jogo").hidden,false);
+  assert.equal(get("field").children.length,12);
+  assert.equal(get("cover").hidden,true);
+});
+test("O código da capa não recebe arquivos pessoais",()=>{
+  assert.doesNotMatch(source,/parseBook|readGeneration|openBook|\.files\[/);
 });

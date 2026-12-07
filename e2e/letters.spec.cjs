@@ -17,28 +17,9 @@ test("carta e três montes sem repetição", async ({ page }) => {
   }
 });
 
-test("leitura local, navegação e descarte", async ({ page }) => {
-  await page.goto("/index.html");
-  const requests = [];
-  page.on("request", req => requests.push(req.url()));
-  const edition = {format:"entre-paginas-v1",title:"Exemplo",pages:["Primeira", "Última"]};
-  await page.locator("#file").setInputFiles({name:"book.json", mimeType:"application/json",buffer:Buffer.from(JSON.stringify(edition))});
-  await expect(page.locator("#prev")).toBeDisabled();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#book p")).toHaveText("Última");
-  await expect(page.locator("#next")).toBeDisabled();
-  await page.locator("#size").click();
-  await expect(page.locator("#reader")).toHaveClass(/enlarged/);
-  await page.locator("#prev").click();
-  await expect(page.locator("#book p")).toHaveText("Primeira");
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#book")).toBeEmpty();
-  expect(requests.filter(url => !url.includes("/assets/"))).toEqual([]);
-});
-
 test("fotos da capa, filme sob demanda e pausa ao sair", async ({ page }) => {
   await page.goto("/index.html");
-  for (const caption of ["A rosa", "O bilhete", "O livro"]) {
+  for (const caption of ["O jardim", "O bilhete", "O cais"]) {
     await page.locator(".folio").click();
     await expect(page.locator("#caption")).toContainText(caption);
   }

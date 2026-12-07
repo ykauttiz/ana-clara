@@ -2,7 +2,7 @@
 
 [← Voltar ao README](../README.md) · [Guia de uso](guide.md) · [Engenharia](engineering.md)
 
-Instruções para explorar a demonstração pública, entender a biblioteca de jogos e trabalhar com edições locais. As rotas indicadas são interativas quando abertas pelo servidor do site.
+Instruções para explorar a demonstração pública, entender a biblioteca de jogos. As rotas indicadas são interativas quando abertas pelo servidor do site.
 
 ## Catálogo de jogos
 
@@ -35,26 +35,6 @@ Instruções para explorar a demonstração pública, entender a biblioteca de j
 | Atlas Celeste | Descobrir seis estrelas, em qualquer ordem, e completar a constelação |
 
 Os 16 jogos são contabilizados no progresso do arcade. Os dois desafios adicionais possuem escopos separados; a constelação do Atlas não aumenta o contador do arcade.
-
-## Dentro do livro
-
-O **Álbum a dois** usa até 24 fotos e vídeos locais, de acordo com os formatos do navegador. Fechar o livro ou esvaziar o álbum solta as referências aos arquivos. Os originais continuam no aparelho. Para guardar uma edição pessoal, mantenha o arquivo fora do repositório.
-
-Dois campos opcionais complementam a edição. Cada item de `timeline` contém uma data curta, um título e a página de destino, contando a partir de 1. Cada item de `quiz` contém a pergunta, três alternativas, o índice da correta (0, 1 ou 2) e o comentário após a resposta. O limite é de 100 datas e 25 perguntas.
-
-```json
-{"format":"entre-paginas-v1","title":"Ilha","pages":["O cais"],"timeline":[["01/01","Chegada",1]],"quiz":[["Onde chegamos?","Cais","Jardim","Bosque",0,"Primeira página."]]}
-```
-
-## Leitor de edições
-
-Selecione **Abrir edição pessoal** na capa. Use Anterior e Próxima ou as setas do teclado. Letra maior amplia o texto. Fechar livro ou Escape descarta a leitura da aba. O arquivo original continua no dispositivo e pode ser lido por quem tiver acesso a ele. Cada entrada de `pages` é um texto e conserva suas quebras de linha. Salve este exemplo como `livro.private.json`.
-
-```json
-{"format":"entre-paginas-v1","title":"Meu livro","pages":["Primeiro capítulo.","Segunda página."]}
-```
-
-O leitor aceita até 5 MB, título de até 200 caracteres e 1 a 100 textos de até 20.000 caracteres cada. O livro HTML do Volume V em diante abre diretamente. O leitor extrai apenas os dados da edição. Para outros arquivos HTML, copie o título e os textos para o formato JSON. Jogos, scripts e estilos do HTML antigo ficam fora do leitor público.
 
 ## Aparência
 

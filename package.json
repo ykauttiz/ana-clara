@@ -5,7 +5,7 @@
   "description": "Static interactive observatory; Node only for development checks",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check scripts/shared/core.js && node --check scripts/shared/appearance.js && node --check scripts/home/race.js && node --check scripts/home/journal.js && node --check scripts/home/duet.js && node --check scripts/home/binding.js && node --check scripts/home/paper.js && node --check scripts/home/index.js && node --check scripts/home/cards.js && node --check scripts/arcade/scenes.js && node --check scripts/arcade/index.js && node --check scripts/arcade/games.js && node --check scripts/arcade/voyage.js && node --check scripts/atlas/flight.js && node --check scripts/atlas/index.js && node --check scripts/shared/motion.js && node --check scripts/atlas/config.js",
+    "check": "node --check scripts/shared/core.js && node --check scripts/shared/appearance.js && node --check scripts/home/race.js && node --check scripts/home/duet.js && node --check scripts/home/paper.js && node --check scripts/home/index.js && node --check scripts/home/cards.js && node --check scripts/arcade/scenes.js && node --check scripts/arcade/index.js && node --check scripts/arcade/games.js && node --check scripts/arcade/voyage.js && node --check scripts/atlas/flight.js && node --check scripts/atlas/index.js && node --check scripts/shared/motion.js && node --check scripts/atlas/config.js",
     "test:browser": "playwright test"
   },
   "engines": {

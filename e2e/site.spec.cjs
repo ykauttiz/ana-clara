@@ -78,19 +78,6 @@ test("atlas discovery, persistence and reset",async ({page})=>{
   await page.locator("#reset").click();
   await expect(page.locator(".star[aria-pressed=true]")).toHaveCount(0);
 });
-test("reader rejects invalid file and opens trusted fixture",async ({page})=>{
-  await page.goto("/index.html");
-  const file=page.locator("#file");
-  await file.setInputFiles({name:"invalid.html",mimeType:"text/html",buffer:Buffer.from("<p>invalid</p>")});
-  await expect(page.locator("#notice")).toContainText("Selecione");
-  await file.setInputFiles({name:"fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({format:"entre-paginas-v1",title:"Livro de teste",pages:["<b>Texto literal</b>"]}))});
-  await expect(page.locator("#book").getByRole("heading",{name:"Livro de teste"})).toBeVisible();
-  await expect(page.locator("#book p")).toHaveText("<b>Texto literal</b>");
-  await expect(page.locator("#book b")).toHaveCount(0);
-  await page.locator("#close").click();
-  await expect(page.locator("#cover")).toBeVisible();
-});
-
 test("shared effects are optional and persist between pages", async ({page})=>{
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto("/index.html");

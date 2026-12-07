@@ -82,12 +82,12 @@ ana-clara/
 │   ├── tokens.css          # Fontes, cor, tipografia e escalas
 │   ├── base.css            # Camadas, reset e acessibilidade
 │   ├── components.css      # Navegação, cartões, controles e superfícies
-│   ├── home.css            # Capa, leitor e luzes
+│   ├── home.css            # Capa e luzes
 │   ├── arcade.css          # Biblioteca e tabuleiros
 │   └── atlas.css           # Cena celeste
 ├── scripts/
 │   ├── shared/             # Núcleo e aparência
-│   ├── home/index.js       # Capa e leitor
+│   ├── home/index.js       # Capa e enseada
 │   ├── arcade/             # Interface, jogos e travessia
 │   └── atlas/index.js      # Constelação
 ├── tests/                  # Lógica, jogos e estrutura
@@ -103,7 +103,6 @@ ana-clara/
 flowchart TD
     A["Observatório · index.html"] --> B["Arcade · arcade.html"]
     A --> C["Atlas · atlas.html"]
-    A --> D["Leitor de edição local"]
     B --> E["scripts/arcade/games.js"]
     B --> F["scripts/arcade/voyage.js"]
     B --> G["styles/arcade.css"]
@@ -111,7 +110,6 @@ flowchart TD
     C --> H
     C --> I["Canvas 2D"]
     A --> H
-    D --> J["Leitor de texto JSON"]
 ```
 
 ### Decisões de engenharia
@@ -157,7 +155,6 @@ O workflow também roda `npm run test:browser` com Playwright em Chromium, Firef
 | Persistência | Recarregar a página e conferir o progresso |
 | Atlas | Selecionar seis estrelas, trocar qualidade e reiniciar |
 | Movimento | Ativar redução de movimento no sistema e nos controles |
-| Leitor | Abrir uma edição confiável, fechar e voltar à capa |
 | Responsividade | Conferir 320, 390, 768 e 1440 px |
 | Console | Procurar erros e requisições inesperadas |
 | Publicação | Confirmar que apenas conteúdo público foi incluído |

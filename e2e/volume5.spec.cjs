@@ -1,21 +1,5 @@
 const {test,expect}=require("@playwright/test");
 
-test("abertura, salto, volta rápida e limpeza do livro", async({page})=>{
- await page.emulateMedia({reducedMotion:"no-preference"});
- await page.goto("/index.html");
- await page.locator("#letter").click();await page.locator("#read-notes").click();
- await expect(page.locator("#turning")).toBeVisible();
- await page.locator("#jump").selectOption("4");
- await expect(page.locator("#position")).toHaveText("5 de 6");
- await page.locator("#prev").click();
- await expect(page.locator("#position")).toHaveText("4 de 6");
- await page.locator("#print-font").click();
- await expect(page.locator("#reader")).toHaveClass(/typeset/);
- await page.locator("#close").click();
- await expect(page.locator("#jump")).toBeEmpty();
- await expect(page.locator("#turning")).toHaveText("");
-});
-
 test("piano com quatro rodadas por luzes e modo livre",async({page})=>{
  test.setTimeout(45000);
  await page.goto("/index.html");

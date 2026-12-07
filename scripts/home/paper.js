@@ -47,8 +47,8 @@
 
   const folio = find(".folio");
   const pictures = [
-    ["livro", "O livro", "Caderno rosa na luz da janela"],
-    ["rosa", "A rosa", "Flor rosa sobre um livro aberto"],
+    ["cais", "O cais", "O cais à beira da água"],
+    ["jardim", "O jardim", "Jardim ao entardecer"],
     ["envelope", "O bilhete", "Bilhete dobrado numa mesa de madeira"]
   ];
   let index = 0;
