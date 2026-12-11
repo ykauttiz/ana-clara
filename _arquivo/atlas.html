@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf6f1"><meta name="referrer" content="no-referrer"><title>Atlas celeste · Entre páginas</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/atlas.css">
+  <meta name="description" content="Explore uma constelação simbólica de seis estrelas.">
+  <link rel="canonical" href="https://ykauttiz.github.io/ana-clara/atlas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Atlas celeste · Entre páginas">
+  <meta property="og:description" content="Explore uma constelação simbólica de seis estrelas.">
+  <meta property="og:url" content="https://ykauttiz.github.io/ana-clara/atlas.html">
+  <meta property="og:image" content="https://ykauttiz.github.io/ana-clara/docs/atlas.png">
+  <meta property="og:image:alt" content="Atlas celeste no celular">
+</head><body class="atlas-page">
+<a class="skip-link" href="#content">Ir ao conteúdo</a>
+<header class="site-header"><a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✧</span><span>Entre páginas<span class="brand-edition">Rosa &amp; Papel</span></span></a>
+<nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="arcade.html">Arcade</a><a href="atlas.html" aria-current="page">Atlas celeste</a></nav><div class="site-preferences"><button class="site-theme" id="theme" type="button" aria-pressed="false">Tema noturno</button><button class="site-motion" id="motion" type="button" aria-pressed="false">Reduzir efeitos</button></div></header>
+<main id="content" tabindex="-1">
+<section class="hero" aria-labelledby="atlas-title">
+  <div>
+    <p class="eyebrow" id="atlas-eyebrow"></p>
+    <h1 id="atlas-title">Atlas <i>celeste.</i></h1>
+    <p class="lead" id="atlas-description"></p>
+    <p class="atlas-place"><span id="atlas-location"></span><span id="atlas-coordinates"></span></p>
+    <noscript><p>Ative o JavaScript para explorar a Constelação da primeira noite.</p></noscript>
+    <div class="controls">
+      <button class="quiet" id="pause" type="button" aria-pressed="false">Pausar movimento</button>
+      <button id="fly" type="button" class="primary">Voar entre as estrelas</button>
+      <div class="quality-control">
+        <label for="quality">Qualidade</label>
+        <select id="quality"><option value="auto">Automática</option><option value="low">Leve</option><option value="high">Alta</option></select>
+      </div>
+    </div>
+  </div>
+  <figure class="sky-figure">
+    <div class="sky" id="sky" role="group" aria-labelledby="atlas-name">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <svg id="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="stars"></div>
+      <span id="sky-note" aria-hidden="true"></span>
+    </div>
+    <figcaption><span id="atlas-name"></span><span id="atlas-subtext"></span></figcaption>
+  </figure>
+</section>
+<section id="journal" class="atlas-journal section-rule" aria-labelledby="title">
+  <div class="journal-heading">
+    <div><p class="eyebrow">Diário de Anápolis</p><h2 id="title">O mapa em construção</h2></div>
+    <span id="count" aria-hidden="true"></span>
+  </div>
+  <progress id="meter" value="0" aria-label="Estrelas descobertas"></progress>
+  <p id="message" role="status"></p>
+  <div id="star-list" class="star-list" role="group" aria-label="Estrelas da constelação"></div>
+  <div id="completion" class="atlas-completion" hidden>
+    <span aria-hidden="true">✧</span>
+    <div><h3 id="completion-title"></h3><p id="completion-text"></p></div>
+  </div>
+  <div class="controls"><button class="quiet" id="reset" type="button">Recomeçar constelação</button><button class="quiet" id="clear" type="button">Apagar progresso local</button></div>
+  <p class="atlas-note">Constelação simbólica · não é um mapa astronômico.</p>
+</section>
+<section class="section-rule"><div class="eyebrow">Continue explorando</div><h2>Três rotas para o cais.</h2><div class="chapters">
+<article class="chapter"><img class="chapter-art" src="assets/paper/cartas.webp" alt="" width="480" height="260" loading="lazy"><strong>Arcade</strong><p>Explore os desafios do observatório.</p><a class="text-link" href="arcade.html">Todos os jogos →</a></article>
+<article class="chapter"><img class="chapter-art" src="assets/paper/cais.webp" alt="" width="420" height="390" loading="lazy"><strong>Travessia</strong><p>Guie o barco entre as lanternas.</p><a class="text-link" href="arcade.html#g15">Começar →</a></article>
+<article class="chapter"><img class="chapter-art" src="assets/paper/jardim.webp" alt="" width="480" height="260" loading="lazy"><strong>Jardim</strong><p>Visite uma parada da caça ao tesouro.</p><a class="text-link" href="arcade.html#jardim">Explorar →</a></article></div></section></main>
+<footer class="site-footer"><span>Entre páginas · Rosa &amp; Papel</span><span>Uma pequena descoberta de cada vez.</span><a href="index.html">Voltar ao início ↑</a></footer>
+  <script src="scripts/shared/core.js"></script>
+  <script src="scripts/shared/appearance.js"></script>
+  <script src="scripts/shared/motion.js"></script>
+  <script src="scripts/atlas/config.js"></script>
+  <script src="scripts/atlas/flight.js"></script>
+  <script src="scripts/atlas/index.js"></script>
+</body>
+</html>

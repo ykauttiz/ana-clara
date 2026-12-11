@@ -1,0 +1,9 @@
+exclude:
+  - _arquivo
+  - tests
+  - e2e
+  - package.json
+  - package-lock.json
+  - playwright.config.cjs
+  - README.md
+  - node_modules
