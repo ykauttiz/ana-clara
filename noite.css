@@ -41,3 +41,9 @@ footer a{padding:15px}
 @media(max-height:610px){.intro{top:32%}h1{font-size:48px;margin:10px 0}em{display:inline}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html.still{scroll-behavior:auto}
+.dates{display:flex;justify-content:center;align-items:center;gap:24px;margin:46px auto 28px;font:italic 19px F,serif;color:#edc7b5}
+.dates time{margin:8px 0 0;font:14px I,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.025em;color:#e0e4ed}
+.dates svg{color:#d7aa94;fill:currentColor}
+.times small{font-size:12px}
+.times p{max-width:26em;margin:auto;text-wrap:balance}
+@media(max-width:690px){.dates{flex-direction:column;gap:16px}.dates svg{width:82px}.times{padding-top:78px}.times p{max-width:17em}}

@@ -1,17 +1,5 @@
 'use strict';
 const el=s=>document.querySelector(s),canvas=el('canvas'),ctx=canvas.getContext('2d'),pause=el('#pause');
-const clock=el('#clock'),end=Date.parse(el('time').dateTime);
-const digits=['dias','horas','minutos','segundos'].map(unit=>{
- const cell=document.createElement('span'),b=document.createElement('b');
- cell.append(b,unit);clock.append(cell);return b;
-});
-function tick(){
- const t=Math.max(0,Math.floor((Date.now()-end)/1000));
- [Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].forEach((n,i)=>{
- const str=String(n).padStart(2,'0');if(digits[i].textContent!==str)digits[i].textContent=str;
- });
-}
-tick();clock.hidden=false;setInterval(tick,1000);
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let still=reduced.matches,frame=0,last=0,elapsed=0,w,h,x,y,r,stars=[],glints=[],visible=true;
 const bg=document.createElement('canvas'),p=bg.getContext('2d');
