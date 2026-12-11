@@ -66,6 +66,7 @@ test('ilustrações da carta, imagens locais e leitura com movimento reduzido',a
  await expect(images).toHaveCount(3);
  for(const image of await images.all()){
   await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
   await image.evaluate(img=>img.decode());
   expect(await image.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
  }
