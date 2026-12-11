@@ -26,3 +26,34 @@ test('a carta e os dois horários funcionam sem JavaScript',async({browser})=>{
  await expect(p.locator('.dates time')).toHaveCount(2);
  await p.close();
 });
+test('índice, capítulos e pausa',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ await page.locator('article section').first().evaluate(n=>n.scrollIntoView());
+ await page.click('#contents');
+ await expect(page.locator('#list button')).toHaveCount(12);
+ await page.locator('#list button').nth(5).click();
+ await expect(page.locator('#count')).toHaveText('06 / 12');
+ await page.click('#before');
+ await expect(page.locator('#count')).toHaveText('05 / 12');
+ await page.click('#next');await page.click('#contents');
+ await page.click('#motion');await page.click('#motion');await page.click('#close');
+ await expect(page.locator('html')).toHaveClass('still');
+});
+test('céu e água respondem ao toque e respeitam a pausa',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/');
+ await page.evaluate(()=>{
+  const header=document.querySelector('header');
+  for(const y of [.42,.78])header.dispatchEvent(new MouseEvent('click',{clientX:150,clientY:header.clientHeight*y}));
+ });
+ expect(await page.evaluate(()=>waves.length)).toBe(2);
+ await page.click('#pause');
+ const state=()=>page.evaluate(()=>[waves.length,elapsed]);
+ const stopped=await state();
+ expect(stopped[0]).toBe(0);
+ await page.waitForTimeout(120);
+ expect(await state()).toEqual(stopped);
+ await page.click('#pause');
+ await expect.poll(async()=>(await state())[1]).toBeGreaterThan(stopped[1]);
+});

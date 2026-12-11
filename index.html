@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0a101b">
-<title>Depois do adeus</title><link rel="stylesheet" href="noite.css"><script defer src="noite.js"></script></head>
+<title>Depois do adeus</title><link rel="stylesheet" href="noite.css?v=3"><script defer src="noite.js?v=3"></script></head>
 <body id="top"><div id="progress"></div>
 <header><canvas aria-hidden="true"></canvas>
 <nav><span>11 DEZ · 2026</span><button hidden id="pause">Pausar animações</button></nav>
@@ -23,6 +23,16 @@
 <div class="line"></div>
 <p>Eu quis guardar o tempo em que a gente foi nós.</p>
 </div>
+<div class="reader" hidden>
+<button id="before" aria-label="Parte anterior">←</button>
+<button id="contents" aria-haspopup="dialog" aria-controls="chapters"><span id="count"></span><span id="chapter"></span><span aria-hidden="true">☰</span></button>
+<button id="next" aria-label="Próxima parte">→</button>
+</div>
+<dialog id="chapters" aria-labelledby="label">
+<div class="drawer"><h2 id="label">A carta</h2><button id="close" aria-label="Fechar índice">×</button></div>
+<div id="list"></div>
+<button id="motion"></button>
+</dialog>
 <article><section><span class="num">01 / 12</span><h2>Eu ainda ia te contar</h2>
 <p>Hoje eu fiz uma coisa muito besta. Pensei em como eu ia te mostrar que tinha mudado o site. Pensei até na ordem. Primeiro eu ia pedir pra vc abrir, depois ia falar pra esperar a animação acabar e só então ia perguntar se tinha gostado. Aí eu lembrei do que eu tava vindo mudar.</p>
 <p>E foi nessa hora que doeu de um jeito que eu não tava esperando.</p>
@@ -109,5 +119,6 @@
 <p>Eu vou sentir muito a sua falta.</p>
 <p>Adeus, Ana.</p>
 </section>
+<svg class="flourish" aria-hidden="true" viewBox="0 0 240 100"><path pathLength="1" d="M2 79 Q78 88 111 68 Q128 58 120 43 Q108 22 136 24 Q156 28 131 39 Q116 47 108 31 Q99 12 123 16 Q137 20 139 28 Q121 33 118 14 Q116 5 136 11 Q152 1 150 23 Q150 40 124 44 Q99 48 97 19 Q111 23 122 40 Q132 55 109 68 Q85 76 87 49 Q104 50 109 68 Q132 62 150 49 Q146 73 116 66 Q126 85 238 79"/></svg>
 <div class="sig">Kauê</div></article>
 <footer><a href="#top">Voltar ao início ↑</a></footer></main></body></html>

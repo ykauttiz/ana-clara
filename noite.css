@@ -47,3 +47,52 @@ html.still{scroll-behavior:auto}
 .times small{font-size:12px}
 .times p{max-width:26em;margin:auto;text-wrap:balance}
 @media(max-width:690px){.dates{flex-direction:column;gap:16px}.dates svg{width:82px}.times{padding-top:78px}.times p{max-width:17em}}
+.reader:not([hidden]){position:fixed;z-index:2;top:12px;left:50%;transform:translateX(-50%);display:flex;width:min(590px,94vw);border:1px solid #f0c8a92b;border-radius:100px;background:#101a29f5;box-shadow:0 8px 28px #060a155c;padding:3px;align-items:center}
+.reader button,#chapters button{border:none;background:transparent;min-height:44px;padding:8px 12px;letter-spacing:0}
+.reader button:not(#contents){font-size:20px;width:46px}
+button:disabled{opacity:.3;cursor:default}
+#contents{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+#count{font:11px I;white-space:nowrap;color:#e3b499}
+#chapter{font:italic 17px F;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#chapters{border:1px solid #eec5a53d;border-radius:24px;color:#f6e8d9;background:#111c2b;width:min(450px,92vw);max-height:82svh;overscroll-behavior:contain;padding:0 22px 20px;scrollbar-width:thin;scrollbar-color:#866f69 transparent}
+#chapters::backdrop{background:#030811bf;backdrop-filter:blur(7px)}
+html:has(dialog[open]){overflow:hidden}
+.drawer{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#111c2b;padding:14px 0;border-bottom:1px solid #f8c8aa24}
+.drawer h2{font:italic 32px F;margin:0}
+#close{font-size:26px}
+#list button{display:block;width:100%;text-align:left;font:16px/1.35 F;border-radius:9px;white-space:pre-wrap}
+#list button[aria-current=true],#list button:hover{background:#f3b59014;color:#ffd1b8}
+#chapters #motion{font:12px I;color:#f2c7b2;border:1px solid #ebc5af46;margin-top:14px}
+:focus-visible{outline:2px solid #ffc5a9;outline-offset:3px}
+section h2:focus{outline:none}
+.flourish{display:block;width:min(250px,68%);margin:52px auto 0;stroke:#e6ad9e;stroke-width:1.35;fill:none;stroke-linecap:round}
+article p{orphans:2;text-wrap:pretty}
+article section:first-child p:first-of-type:first-letter{float:left;margin:7px 9px 0 0;font:italic 3.65em/.84 F;color:#ebbfab}
+article section:last-child p:last-child{font:italic 1.7em F;color:#efc1a8}
+#progress{box-shadow:0 0 12px #efad8a80}
+.foot a{transition:color .3s,gap .35s}
+.foot a:hover{gap:32px}
+@media(max-width:480px){#contents{gap:7px;padding:6px}#chapter{font-size:15px}.reader button:not(#contents){padding:3px;width:42px}section{padding-top:99px}}
+@media(max-height:580px){.intro{top:30%}.reader:not([hidden]){top:5px}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes expand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes breathe{50%{transform:translateY(5px)}}
+@keyframes fadeIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+html:not(.still) .flourish.seen path{stroke-dasharray:1;animation:trace 3.6s ease-in-out both}
+html:not(.still) .num.seen:after{transform-origin:left;animation:expand 1.15s ease-out both}
+html:not(.still) .foot span{animation:breathe 2.6s ease-in-out infinite}
+html:not(.still) #chapters[open],html:not(.still) .reader:not([hidden]){animation:fadeIn .3s ease-out}
+html:not(.still) .times.seen #clock span{animation:fadeIn .75s both}
+#clock span:nth-child(2){animation-delay:.15s!important}
+#clock span:nth-child(3){animation-delay:.3s!important}
+#clock span:nth-child(4){animation-delay:.45s!important}
+html.still *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (orientation:landscape) and (max-height:519px){
+ header{min-height:330px}
+ .intro{top:28%}
+ h1{font-size:clamp(34px,10svh,48px);margin:8px 0}
+ .sub{font-size:22px}
+ .foot{bottom:2%}
+ .foot a{padding:5px 0}
+}
