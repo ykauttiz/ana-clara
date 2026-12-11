@@ -3,6 +3,62 @@ const el=s=>document.querySelector(s),canvas=el('canvas'),ctx=canvas.getContext(
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let still=reduced.matches,frame=0,last=0,elapsed=0,w,h,x,y,r,stars=[],glints=[],visible=true;
 const bg=document.createElement('canvas'),p=bg.getContext('2d');
+// The silhouette is drawn once. Only the light, fog and fireflies move.
+function shores(rand){
+ p.save();
+ for(const side of [0,1]){
+  p.save();
+  if(side){p.translate(w,0);p.scale(-1,1)}
+  const length=w*(side ? .215 : .26),base=h*.81;
+  p.fillStyle='#080f1b';
+  p.beginPath();p.moveTo(0,h);
+  for(let i=0;i<=length;i++){
+   const z=i/length;
+   p.lineTo(i,base-h*.092*Math.pow(1-z,2)+1.5*Math.sin(z*15));
+  }
+  p.lineTo(0,base+2);p.fill();
+  for(let i=0;i<88;i++){
+   const z=rand(),a=z*length,b=base-h*.092*(1-z)**2+1.5*Math.sin(z*15);
+   const size=(.018+.17*rand())*h*(1-z)**1.4;
+   p.save();p.translate(a,b);p.scale(size*.001,size*.001);
+   p.fillStyle=rand()>.4?'#070e19':'#091322';
+   p.fillRect(-6,-1000,12,1008);
+   for(let j=1;j<26;j++){
+    const height=-1000+j*36;
+    for(const dir of [-1,1]){
+     const dx=dir*(j*4+8)*(rand()*.68+.48);
+     p.beginPath();p.moveTo(0,height-46);
+     p.lineTo(dx*.5,height);p.lineTo(dx,height+rand()*70);
+     p.lineTo(dx*.34,height+32);p.lineTo(dx*.6,height+56);p.lineTo(0,height+21);p.fill();
+    }
+   }
+   p.restore();
+  }
+  const shade=p.createLinearGradient(0,base,0,base+h*.13);
+  shade.addColorStop(0,'#060d18cc');shade.addColorStop(1,'#060d1800');
+  p.fillStyle=shade;p.beginPath();p.moveTo(0,base-1);p.lineTo(length,base-1);p.lineTo(0,base+h*.13);p.fill();p.restore();
+ }
+ p.restore();
+}
+function atmosphere(t){
+ ctx.save();
+ const n=w<700?16:32;
+ for(let i=0;i<3;i++){
+  const a=(.5+.32*Math.sin(t*.053+i*3))*w, b=h*(.599+i*.041);
+  ctx.save();ctx.translate(a,b);ctx.scale(1,.048);
+  light(0,0,w*.43,'#ffd7b522');ctx.restore();
+ }
+ for(let i=0;i<n;i++){
+  const b=h*(.7+.21*Math.sin(i*9.7)**2)+Math.cos(t*.57+i)*8;
+  const a=w*(i%2===0 ? .125 : .875)+Math.sin(i*41.3)*w*.129+12*Math.cos(t*.34+i)+breeze*17;
+  const k=.5+.47*Math.sin(i*32+t*(.66+i%3*.12));
+  ctx.globalAlpha=k*.85;
+  light(a,b,5+k*4,'#ffaf5575');
+  ctx.fillStyle='#ffdc98';ctx.beginPath();ctx.arc(a,b,.4+k*.95,0,7);ctx.fill();
+ }
+ ctx.restore();
+}
+
 function build(){
  const d=Math.min(devicePixelRatio||1,1.65);
  w=canvas.clientWidth;h=canvas.clientHeight;
@@ -39,6 +95,7 @@ function build(){
  glints=Array.from({length:490},()=>{const a=rand();return [x+(rand()-.5)*(r+3*r*a)*rand(),h*(.676+a*.217),rand()*r*.77+1,rand()*6,a]});
  for(let i=0;i<1000;i++){p.fillStyle=rand()>.45?'#94aece15':'#040b181f';p.fillRect(w*rand(),h*(.681+.28*rand()),rand()*32,.55)}
  const mist=p.createLinearGradient(0,h*.8,0,h);mist.addColorStop(0,'#090f1900');mist.addColorStop(1,'#090f19');p.fillStyle=mist;p.fillRect(0,.8*h,w,.2*h);
+ shores(rand);
  draw();
 }
 const waves=[];
@@ -150,7 +207,7 @@ function draw(){
  ctx.fillStyle='#ffdbac';
  for(const [a,b,s,f,z] of glints){ctx.globalAlpha=(1-z)*(.35+.31*Math.sin(t*1.7+f));ctx.fillRect(a-s/2+Math.sin(f+t*.8)*s*.55,b,s,.9)}
  ctx.globalAlpha=1;
- boat(t);ripples(t);
+ atmosphere(t);boat(t);ripples(t);
  const u=t%18;
  if(u<2.4){ctx.globalAlpha=Math.sin(u/2.4*Math.PI)*.62;const a=w*(.15+u*.072),b=h*(.085+u*.05);const trail=ctx.createLinearGradient(a-64,b-28,a,b);trail.addColorStop(0,'#fff0');trail.addColorStop(1,'#ffe7c9');ctx.strokeStyle=trail;ctx.beginPath();ctx.moveTo(a-64,b-28);ctx.lineTo(a,b);ctx.stroke();ctx.globalAlpha=1}
 }
@@ -169,14 +226,28 @@ pause.hidden=false;pause.onclick=()=>{still=!still;sync()};
 reduced.onchange=()=>{still=reduced.matches;sync()};
 document.addEventListener('visibilitychange',sync);
 addEventListener('resize',build);build();sync();
-function enter(node){if(!still&&node.animate)node.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:850,easing:'ease-out'})}
+function enter(node){
+ if(still||!node.animate||node.matches('p,.memory,.sig'))return;
+ node.animate([{opacity:.25,transform:'translateY(11px)'},{opacity:1,transform:'none'}],{duration:720,easing:'ease-out'});
+}
 if(!still&&hero.animate)document.querySelectorAll('.intro > *, .foot').forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(12px)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:970,delay:150+i*175,fill:'backwards',easing:'ease-out'}));
 if('IntersectionObserver' in window){
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');enter(e.target);io.unobserve(e.target)}}),{threshold:.08});
- document.querySelectorAll('article p,h2,.sig,.times,.num,.flourish').forEach(n=>io.observe(n));
+ document.querySelectorAll('article p,article h2,.sig,.times,.num,.flourish,.memory').forEach(n=>io.observe(n));
 }
 const bar=el('#progress');
+const memories=[...document.querySelectorAll('.memory')];
+function positionPhotos(){
+ for(const photo of memories){
+  const box=photo.getBoundingClientRect();
+  if(box.bottom<0||box.top>innerHeight)continue;
+  const offset=(innerHeight/2-box.top-box.height/2)/(innerHeight+box.height);
+  photo.style.setProperty('--shift',still?'0px':(offset*24).toFixed(1)+'px');
+ }
+}
+addEventListener('scroll',positionPhotos,{passive:true});
+addEventListener('resize',positionPhotos);positionPhotos();
 function progress(){bar.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});progress();
 
@@ -207,6 +278,7 @@ function updateReader(){
  el('#count').textContent=pad(here)+' / 12';
  const title=parts[here].querySelector('h2').textContent;
  el('#chapter').textContent=title;
+ if(!still&&el('#chapter').animate)el('#chapter').animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:310});
  el('#contents').setAttribute('aria-label','Abrir índice · '+title);
  links.forEach((b,i)=>b.setAttribute('aria-current',String(i===here)));
 }

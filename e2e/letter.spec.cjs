@@ -57,3 +57,18 @@ test('céu e água respondem ao toque e respeitam a pausa',async({page})=>{
  await page.click('#pause');
  await expect.poll(async()=>(await state())[1]).toBeGreaterThan(stopped[1]);
 });
+test('ilustrações da carta, imagens locais e leitura com movimento reduzido',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:360,height:760});
+ await page.goto('/');
+ await expect(page.locator('.num svg')).toHaveCount(12);
+ const images=page.locator('.memory img');
+ await expect(images).toHaveCount(3);
+ for(const image of await images.all()){
+  await image.scrollIntoViewIfNeeded();
+  await image.evaluate(img=>img.decode());
+  expect(await image.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
+ expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);
+});

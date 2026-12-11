@@ -96,3 +96,23 @@ html.still *{transition:none!important;animation:none!important}
  .foot{bottom:2%}
  .foot a{padding:5px 0}
 }
+.num svg{height:62px;width:62px;stroke:#f3bf9c;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 10px #efac7433)}
+.num span{white-space:nowrap}
+.num{gap:12px}
+html:not(.still) .num.seen svg path{stroke-dasharray:1;animation:trace 2.7s ease-in-out both}
+html:not(.still) .sig.seen{animation:autograph 1.95s ease both}
+@keyframes autograph{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.memory{width:min(92%,510px);margin:clamp(38px,6vw,70px) auto;position:relative;padding:10px;background:#e9e1d1;box-shadow:0 22px 54px #0006,0 1px 1px #fff5 inset;transform:rotate(-1.5deg)}
+section:nth-of-type(8) .memory{transform:rotate(1.4deg)}
+.memory:before{content:"";position:absolute;z-index:1;width:27%;height:24px;top:-10px;left:37%;background:#c8b390af;transform:rotate(-4deg);box-shadow:0 1px 3px #0002}
+.memory div{overflow:hidden;position:relative;aspect-ratio:2/1;background:#313238}
+.memory img{width:100%;height:100%;display:block;object-fit:cover;transform:translateY(var(--shift,0px)) scale(1.22)}
+.memory figcaption{text-align:center;font:clamp(22px,3vw,30px)/1.24 C,cursive;color:#473833;padding:12px 4px 5px}
+html:not(.still) .memory.seen{animation:printIn 1.3s cubic-bezier(.22,.7,.24,1) both}
+html:not(.still) .memory.seen div:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffeed466 50%,transparent 70%);animation:gloss 2s ease both;pointer-events:none}
+@keyframes printIn{from{opacity:.12;translate:0 22px;rotate:3deg}to{opacity:1;translate:0;rotate:0deg}}
+@keyframes gloss{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+html.still .memory img{transform:scale(1.1)}
+.times{position:relative}
+#progress{z-index:4}
+@media(max-width:500px){.num svg{width:50px;height:50px}.memory{width:96%;padding:7px}.memory div{aspect-ratio:1.6}}
